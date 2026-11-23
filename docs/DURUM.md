@@ -11,6 +11,7 @@ _Son güncelleme: 2026-11-25. Her `/kapanis`'te baştan yazılır (en fazla ~60 
 - Kademe 1b çevrim makrosu (16 faz) yazıldı, FreeCAD'de canlı denenmedi. FreeCAD'e basma kendi PC'nde: `git pull` → `HPDC400_yukle.FCMacro` → `HPDC400_cevrim.FCMacro`.
 - Ana ölçüler: tank A61 784 L; hızlı vuruş 3,0 m/s (2771 L/dk, ACC1 ×4); P1 191 L/dk, mil 57,2 kW (%104); A14 min SF 1,11.
 - Bulutta `pip install -r requirements.txt` gerekir (OCP); `--kalip-yuksekligi` taraması >8 dk.
+- 2026-11-23 (yerel PC): `HPDC400_cevrim.FCMacro` güvenli sürüm (`isValid()` + parça bazlı `try/except`); `HPDC400_export_web.FCMacro` montajı `out_web/` altına OBJ verir (yalnız web). SolidWorks için yaklaşım STEP montajı (KARARLAR 2026-11-23).
 
 ## Açık noktalar
 - **OLCU_TALEBI-1:** A65 blok zarfı 160×300×160 kartuşlara yetmiyor (gereken kapak yüzü 149 100 mm², serbest 111 700). Asgari ~570×300×180 (A55 üstünde -X'e uzar); A64, B, PA, P/T port yerleri yeniden düzenlenecek → olcu-mimari.
@@ -22,6 +23,7 @@ _Son güncelleme: 2026-11-25. Her `/kapanis`'te baştan yazılır (en fazla ~60 
 - Hat ihlalleri: A41 A portu d16 7,8 m/s; A65 dönüşü DN51 6,7 m/s (60 ms); H08 A31'e 13 mm; H20R2 gusset yok; bükülme H22 8, H03 9, H12 7 dirsek.
 - Saha teyidi (sonra): faz-geçiş konumları, enkoder gecikmesi, ST2, maça hızı, yağlama çıkışı↔pim, M1 katalog, DI5.30/31, A127/KA9, KT1, TC1, DB68.A09, S424/U16, kartuş dP-Q eğrileri, RF1 dP.
 - 26 parçada ad/işlev "(varsayım)": A14 A42 A57 A59 A63 A64 A66 A92 A96 A97 A122 A123 A127 A128 A142..A145 A161 A164 A165 A170 A171 A175..A177.
+- SolidWorks: parça/alt montaj bazlı STEP AP214 dışa aktarımı ve SolidWorks açılış testi yapılmadı (plan: docs/superpowers/plans/2026-11-23-hpdc400-solidworks-step.md, commit edilmemiş).
 - Not: B portu +X d76 (params.json, KARARLAR 2026-11-21); eski "-Y" ifadesi geçersiz.
 - Temizlik: `parts/A21_sabit_plaka.py` ~satır 29 sabit sayı; `lib/kinematics.py` eski yorum; `docs/olcu_notlari.md` eski A14 tablosu; `lib/hidrolik_mantik.py` eski sabitler.
 

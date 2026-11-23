@@ -1,0 +1,28 @@
+# HPDC-400 - Web STL/OBJ Export Makrosu
+# Bu makro FreeCAD'de calistiginda tum montaj parcalarini out_web/ klasorune disari aktarir.
+import os, sys
+import FreeCAD as App, Part
+
+def export_web():
+    root = r"C:\Users\pc\Desktop\hpdc400"
+    out_dir = os.path.join(root, "out_web")
+    os.makedirs(out_dir, exist_ok=True)
+
+    doc = App.getDocument("HPDC400")
+    if doc is None:
+        print("HATA: HPDC400 dokumani acik degil!")
+        return
+
+    exported = 0
+    for obj in doc.Objects:
+        if obj.isDerivedFrom("Part::Feature") and obj.Shape and not obj.Shape.isNull():
+            path = os.path.join(out_dir, f"{obj.Name}.obj")
+            try:
+                Part.export([obj], path)
+                exported += 1
+            except Exception as e:
+                print(f"Export hatasi {obj.Name}: {e}")
+
+    print(f"BAŞARILI: {exported} parca out_web/ klasorune OBJ olarak aktarildi.")
+
+export_web()

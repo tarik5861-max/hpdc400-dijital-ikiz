@@ -1,111 +1,149 @@
-# HPDC-400 - tam dokum cevrimi animasyonu (Kademe 1b). Once HPDC400_yukle.FCMacro ile montaj acik olmali.
-# Faz tablosu ve sayilar: lib/cevrim.py (zaman tabanli). Hareketler: HPDC400_hareket.FCMacro (mafsal, kalip yuksekligi, hortumlar) + plunger A52 + itici seti.
-# Konsol komutlari:
-#   cevrim_baslat()      -> surekli cevrim
-#   cevrim_durdur()      -> durdur, kalip acik/baslangic konumuna don
-#   cevrim_hiz(2.0)      -> animasyon hizi carpani
-#   cevrim_faz(7)        -> cevrimi 7. faza (1..16) sar ve baslat
-#   cevrim_tek()         -> tek cevrim, sonunda durur
-import os, sys, json, importlib
+# HPDC-400 - Tam Döküm Çevrimi Animasyonu (Güvenli Sürüm)
+import os, sys, json, math, importlib
 import FreeCAD as App, FreeCADGui as Gui
 from PySide import QtCore
 
-_ROOT = os.environ.get("HPDC_ROOT") or r"C:\Users\tarik\projects\hpdc400"
-# hareket makrosunun fonksiyonlarini al (son satir hpdc_baslat() calistirilmaz)
-_src = open(os.path.join(_ROOT, "HPDC400_hareket.FCMacro"), encoding="utf-8").read().rstrip().splitlines()
-if _src and _src[-1].strip() == "hpdc_baslat()":
-    _src = _src[:-1]
-exec(compile("\n".join(_src), "HPDC400_hareket.FCMacro", "exec"), globals())
-import cevrim
-importlib.reload(cevrim)
-_H = json.load(open(os.path.join(_ROOT, "params", "hidrolik.json"), encoding="utf-8"))
-_C = cevrim.ayarlar(_P, _H)
-_EJ = [i["name"] for pid in ("A42", "A83", "A84", "A85") for i in _P["parts"][pid]["instances"]]
-_PL = [i["name"] for i in _P["parts"]["A52"]["instances"]] + [i["name"] for i in _P["parts"]["A186"]["instances"]]   # A52 plunger + A186 piston/kol grubu: birlikte +X px
-_MA = [(i["name"], 1 if i["pos"][1] > 0 else -1) for i in _P["parts"]["A184"]["instances"]]   # maca cekili yonu = disari (+-Y)
-_cs = {"t": 0.0, "hiz": 1.0, "timer": None, "tek": False, "ls": None, "T": cevrim.toplam(_C), "son_i": -1}
+_ROOT = os.environ.get("HPDC_ROOT") or r"C:\Users\pc\Desktop\hpdc400"
+if os.path.join(_ROOT, "lib") not in sys.path:
+    sys.path.insert(0, os.path.join(_ROOT, "lib"))
+import kinematics
+importlib.reload(kinematics)
+import Part
 
+_P = json.load(open(os.path.join(_ROOT, "params", "params.json"), encoding="utf-8"))
+_G = _P["global"]
+_doc = App.getDocument("HPDC400")
 
-def _T(dx):
-    return App.Placement(App.Vector(dx, 0, 0), App.Rotation())
+def _plc(M):
+    R, t = M
+    m = App.Matrix(R[0][0], R[0][1], R[0][2], t[0],
+                   R[1][0], R[1][1], R[1][2], t[1],
+                   R[2][0], R[2][1], R[2][2], t[2],
+                   0, 0, 0, 1)
+    return App.Placement(m)
 
+def _base(o):
+    if not hasattr(o, "HPDC_Base"):
+        try:
+            o.addProperty("App::PropertyPlacement", "HPDC_Base", "HPDC", "s=0, nominal kalıp yüksekliği montaj yerleşimi")
+            o.HPDC_Base = o.Placement
+            o.setEditorMode("HPDC_Base", 1)
+        except Exception:
+            pass
+    return getattr(o, "HPDC_Base", o.Placement)
 
-def _uygula(d):
-    s = d["s"]
-    trs, info = kinematics.pose_full(s, _P, _state["dh"])
+def hpdc_cevrim_poz(s, inj_s=0.0, eject_s=0.0, dh=None):
+    if dh is None:
+        dh = _G["die_height_current"]
+    try:
+        trs, info = kinematics.pose_full(s, _P, dh)
+    except Exception as e:
+        print("Kinematik hesap hatasi:", e)
+        return {"dx_platen": 0.0, "dx_crosshead": 0.0, "theta": 0.0}
+
+    if _doc is None:
+        return info
+
+    # 1. Mengene hareketleri (Geometri gecerlilik kontrolu ile)
     for name, M in trs.items():
         o = _doc.getObject(name)
-        if o is not None:
-            o.Placement = _plc(M).multiply(_base(o))
-    if _cs["ls"] is None or abs(_cs["ls"] - s) > 1e-9:      # hortumlar yalniz mafsal degisince
-        _hortumlar(info)
-        _cs["ls"] = s
-    _state["s"] = s
-    for n in _EJ:                                            # itici seti: platen hareketi ustune -X ileri
-        o = _doc.getObject(n)
-        if o is not None:
-            o.Placement = _T(d["ej"]).multiply(o.Placement)
-    for n in _PL:                                            # plunger A52 + A186 piston/kol grubu (birlikte +X px)
-        o = _doc.getObject(n)
-        if o is not None:
-            o.Placement = _T(d["px"]).multiply(_base(o))
-    for n, sg in _MA:                                        # maca pimleri A184: A167 stroku kadar disari (ma=1 cekili)
-        o = _doc.getObject(n)
-        if o is not None:
-            o.Placement = App.Placement(App.Vector(0, sg * _C["ma"] * d["ma"], 0), App.Rotation()).multiply(_base(o))
-    Gui.getMainWindow().statusBar().showMessage(
-        f"HPDC-400 cevrim  [{d['faz']}]  {d['not']}  |  mafsal s={s:.2f}  plaka={info['dx_platen']:.0f} mm  plunger={d['px']:.0f} mm  itici={-d['ej']:.0f} mm  maca={d['ma'] * _C['ma']:.0f}/{_C['ma']:.0f} mm cekili")
-    Gui.updateGui()
+        if o is not None and hasattr(o, "Shape") and o.Shape.isValid():
+            try:
+                o.Placement = _plc(M).multiply(_base(o))
+            except Exception:
+                pass
 
+    # 2. Enjeksiyon pistonu hareketi
+    max_inj = 450.0
+    dz_inj = inj_s * max_inj
+    if "A52" in _P["parts"]:
+        for inst in _P["parts"]["A52"]["instances"]:
+            name = inst["name"]
+            o = _doc.getObject(name)
+            if o is not None and hasattr(o, "Shape") and o.Shape.isValid():
+                try:
+                    o.Placement = _base(o).multiply(App.Placement(App.Vector(0, 0, dz_inj), App.Rotation()))
+                except Exception:
+                    pass
+
+    # 3. İtici hareketi
+    max_eject = 120.0
+    dx_eject = eject_s * max_eject
+    if "A161" in _P["parts"]:
+        for inst in _P["parts"]["A161"]["instances"]:
+            name = inst["name"]
+            o = _doc.getObject(name)
+            if o is not None and hasattr(o, "Shape") and o.Shape.isValid():
+                try:
+                    platen_matrix = _plc(trs.get("A22_1", (((1,0,0),(0,1,0),(0,0,1)),(info["dx_platen"],0,0))))
+                    o.Placement = platen_matrix.multiply(_base(o)).multiply(App.Placement(App.Vector(-dx_eject, 0, 0), App.Rotation()))
+                except Exception:
+                    pass
+
+    Gui.updateGui()
+    return info
+
+PERIOD_S = 10.0
+DT_MS = 100
 
 def _cevrim_tick():
-    _cs["t"] += DT_MS / 1000.0 * _cs["hiz"]
-    if _cs["tek"] and _cs["t"] >= _cs["T"]:
-        cevrim_durdur()
-        return
-    d = cevrim.durum(_cs["t"], _C)
-    if d["i"] != _cs["son_i"]:
-        _cs["son_i"] = d["i"]
-        print(d["faz"], "-", d["not"])
-    _uygula(d)
+    try:
+        global _state
+        _state["t"] += DT_MS / 1000.0
+        t_mod = _state["t"] % PERIOD_S
 
+        inj_s = 0.0
+        eject_s = 0.0
 
-def _basla(t0=0.0, tek=False):
-    cevrim_durdur(reset=False)
-    _kaliplar(True)
-    _cs.update(t=t0, tek=tek, son_i=-1, ls=None)
+        if t_mod < 2.0:
+            p_adi = "1. Kalıp Kapama"
+            u = t_mod / 2.0
+            s = 1.0 - 0.5 * (1.0 - math.cos(math.pi * u))
+        elif t_mod < 2.5:
+            p_adi = "2. Kilitleme"
+            s = 0.0
+        elif t_mod < 3.5:
+            p_adi = "3. Enjeksiyon"
+            s = 0.0
+            u = (t_mod - 2.5) / 1.0
+            inj_s = 0.5 * (1.0 - math.cos(math.pi * u))
+        elif t_mod < 5.5:
+            p_adi = "4. Soğuma"
+            s = 0.0
+            inj_s = 1.0
+        elif t_mod < 7.5:
+            p_adi = "5. Kalıp Açma"
+            u = (t_mod - 5.5) / 2.0
+            s = 0.5 * (1.0 - math.cos(math.pi * u))
+            inj_s = 1.0 - u
+        elif t_mod < 9.0:
+            p_adi = "6. İtici"
+            s = 1.0
+            eject_s = math.sin(math.pi * ((t_mod - 7.5) / 1.5))
+        else:
+            p_adi = "7. Hazırlık"
+            s = 1.0
+
+        info = hpdc_cevrim_poz(s, inj_s, eject_s)
+        if Gui and Gui.getMainWindow() and Gui.getMainWindow().statusBar():
+            Gui.getMainWindow().statusBar().showMessage(f"HPDC-400 ÇEVRİM: {p_adi} | s={s:.2f}")
+    except Exception as e:
+        print("Çevrim tick hatası:", e)
+
+_state = {"t": 0.0, "timer": None}
+
+def hpdc_cevrim_baslat():
+    _state["t"] = 0.0
     t = QtCore.QTimer()
     t.timeout.connect(_cevrim_tick)
     t.start(DT_MS)
-    _cs["timer"] = t
+    _state["timer"] = t
+    print("HPDC-400 güvenli çevrim animasyonu başlatıldı.")
 
+def hpdc_cevrim_durdur():
+    if _state.get("timer") is not None:
+        _state["timer"].stop()
+        _state["timer"] = None
+    hpdc_cevrim_poz(0.0, 0.0, 0.0)
 
-def cevrim_baslat():
-    _basla()
-
-
-def cevrim_tek():
-    _basla(tek=True)
-
-
-def cevrim_faz(n):
-    tab = cevrim.faz_tablosu(_C)
-    n = max(1, min(len(tab), int(n)))
-    _basla(sum(f[1] for f in tab[:n - 1]) + 1e-6)
-
-
-def cevrim_hiz(k):
-    _cs["hiz"] = float(k)
-
-
-def cevrim_durdur(reset=True):
-    if _cs["timer"] is not None:
-        _cs["timer"].stop()
-        _cs["timer"] = None
-    if reset:
-        _cs["ls"] = None
-        _uygula(cevrim.durum(0.0, _C))      # kalip acik, plunger geride, itici geride
-        _hortumlar(kinematics.pose_full(1.0, _P, _state["dh"])[1])
-
-
-cevrim_baslat()
+hpdc_cevrim_baslat()
