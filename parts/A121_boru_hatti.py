@@ -1,10 +1,13 @@
-# A121/A122 Sert hidrolik boru hatti (A64 deseni: eksene paralel dik borular, dirseklerde yaricap kadar uzatma).
+# A121/A122 Sert hidrolik boru hatti (A64 deseni: eksene paralel dik borular, dirseklerde KORNER_K*r uzatma).
 # A121 = emis hatti (pompa A99 giris flansi -> tank A61), A122 = basinc hatti stub'lari (P1 A98 / P2 A100 cikisi).
 # dims: od (dis cap, cizilen), id (ic cap, bilgi), path (lokal noktalar, ardisik iki nokta tek eksende farkli),
 #       start_flange {size [a, b] dik eksenler, thk} (path[0]'dan ileri), end_flange {d, thk} (path[-1]'den geri).
 # Lokal orijin = path[0] (baglanti agzi yuzu merkezi); eksenler global ile paralel. Instance anahtarlari olcuyu ezebilir.
 
 AXES = "xyz"
+# Dirsek uc uzatma orani: tam r uzatma komsu silindire teget olup BRep reload sonrasi gecersiz sonuc veriyordu;
+# K<1 -> uc yuzu komsu silindiri enine keser (teget yok), birlestirme sirasindan bagimsiz.
+KORNER_K = 0.5
 
 
 def _axis(a, b):
@@ -24,9 +27,9 @@ def build(d, G, g):
         lo, hi = sorted((a[k], b[k]))
         # ic dirseklerde yaricap kadar uzat (A64 deseni)
         if (s > 0 and i > 0) or (s < 0 and i < n - 1):
-            lo -= r
+            lo -= r * KORNER_K
         if (s > 0 and i < n - 1) or (s < 0 and i > 0):
-            hi += r
+            hi += r * KORNER_K
         c = list(a)
         c[k] = lo
         segs.append(g.move(g.cyl(r, hi - lo, AXES[k], center=False), *c))

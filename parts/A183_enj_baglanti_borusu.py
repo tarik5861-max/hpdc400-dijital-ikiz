@@ -4,6 +4,9 @@
 #   {"t": kalinlik (hat icine dogru), "boy": [a, b] = eksene dik iki eksen (xyz sirasiyla, eksen haric)}.
 # Dirsek = iki dik silindirin kosede od/2 uzatilmasi (A160 ile ayni temsil); ic kanal id/2.
 AXES = "xyz"
+# Dirsek uc uzatma orani: tam r uzatma komsu silindire teget olup BRep reload sonrasi gecersiz sonuc veriyordu;
+# K<1 -> uc yuzu komsu silindiri enine keser (teget yok), birlestirme sirasindan bagimsiz.
+KORNER_K = 0.5
 
 
 def _axis(a, b):
@@ -24,11 +27,11 @@ def build(d, G, g):
         lo, hi = sorted((a[k], b[k]))
         blo, bhi = lo, hi
         if i > 0:
-            if s > 0: lo -= ro; blo -= ri
-            else: hi += ro; bhi += ri
+            if s > 0: lo -= ro * KORNER_K; blo -= ri * KORNER_K
+            else: hi += ro * KORNER_K; bhi += ri * KORNER_K
         if i < n - 1:
-            if s > 0: hi += ro; bhi += ri
-            else: lo -= ro; blo -= ri
+            if s > 0: hi += ro * KORNER_K; bhi += ri * KORNER_K
+            else: lo -= ro * KORNER_K; blo -= ri * KORNER_K
         if i == 0:
             if s > 0: blo -= ap
             else: bhi += ap

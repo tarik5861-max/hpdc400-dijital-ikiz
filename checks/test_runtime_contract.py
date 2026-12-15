@@ -40,6 +40,7 @@ def test_hydraulic_scripts_exit_zero_under_legacy_encoding() -> None:
             env=env,
             capture_output=True,
             text=True,
+            encoding="cp1254",   # cocuk surec cp1254'e zorlaniyor; ust surecin yerel kodlamasina (Linux: UTF-8/ASCII) birakma
             timeout=180,
         )
         if completed.returncode != 0:

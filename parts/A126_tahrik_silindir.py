@@ -27,7 +27,9 @@ def build(d, G, g):
 
     out = [body, c1, c2, rod]
     for px in cy["port_x"]:
-        out.append(g.move(g.cyl(cy["port_d"] / 2, cy["port_h"], "z"), px, 0, zc + r + cy["port_h"] / 2))
+        # port tabani govdeye teget (nokta temasi, FreeCAD'de gecersiz) -> port_d/2 kadar govdeye gomulur; ust yuz ayni
+        emb = cy["port_d"] / 2
+        out.append(g.move(g.cyl(cy["port_d"] / 2, cy["port_h"] + emb, "z"), px, 0, zc + r + (cy["port_h"] - emb) / 2))
 
     # kapi baglanti braketi: kapi ustu ayagi + +Y dikme + rod ucu kolu
     ax0, ax1 = br["x_range"]

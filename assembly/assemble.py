@@ -148,7 +148,7 @@ def to_freecad_doc(placed, B, path):
     return doc
 
 
-if __name__ == "__main__" or "FreeCAD" in sys.modules:
+if (__name__ == "__main__" or "FreeCAD" in sys.modules) and not os.environ.get("HPDC_ASSEMBLE_LIB"):
     args = sys.argv[1:] if __name__ == "__main__" else []
     phase = int(args[args.index("--phase") + 1]) if "--phase" in args else None
     step = args[args.index("--step") + 1] if "--step" in args else os.path.join(ROOT, "out", "hpdc400.step")

@@ -9,6 +9,11 @@
 # Lokal orijin = pts[0] (baglanti agzi merkezi, hat yonune dik yuzde); eksenler global ile paralel.
 
 AXES = "xyz"
+# Dirsek uc uzatma orani: tam r uzatma komsu silindire teget olup BRep reload sonrasi gecersiz sonuc veriyordu;
+# K<1 -> uc yuzu komsu silindiri enine keser (teget yok), birlestirme sirasindan bagimsiz.
+KORNER_K = 0.5
+# Agiz yuzu (hat ucu) hafif iceri alinir: bacak boyu = od/2 ise komsu silindir agiz duzlemine teget kaliyordu (H05 vb.).
+MOUTH_PAD = 0.1
 
 
 def _axis(a, b):
@@ -47,7 +52,7 @@ def build(d, G, g):
     ro = h["od"] / 2.0
     ri = h["id"] / 2.0
     n = len(pts) - 1
-    out, bore = [], []
+    out, bore, rings = [], [], []
     for i in range(n):
         a, b = pts[i], pts[i + 1]
         k, s = _axis(a, b)
@@ -55,17 +60,17 @@ def build(d, G, g):
         blo, bhi = lo, hi
         # dirsek: gecis noktasi her iki yana r kadar uzatilir (dis), ri kadar (ic kanal)
         if i > 0:
-            if s > 0: lo -= ro; blo -= ri
-            else: hi += ro; bhi += ri
+            if s > 0: lo -= ro * KORNER_K; blo -= ri * KORNER_K
+            else: hi += ro * KORNER_K; bhi += ri * KORNER_K
         if i < n - 1:
-            if s > 0: hi += ro; bhi += ri
-            else: lo -= ro; blo -= ri
+            if s > 0: hi += ro * KORNER_K; bhi += ri * KORNER_K
+            else: lo -= ro * KORNER_K; blo -= ri * KORNER_K
         if i == 0:
-            if s > 0: blo -= d["acik_pay"]
-            else: bhi += d["acik_pay"]
+            if s > 0: blo -= d["acik_pay"]; lo += MOUTH_PAD
+            else: bhi += d["acik_pay"]; hi -= MOUTH_PAD
         if i == n - 1:
-            if s > 0: bhi += d["acik_pay"]
-            else: blo -= d["acik_pay"]
+            if s > 0: bhi += d["acik_pay"]; hi -= MOUTH_PAD
+            else: blo -= d["acik_pay"]; lo += MOUTH_PAD
         c = list(a); c[k] = lo
         out.append(g.move(g.cyl(ro, hi - lo, AXES[k], center=False), *c))
         c = list(a); c[k] = blo
@@ -81,7 +86,8 @@ def build(d, G, g):
             continue
         k, s = _axis(p, q)          # p'den q'ya yon: hat icine
         th = min(th0, d["halka_oran"] * abs(q[k] - p[k]))   # kisa bacakta bilezik dirsegi asmasin
-        base = p[k] if s > 0 else p[k] - th
+        base = (p[k] + MOUTH_PAD) if s > 0 else p[k] - th
+        th -= MOUTH_PAD
         c = list(p); c[k] = base
-        out.append(g.move(g.cyl(rr, th, AXES[k], center=False), *c))
-    return g.cut(g.fuse(*out), g.fuse(*bore))
+        rings.append(g.move(g.cyl(rr, th, AXES[k], center=False), *c))
+    return g.cut(g.fuse(*(out + rings)), g.fuse(*bore))
