@@ -42,7 +42,8 @@
    "2026-11-20 port/delik (olcu-mimari): port bore hizlari v=Q/(pi d^2/4): A130 A2 d20 94.2 L/dk 5.0, B2 d16 65 5.4, Pi d12 0.9; A35 A d32 279.7 5.8, B d25 191.2 6.5; A41 A d16 94.2 7.8 (yuksek), B d16 5.4, capraz d14 47.1 5.1; A65 P d32 191.2 4.0, T d51 1625.8 13.4 (2xd51 6.7), Pi d10 1.3; A59 P d38 2.8, Pi d19 1.4, T d30 290 6.8; A61 T d80 1905.8 6.3 (tepe, ort ~1.9). A11 -Y duvar gecisi d150 (H24 flans d142 = 89x1.6).",
    "2026-11-20 port-2 (olcu-mimari): v=Q/(pi d^2/4): A168 A/B d10 11.78 L/dk 2.50 m/s (B 8.09 -> 1.72); P d16 47.1 L/dk (4 maca es zamanli) 3.91; T d20 47.1 2.50; A170 cikis d6 0.15 L/dk 0.09; A172/A173 DN32 d32 191.2 L/dk 3.96 (boru ID38 2.81). A23 12 gomme nipel d12/havsa d16 boy 18; yan yuz nipel araligi 20 -> havsa arasi et 4 mm. Hat ucu - port farki 25 hat ucunun hepsinde 0.0 mm (A168 P/T hatsiz).",
    "2026-11-21 A54 B / A55 PA hatlari (olcu-mimari, ikiz_tasarim): kol tarafi alan pi/4(0.14^2-0.09^2)=0.009032 m2 x 3.0 m/s = 1625.8 L/dk. v=Q/(pi d^2/4): eski B d32 33.7 m/s; 2xDN51 6.68 (>6, red); boru 88.9x5 id78.9 5.54 (secildi), 89x4.5 id80 5.39 (210 bar tepe icin et yetersiz: s_gerek 3.94/0.875=4.51); port d76 5.97. Et DIN 2413 benzeri s=pD/(2*Re/1.5), E355: 140 bar 2.63, 210 bar 3.94 mm (+%12.5 tol 4.51 <= 5.0). dp B (L 1.03 m, 2 SR dirsek, giris/cikis) ~0.6 bar. Carpan: kafa hacmi ~9.7 L (silindir 7.7 + hat 2), K_yag 1.5 GPa, 140->286 bar dV=94 cm3, carpan plunger 6.1 mm, tahrik hacmi x2.041=193 cm3; yukselme 15/20/30 ms -> 771/578/385 L/dk. PA 60.3x5.6 id49.1: 20 ms'de 5.09 m/s (d38 8.5), dp ~0.37 bar; port d50 4.91 m/s. On kafa port ligamenti 22/20 mm, cember 140 bar 24/27 MPa.",
-   "2026-12-15 A65 zarf + A55 PB (olcu-mimari, ikiz_tasarim; OLCU_TALEBI-1/2): kartus kapak alani (ISO 7368 kare kenar^2) NG25 3x85^2 + NG32 3x100^2 + NG50 3x140^2 + NG16 65^2 = 114700 mm2 x1.3 = 149110 gerekli. Blok 160x300x160 -> 600x300x150 (yalniz -X, merkez X-2010 -> -2230). Yukseklik 180 RED, 160 -> 150: A13_3 (d120) alt yuz Z = 370-60 = 310 = eski blok ustu @vurus ust (teget 0 mm); yeni ust 300 -> 10 mm; NG50 derinlik 122+20+40 = 182 > 150 -> 3 NG50 yatay yan yuz (+Y Y1.3/S424, +X Y1.4, -Y Y1.5), ust yuz 7 kartus 55900x1.3 = 72670 <= serbest ust 600x300-19600(A64)-1600(A67_1) = 158800; toplam serbest el hesabi 158800+70400(+Y)+65250(-Y)+36000(+X)+45000(-X) = 375450 >= 149110. Ust kartus en derin NG32 85+20 = 105 -> alt kanal 45 >= 40. v=Q/(pi d^2/4): A55 PB d32 faz3 294.8 L/dk 6.11 m/s (d38 4.33; kisa ~33 ms, 10 mm strok / 0.307 m/s), faz5 19.2 L/dk 0.40; PA alt yuz d50 578 L/dk 4.91, A183_2 ara flans id49.1 5.09. T/Pi global ayni; P/T2 z 275/270 -> 260 (H02H/H20H2 uclari Z110), B z 254 -> 245 (A183_1)."
+   "2026-12-15 A65 zarf + A55 PB (olcu-mimari, ikiz_tasarim; OLCU_TALEBI-1/2): kartus kapak alani (ISO 7368 kare kenar^2) NG25 3x85^2 + NG32 3x100^2 + NG50 3x140^2 + NG16 65^2 = 114700 mm2 x1.3 = 149110 gerekli. Blok 160x300x160 -> 600x300x150 (yalniz -X, merkez X-2010 -> -2230). Yukseklik 180 RED, 160 -> 150: A13_3 (d120) alt yuz Z = 370-60 = 310 = eski blok ustu @vurus ust (teget 0 mm); yeni ust 300 -> 10 mm; NG50 derinlik 122+20+40 = 182 > 150 -> 3 NG50 yatay yan yuz (+Y Y1.3/S424, +X Y1.4, -Y Y1.5), ust yuz 7 kartus 55900x1.3 = 72670 <= serbest ust 600x300-19600(A64)-1600(A67_1) = 158800; toplam serbest el hesabi 158800+70400(+Y)+65250(-Y)+36000(+X)+45000(-X) = 375450 >= 149110. Ust kartus en derin NG32 85+20 = 105 -> alt kanal 45 >= 40. v=Q/(pi d^2/4): A55 PB d32 faz3 294.8 L/dk 6.11 m/s (d38 4.33; kisa ~33 ms, 10 mm strok / 0.307 m/s), faz5 19.2 L/dk 0.40; PA alt yuz d50 578 L/dk 4.91, A183_2 ara flans id49.1 5.09. T/Pi global ayni; P/T2 z 275/270 -> 260 (H02H/H20H2 uclari Z110), B z 254 -> 245 (A183_1).",
+   "2026-12-15 olcu-mimari detay15 (DESIGN ASSUMPTION, katalog/standart): 15 temsili parcaya dims.detay eklendi (A65 A130 A131 A132 A133 A52 A101 A61 A63 A64 A183 A123 A182 A143 A67). Hesaplar: A101 T_N 354.9 Nm (S1.8 639 Nm), kama basinci motor 54 / pompa 98 MPa; mil uclari arasi 10 mm -> ceneli (ROTEX) degil bombeli disli kaplin; A132 4xM6 10.9 on germe 4x13.2=52.9 kN vs 210 bar x D1 32 = 16.9 kN; A183 B 4xM12 10.9 222 kN vs 155 kN; A130 ic kanal agi OCP ile dogrulandi (farkli net et >= 5 mm, bagli); A65 ic kanal guzergahi OLCU_TALEBI-3 (A64 inis noktasi T2 ustunde, NG50 yatay bosluklar galeriyi kapatiyor). Dokum: out/olcu_2026-12-15_detay15.txt"
   ],
   "state": "die_closed_at_die_height_400",
   "units": "mm, deg",
@@ -2613,6 +2614,51 @@
      "out_x": -740,
      "port_d": 12,
      "note": "DESIGN ASSUMPTION (2026-11-21): plunger ucu su sogutma yolu temsili: kor delik d26 (x -760..-8) + ic besleme borusu d14/d10 (tup-ici-tup); giris radyal d12 coupling +Y (x-790) -> ic boru -> uc -> halka kanal -> cikis radyal d12 coupling -Y (x-740). Doner rakor/hortum modellenmez; portlar A144 koruyucu icinde (yuva yok)."
+    },
+    "detay": {
+     "not": "DESIGN ASSUMPTION (2026-12-15, katalog: ISO 1179-1 G1/4 port (spot face d25), DIN 2353 GE08-LR1/4 rakor (cizilmez), ISO 3601 O-halka)",
+     "mevcut_su": "water blogu tutarli -> KORUNDU (kor delik d26 x-760..-8, ic boru 14/10, giris +Y x-790, cikis -Y x-740)",
+     "port_yuzleri": {
+      "r_duz": 54.0,
+      "d": 26.0,
+      "adlar": [
+       "in_x",
+       "out_x"
+      ],
+      "not": "kaplin d110 uzerinde x=in_x (+Y) / out_x (-Y) merkezli d26 duz yuz: |y|>=54 bolgesi kesilir (1 mm)"
+     },
+     "port_vida": {
+      "norm": "G1/4 ISO 1179-1",
+      "d": 13.2,
+      "derinlik": 12.0,
+      "not": "duz yuzden iceri; mevcut radyal d12 devam eder"
+     },
+     "rakor": {
+      "ciz": false,
+      "norm": "DIN 2353 GE08-LR1/4 (L8)",
+      "altigen_s": 19.0,
+      "boy": 26.0,
+      "not": "A144 koruyucu icinde, hareketli; doner rakor/hortum modellenmez"
+     },
+     "donus": "mevcut halka kanal (d26 bore - d14 boru) = donus yolu; uc odasi x -30..-8",
+     "uc_kol_sizdirmazlik": {
+      "norm": "ISO 3601 O-halka 31.47x2.62 (temsili)",
+      "kanal_d": 31.5,
+      "x": [
+       -104.0,
+       -100.4
+      ],
+      "not": "su deliginde (d26) uc-kol birlesiminde ic kanal"
+     },
+     "ayrim_izi": {
+      "x": -100.0,
+      "genislik": 0.5,
+      "derinlik": 0.5,
+      "not": "uc (d80) arka yuzunde degistirilebilir uc birlesim izi; kol d50 uzerinde x -100.5..-100 halka kesim"
+     },
+     "bbox_degisimi": "yok",
+     "civata_modeli": "Civata modeli (tum parcalar): ISO 4762 = silindir bas dk x k + ic altigen lokma (s, derinlik t; altigen = polyprism(e=s/cos30) veya basitlestirme silindir d=s); ISO 4017/ISO 4032 = altigen (polyprism, kose capi e) ya da temsili silindir d=e; disli kisim yok. Bas oturma yuzeyine 0.1 mm GOMULU (teget yuz yok). Saft yalniz ayni parca icinde ve ayrik parcaya girmeyecek boyda cizilir.",
+     "kaynak_kayit": "docs/olcu_notlari.md 2026-12-15 detay15; hesap out/olcu_2026-12-15_detay15.txt"
     }
    },
    "local_origin": "Center of the plunger tip front face. Axis along -X: tip x -100..0, rod x -720..-100, coupling x -820..-720. Shown retracted (tip face 10 mm behind pour hole).",
@@ -3160,6 +3206,82 @@
        470
       ]
      ]
+    },
+    "detay": {
+     "not": "DESIGN ASSUMPTION (2026-12-15, katalog: serit kelepce + gerdirme kulagi, ISO 4017 M10 + ISO 4032 somun)",
+     "ayrim": {
+      "x": [
+       -117.0,
+       -108.0
+      ],
+      "genislik_y": 4.0,
+      "not": "her halkada on (-X) noktada y=yc+-2 kesim (halka C seklinde arka bar ile bagli kalir)"
+     },
+     "kulaklar": {
+      "x": [
+       -146.0,
+       -115.0
+      ],
+      "t_y": 8.0,
+      "y_ofset": [
+       2.0,
+       10.0
+      ],
+      "z": [
+       5.0,
+       55.0
+      ],
+      "not": "her halkada 2 kulak: y yc-10..yc-2 ve yc+2..yc+10; x -115'te banda 1 mm gomulu"
+     },
+     "civata": {
+      "norm": "ISO 4017 M10x45 8.8 + ISO 4032 M10",
+      "eksen": "y",
+      "x": -134.0,
+      "z": 30.0,
+      "d": 10,
+      "s": 16,
+      "e": 17.77,
+      "k": 6.4,
+      "somun": {
+       "s": 16,
+       "e": 17.77,
+       "m": 8.4
+      },
+      "bas_y": [
+       -16.4,
+       -9.9
+      ],
+      "somun_y": [
+       9.9,
+       18.3
+      ],
+      "saft_y": [
+       -10.0,
+       18.3
+      ],
+      "not": "y degerleri yc'ye goreli; saft d10 iki kulak + bosluktan gecer"
+     },
+     "hesap": "Bant 60x6 St; M10 8.8 on germe 0.7*640*58 = 26 kN -> bant gerilmesi 26e3/(60*6)=72 MPa < 235",
+     "beklenen_bbox": {
+      "A63_1": [
+       -3166.0,
+       -526.0,
+       70.0,
+       -2900.0,
+       526.0,
+       130.0
+      ],
+      "A63_2": [
+       -3166.0,
+       -526.0,
+       700.0,
+       -2900.0,
+       526.0,
+       760.0
+      ]
+     },
+     "civata_modeli": "Civata modeli (tum parcalar): ISO 4762 = silindir bas dk x k + ic altigen lokma (s, derinlik t; altigen = polyprism(e=s/cos30) veya basitlestirme silindir d=s); ISO 4017/ISO 4032 = altigen (polyprism, kose capi e) ya da temsili silindir d=e; disli kisim yok. Bas oturma yuzeyine 0.1 mm GOMULU (teget yuz yok). Saft yalniz ayni parca icinde ve ayrik parcaya girmeyecek boyda cizilir.",
+     "kaynak_kayit": "docs/olcu_notlari.md 2026-12-15 detay15; hesap out/olcu_2026-12-15_detay15.txt"
     }
    },
    "local_origin": "Tup sirasinin ekseni (X=-3020, Y=0), bandin alt yuzu (z=0). Halkalar tup govdesini sarar; arka barlar A14 arka yuzune (X=-2900) dayanir, valf blogunu (|Y|<60) atlar.",
@@ -3176,14 +3298,7 @@
       0,
       0
      ],
-     "bbox": [
-      -3136.0,
-      -526.0,
-      70.0,
-      -2900.0,
-      526.0,
-      130.0
-     ]
+     "bbox": [-3166.0, -526.0, 70.0, -2900.0, 526.0, 130.0]
     },
     {
      "name": "A63_2",
@@ -3197,14 +3312,7 @@
       0,
       0
      ],
-     "bbox": [
-      -3136.0,
-      -526.0,
-      700.0,
-      -2900.0,
-      526.0,
-      760.0
-     ]
+     "bbox": [-3166.0, -526.0, 700.0, -2900.0, 526.0, 760.0]
     }
    ],
    "note": "Temsili kelepce: 4 halka + 2 arka bar; civata/gerdirme yok."
@@ -3227,6 +3335,71 @@
      "x_end_local": 980,
      "y": -130,
      "block_top_rel": 300
+    },
+    "detay": {
+     "not": "DESIGN ASSUMPTION (2026-12-15, katalog: ISO 6162-2 / SAE J518 Kod 62 -24 (DN38) 4 civatali flans, ISO 4762 M16 10.9)",
+     "riser_alt_flansi": {
+      "norm": "ISO 6162-2 Kod 62 -24",
+      "dn": 38,
+      "dash": "-24 (1 1/2 in)",
+      "A": 79.4,
+      "B": 36.5,
+      "civata_boyu": "M16",
+      "flans": [
+       100.0,
+       60.0
+      ],
+      "t": 30.0,
+      "z": [
+       1120.0,
+       1150.0
+      ],
+      "uzun_eksen": "x",
+      "civata": {
+       "ofset_xy": [
+        [
+         -39.7,
+         -18.25
+        ],
+        [
+         -39.7,
+         18.25
+        ],
+        [
+         39.7,
+         -18.25
+        ],
+        [
+         39.7,
+         18.25
+        ]
+       ],
+       "dk": 24,
+       "k": 16,
+       "s": 14,
+       "t": 8,
+       "bas_z": [
+        1149.9,
+        1165.9
+       ]
+      },
+      "not": "4 riser (risers_y) altinda, A56 ust valf ust yuzu (z1120) ile duz temas; saft cizilmez"
+     },
+     "riser_header": {
+      "baglanti": "kaynakli (set-on), flans yok",
+      "gerekce": "riser boyu 80 mm (z1120..1200): flans cifti + civata basi sigmaz"
+     },
+     "a65_uc_flansi": {
+      "ciz": false,
+      "durum": "OLCU_TALEBI-3 (A65 ACC girisi)",
+      "norm": "ISO 6164 kare 4 civata DN80 25 MPa mertebesi",
+      "not": "A64 inis noktasi A65 lokal (190,-130) blok -Y kenarindan 25 mm tasar ve T2 portunun (x170,z260) ustundedir; flans A67_1'e de carpar. Inis noktasi karari olmadan cizilmez."
+     },
+     "dirsek": "DEGISMEDI (KORNER_K 0.5r karari)",
+     "hesap": "DN38 riser: 2909 L/dk / 4 = 727 L/dk, ic 40 -> 9.6 m/s (mevcut). Kod 62 -24 42 MPa >= 210 bar",
+     "bbox_degisimi": "yok (flans x+-50 = header r50 ile ayni; z 1300 max)",
+     "civata_modeli": "Civata modeli (tum parcalar): ISO 4762 = silindir bas dk x k + ic altigen lokma (s, derinlik t; altigen = polyprism(e=s/cos30) veya basitlestirme silindir d=s); ISO 4017/ISO 4032 = altigen (polyprism, kose capi e) ya da temsili silindir d=e; disli kisim yok. Bas oturma yuzeyine 0.1 mm GOMULU (teget yuz yok). Saft yalniz ayni parca icinde ve ayrik parcaya girmeyecek boyda cizilir.",
+     "kaynak_kayit": "docs/olcu_notlari.md 2026-12-15 detay15; hesap out/olcu_2026-12-15_detay15.txt"
     }
    },
    "local_origin": "Tup sirasi ekseni X=-3020, Y=0, Z=0; eksenler global ile paralel.",
@@ -3476,6 +3649,272 @@
       "Y1.5_not": "NG50 yatay (eksen y), T/T2 portlarina (x 170) yakin; kapak x -30..110, T fittingine 25 mm"
      },
      "bosluk_kontrolu": "kartus bosluklari (D1 x derinlik) planda/z'de kesismez: ust kartus bosluk tabani z>=215 (NG32 300-85), yatay NG50 D1 z 180..270 ve plan bolgeleri ayri (Y1.3 x+-45 y8..150, Y1.4 x158..300 y10..100, Y1.5 x-5..85 y-150..-8)"
+    },
+    "detay": {
+     "not": "DESIGN ASSUMPTION (2026-12-15, katalog: ISO 7368 kartus bosluklari (D1/derinlik hidrolik.json ng_tablosu; t1 ~0.77t, D2 ~0.76 D1 mertebesi), ISO 1179-1 sensor portu)",
+     "kartus_bosluklari": {
+      "ciz": false,
+      "liste": [
+       {
+        "valf": "Y1.8",
+        "NG": 32,
+        "agiz": [
+         -245,
+         90,
+         300
+        ],
+        "eksen_ice": [
+         0,
+         0,
+         -1
+        ],
+        "D1": 60,
+        "t1": 66,
+        "D2": 45,
+        "t": 85,
+        "D3": 32,
+        "kapak": 100,
+        "kapak_civata": "4 x M16 ISO 4762, desen 70x70"
+       },
+       {
+        "valf": "Y1.9",
+        "NG": 32,
+        "agiz": [
+         -245,
+         -20,
+         300
+        ],
+        "eksen_ice": [
+         0,
+         0,
+         -1
+        ],
+        "D1": 60,
+        "t1": 66,
+        "D2": 45,
+        "t": 85,
+        "D3": 32,
+        "kapak": 100,
+        "kapak_civata": "4 x M16 ISO 4762, desen 70x70"
+       },
+       {
+        "valf": "Y1.11",
+        "NG": 16,
+        "agiz": [
+         -245,
+         -112,
+         300
+        ],
+        "eksen_ice": [
+         0,
+         0,
+         -1
+        ],
+        "D1": 32,
+        "t1": 43,
+        "D2": 25,
+        "t": 56,
+        "D3": 16,
+        "kapak": 65,
+        "kapak_civata": "4 x M8 ISO 4762, desen 46x46"
+       },
+       {
+        "valf": "Y1.1",
+        "NG": 25,
+        "agiz": [
+         -135,
+         100,
+         300
+        ],
+        "eksen_ice": [
+         0,
+         0,
+         -1
+        ],
+        "D1": 45,
+        "t1": 56,
+        "D2": 34,
+        "t": 72,
+        "D3": 25,
+        "kapak": 85,
+        "kapak_civata": "4 x M12 ISO 4762, desen 58x58"
+       },
+       {
+        "valf": "Y1.2",
+        "NG": 25,
+        "agiz": [
+         -135,
+         5,
+         300
+        ],
+        "eksen_ice": [
+         0,
+         0,
+         -1
+        ],
+        "D1": 45,
+        "t1": 56,
+        "D2": 34,
+        "t": 72,
+        "D3": 25,
+        "kapak": 85,
+        "kapak_civata": "4 x M12 ISO 4762, desen 58x58"
+       },
+       {
+        "valf": "Y1.6",
+        "NG": 25,
+        "agiz": [
+         -135,
+         -95,
+         300
+        ],
+        "eksen_ice": [
+         0,
+         0,
+         -1
+        ],
+        "D1": 45,
+        "t1": 56,
+        "D2": 34,
+        "t": 72,
+        "D3": 25,
+        "kapak": 85,
+        "kapak_civata": "4 x M12 ISO 4762, desen 58x58"
+       },
+       {
+        "valf": "Y1.7",
+        "NG": 32,
+        "agiz": [
+         101,
+         90,
+         300
+        ],
+        "eksen_ice": [
+         0,
+         0,
+         -1
+        ],
+        "D1": 60,
+        "t1": 66,
+        "D2": 45,
+        "t": 85,
+        "D3": 32,
+        "kapak": 100,
+        "kapak_civata": "4 x M16 ISO 4762, desen 70x70"
+       },
+       {
+        "valf": "Y1.3",
+        "NG": 50,
+        "agiz": [
+         0,
+         150,
+         225
+        ],
+        "eksen_ice": [
+         0,
+         -1,
+         0
+        ],
+        "D1": 90,
+        "t1": 94,
+        "D2": 68,
+        "t": 122,
+        "D3": 50,
+        "kapak": 140,
+        "kapak_civata": "4 x M20 ISO 4762, desen 100x100"
+       },
+       {
+        "valf": "Y1.4",
+        "NG": 50,
+        "agiz": [
+         300,
+         55,
+         225
+        ],
+        "eksen_ice": [
+         -1,
+         0,
+         0
+        ],
+        "D1": 90,
+        "t1": 94,
+        "D2": 68,
+        "t": 122,
+        "D3": 50,
+        "kapak": 140,
+        "kapak_civata": "4 x M20 ISO 4762, desen 100x100"
+       },
+       {
+        "valf": "Y1.5",
+        "NG": 50,
+        "agiz": [
+         40,
+         -150,
+         225
+        ],
+        "eksen_ice": [
+         0,
+         1,
+         0
+        ],
+        "D1": 90,
+        "t1": 94,
+        "D2": 68,
+        "t": 122,
+        "D3": 50,
+        "kapak": 140,
+        "kapak_civata": "4 x M20 ISO 4762, desen 100x100"
+       }
+      ],
+      "gerekce": "Kapaklar cizilmiyor (ust kapaklar A13_3 'ust' vurusta 10 mm bosluga sigmaz); bosluk kesilirse acik delik kalir -> referans/OCP kontrolu icin."
+     },
+     "sensor_portu": {
+      "ciz": true,
+      "ad": "PG (A67_1, DB68.PENJ_G)",
+      "norm": "ISO 1179-1 G1/4",
+      "konum_lokal": [
+       260.0,
+       -100.0,
+       300.0
+      ],
+      "eksen": "-Z",
+      "d": 13.4,
+      "derinlik": 14.0,
+      "spot_face": {
+       "d": 25.0,
+       "derinlik": 0.5
+      },
+      "not": "A67_1 proses disi (d13.0x12) 0.2 cap bosluklu; ic baglanti (egik d6 -> A54.A dugumu) OLCU_TALEBI-3 kapsaminda cizilmez"
+     },
+     "kanal_topolojisi": {
+      "P": "P port -> Y1.1/Y1.2/Y1.6 eksenel, Y1.10 P (+Y yuz)",
+      "ACC": "A64 inis -> Y1.3 eksenel, Y1.8 eksenel (d>=63, 2909 L/dk <=15 m/s)",
+      "AD": "Y1.1/Y1.2/Y1.3 radyal -> Y1.4 (d>=63)",
+      "AA": "Y1.4 -> alt oval A arayuzu; Y1.7/Y1.11 eksenel; A67_1",
+      "B": "+X B port -> Y1.5, Y1.6",
+      "PA": "alt PA -> Y1.8 radyal, Y1.9 eksenel",
+      "PB": "alt PB -> Y1.10 A (+Y)",
+      "T": "T/T2 <- Y1.5, Y1.7, Y1.9, Y1.10, Y1.11 radyal",
+      "Pi": "Pi -> NG6 pilotlar"
+     },
+     "kanallar": {
+      "ciz": false,
+      "durum": "OLCU_TALEBI-3",
+      "engeller": [
+       "A64 inis noktasi (lokal 190,-130, d90) blok -Y kenarindan 25 mm tasar ve T2 portunun (x144..196, z234..286, y<=-110) tam ustunde -> ACC d63 dikey kanal acilamaz",
+       "NG50 yatay bosluklar (D1 90, z180..270) 150 mm blokta alt/ust 30 mm birakir -> x -45..85 ve x 178..300 bolgesinde galeri gecemez; PB (x70) ile Y1.10 (x-135) ve P (x240) ile x-135 kolonu arasi baglanti yok",
+       "Y1.7 (101,90; z215..300) AD yolunu (Y1.3 radyal y>=56 -> Y1.4 eksenel x<178) keser",
+       "A67_1 (260,-100) B portunun (x260..300, z207..283) tam ustunde; sensor kanali yalniz egik d6 ile mumkun"
+      ],
+      "oneri": "hidrolik-muhendisi + olcu-mimari ortak tur: (a) A64 inis y -130 -> ~-45 (A64 dims.main_run.y), (b) Y1.7 ve PB yeri revizyonu veya blok bolme (iki katli sandvic manifold), (c) vurus 'ust' konumunda A13_3 bosluguna gore blok yuksekligi 150 sabit kalir.",
+      "not": "A130 ile ayni dogrulayici (OCP, et>=5) ile denendi; bu kisitlar altinda tum netler icin cakismasiz guzergah bulunamadi."
+     },
+     "tapalar": {
+      "liste": [],
+      "not": "kanallar cizilmedigi icin yok"
+     },
+     "civata_modeli": "Civata modeli (tum parcalar): ISO 4762 = silindir bas dk x k + ic altigen lokma (s, derinlik t; altigen = polyprism(e=s/cos30) veya basitlestirme silindir d=s); ISO 4017/ISO 4032 = altigen (polyprism, kose capi e) ya da temsili silindir d=e; disli kisim yok. Bas oturma yuzeyine 0.1 mm GOMULU (teget yuz yok). Saft yalniz ayni parca icinde ve ayrik parcaya girmeyecek boyda cizilir.",
+     "kaynak_kayit": "docs/olcu_notlari.md 2026-12-15 detay15; hesap out/olcu_2026-12-15_detay15.txt"
     }
    },
    "local_origin": "Vurus ekseni yuksekligi (pos Z = shot z_sel), blok merkezi x/y. Blok A54 arka kafasi ustunde (kafa ust yuzu +150 lokal), servo valf (S424, U16 TDP050EH) +Y yan yuzunde. A64 toplayici boru blok ustune iner.",
@@ -3570,7 +4009,80 @@
     "h": 60,
     "hex_d": 40,
     "hex_h": 15,
-    "z_off": 150
+    "z_off": 150,
+    "detay": {
+     "not": "DESIGN ASSUMPTION (2026-12-15, katalog: G1/4 (ISO 228-1) proses baglantisi ISO 1179-1 port + DIN 3869 ED conta, SW27 altigen, M12x1 A-kodlu konnektor (IEC 61076-2-101))",
+     "profil_z_rel_z_off": {
+      "conta": {
+       "d": 19.0,
+       "z": [
+        0.0,
+        2.0
+       ]
+      },
+      "altigen": {
+       "s": 27.0,
+       "e": 31.18,
+       "z": [
+        2.0,
+        15.0
+       ],
+       "kose_ekseni": "x"
+      },
+      "govde": {
+       "d": 30.0,
+       "z": [
+        15.0,
+        52.0
+       ]
+      },
+      "m12_konnektor": {
+       "d": 16.0,
+       "z": [
+        52.0,
+        60.0
+       ],
+       "tirtil": {
+        "d": 18.0,
+        "z": [
+         54.0,
+         58.0
+        ]
+       }
+      }
+     },
+     "proses_dis": {
+      "norm": "G1/4 A",
+      "d": 13.0,
+      "z": [
+       -12.0,
+       0.1
+      ],
+      "ciz_instance_anahtari": "proses_dis_ciz",
+      "not": "yalniz A67_1 (A65 ustu, A65 detay sensor_portu ile ayni turda). A67_2 A54 on kafa ustunde: A54 portu yok -> cizilmez"
+     },
+     "beklenen_bbox": {
+      "A67_1": [
+       -1985.6,
+       -115.0,
+       138.0,
+       -1954.4,
+       -85.0,
+       210.0
+      ],
+      "A67_2": [
+       -1315.6,
+       -15.0,
+       0.0,
+       -1284.4,
+       15.0,
+       60.0
+      ]
+     },
+     "beklenen_bbox_not": "@alt; dis zarf d40 -> altigen e31.2 (+-15.6): BBOX_SAPMA olur -> script yazilinca instance bbox guncellenecek",
+     "civata_modeli": "Civata modeli (tum parcalar): ISO 4762 = silindir bas dk x k + ic altigen lokma (s, derinlik t; altigen = polyprism(e=s/cos30) veya basitlestirme silindir d=s); ISO 4017/ISO 4032 = altigen (polyprism, kose capi e) ya da temsili silindir d=e; disli kisim yok. Bas oturma yuzeyine 0.1 mm GOMULU (teget yuz yok). Saft yalniz ayni parca icinde ve ayrik parcaya girmeyecek boyda cizilir.",
+     "kaynak_kayit": "docs/olcu_notlari.md 2026-12-15 detay15; hesap out/olcu_2026-12-15_detay15.txt"
+    }
    },
    "local_origin": "Vurus ekseni yuksekligi (pos Z = shot z_sel); verici ekseni x/y; taban z_off (instance bazli).",
    "instances": [
@@ -3587,15 +4099,9 @@
       0
      ],
      "z_off": 300,
-     "bbox": [
-      -1990.0,
-      -120.0,
-      150.0,
-      -1950.0,
-      -80.0,
-      210.0
-     ],
-     "note": "2026-12-15 olcu-mimari, DESIGN ASSUMPTION / ikiz_tasarim: z_off 310 -> 300 (A65 ustu)"
+     "bbox": [-1985.6, -115.0, 138.0, -1954.4, -85.0, 210.0],
+     "note": "2026-12-15 olcu-mimari, DESIGN ASSUMPTION / ikiz_tasarim: z_off 310 -> 300 (A65 ustu)",
+     "proses_dis_ciz": true
     },
     {
      "name": "A67_2",
@@ -3610,14 +4116,8 @@
       0
      ],
      "z_off": 150,
-     "bbox": [
-      -1320.0,
-      -20.0,
-      0.0,
-      -1280.0,
-      20.0,
-      60.0
-     ]
+     "bbox": [-1315.6, -15.0, 0.0, -1284.4, 15.0, 60.0],
+     "proses_dis_ciz": false
     }
    ],
    "note": "A67_1 = DB68.PENJ_G (silindir giris/kafa basinci, A65 blogu ustunde); A67_2 = DB68.PENJ_C (cikis/rot basinci, on kafa ustunde). Temsili."
@@ -3798,6 +4298,64 @@
      "len": 34.0,
      "y_c": -62.0,
      "z": 96.0
+    },
+    "detay": {
+     "not": "DESIGN ASSUMPTION (2026-12-15, katalog: dozaj pompasi/valfi temsili blok, EN 10305-4 6x1 hassas boru (DIN 2353 L6 rakor))",
+     "dozaj_blogu": {
+      "x": [
+       -20.0,
+       20.0
+      ],
+      "y": [
+       -125.0,
+       -85.0
+      ],
+      "z": [
+       40.0,
+       72.1
+      ],
+      "not": "raf altina asili (raf alt yuzu z72, 0.1 gomulu)"
+     },
+     "emis": "rezervuar altindan raf icinden dozaj bloguna (cizilmez, raf kati icinde)",
+     "hat": {
+      "norm": "EN 10305-4 E235 6x1",
+      "od": 6.0,
+      "id": 4.0,
+      "noktalar": [
+       [
+        0.0,
+        -85.1,
+        55.0
+       ],
+       [
+        0.0,
+        -62.0,
+        55.0
+       ],
+       [
+        0.0,
+        -62.0,
+        96.0
+       ]
+      ],
+      "kose": "kose noktasinda d6 silindir dolgu (ayni parca)",
+      "ic_delik": "cizilmez (temsili dolu boru da kabul)",
+      "uclar": "bas: dozaj blogu +Y yuzu (y -85); son: mevcut dozaj nipeli (line d10, y -79..-45, z96) icinde -> nipel ucu A141 yaka dis yuzunde (y -45, izinli temas A141-A143)",
+      "not": "hat rafi (z72..84) delerek gecer (ayni parca); A51 burcuna (r70) en yakin 15 mm, A141'e yalniz nipel ucu temas"
+     },
+     "beklenen_bbox": {
+      "A143_1": [
+       -330.0,
+       -135.0,
+       -110.0,
+       -270.0,
+       -45.0,
+       44.0
+      ]
+     },
+     "beklenen_bbox_not": "z min -78 -> -110 (@alt; vurus takibinde bbox z dz kadar kayar)",
+     "civata_modeli": "Civata modeli (tum parcalar): ISO 4762 = silindir bas dk x k + ic altigen lokma (s, derinlik t; altigen = polyprism(e=s/cos30) veya basitlestirme silindir d=s); ISO 4017/ISO 4032 = altigen (polyprism, kose capi e) ya da temsili silindir d=e; disli kisim yok. Bas oturma yuzeyine 0.1 mm GOMULU (teget yuz yok). Saft yalniz ayni parca icinde ve ayrik parcaya girmeyecek boyda cizilir.",
+     "kaynak_kayit": "docs/olcu_notlari.md 2026-12-15 detay15; hesap out/olcu_2026-12-15_detay15.txt"
     }
    },
    "local_origin": "A141 ile ayni orijin (dolum agzi merkezi, vurus ekseni). Huni -Y yanina konsollu; rezervuar d60x100. DESIGN ASSUMPTION: dozaj hatti temsili.",
@@ -3814,14 +4372,7 @@
       0,
       0
      ],
-     "bbox": [
-      -330.0,
-      -135.0,
-      -78.0,
-      -270.0,
-      -45.0,
-      44.0
-     ]
+     "bbox": [-330.0, -135.0, -110.0, -270.0, -45.0, 44.0]
     }
    ]
   },
@@ -3998,6 +4549,708 @@
        }
       ]
      }
+    },
+    "detay": {
+     "not": "DESIGN ASSUMPTION (2026-12-15, katalog: ISO 7368 NG16 kartus boslugu, DIN 908 tapa, ISO 4762 M6 kapak civatasi; ic devre temsili (hidrolik-muhendisi revize edebilir))",
+     "kartus_bosluklari": {
+      "ciz": true,
+      "liste": [
+       {
+        "ad": "C1_A132_1_Y2",
+        "agiz": [
+         -40.0,
+         100.0,
+         0.0
+        ],
+        "eksen_ice": [
+         0,
+         -1,
+         0
+        ],
+        "D1": 32.0,
+        "t1": 43.0,
+        "D2": 25.0,
+        "t": 56.0,
+        "radyal_net": "B",
+        "eksenel_net": "PK",
+        "civata_delikleri": {
+         "norm": "M6 ISO 4762 dis dibi delik",
+         "d": 5.0,
+         "derinlik": 14.0,
+         "ofset_xz": [
+          [
+           -20,
+           -20
+          ],
+          [
+           -20,
+           20
+          ],
+          [
+           20,
+           -20
+          ],
+          [
+           20,
+           20
+          ]
+         ]
+        }
+       },
+       {
+        "ad": "C2_A132_2_Y3",
+        "agiz": [
+         60.0,
+         100.0,
+         0.0
+        ],
+        "eksen_ice": [
+         0,
+         -1,
+         0
+        ],
+        "D1": 32.0,
+        "t1": 43.0,
+        "D2": 25.0,
+        "t": 56.0,
+        "radyal_net": "A2",
+        "eksenel_net": "PK",
+        "civata_delikleri": {
+         "norm": "M6 ISO 4762 dis dibi delik",
+         "d": 5.0,
+         "derinlik": 14.0,
+         "ofset_xz": [
+          [
+           -20,
+           -20
+          ],
+          [
+           -20,
+           20
+          ],
+          [
+           20,
+           -20
+          ],
+          [
+           20,
+           20
+          ]
+         ]
+        }
+       },
+       {
+        "ad": "C3_A132_3_RV3",
+        "agiz": [
+         -40.0,
+         -100.0,
+         0.0
+        ],
+        "eksen_ice": [
+         0,
+         1,
+         0
+        ],
+        "D1": 32.0,
+        "t1": 43.0,
+        "D2": 25.0,
+        "t": 56.0,
+        "radyal_net": "T",
+        "eksenel_net": "A",
+        "civata_delikleri": {
+         "norm": "M6 ISO 4762 dis dibi delik",
+         "d": 5.0,
+         "derinlik": 14.0,
+         "ofset_xz": [
+          [
+           -20,
+           -20
+          ],
+          [
+           -20,
+           20
+          ],
+          [
+           20,
+           -20
+          ],
+          [
+           20,
+           20
+          ]
+         ]
+        }
+       },
+       {
+        "ad": "C4_A132_4_HIZ",
+        "agiz": [
+         60.0,
+         -100.0,
+         0.0
+        ],
+        "eksen_ice": [
+         0,
+         1,
+         0
+        ],
+        "D1": 32.0,
+        "t1": 43.0,
+        "D2": 25.0,
+        "t": 56.0,
+        "radyal_net": "P",
+        "eksenel_net": "PK",
+        "civata_delikleri": {
+         "norm": "M6 ISO 4762 dis dibi delik",
+         "d": 5.0,
+         "derinlik": 14.0,
+         "ofset_xz": [
+          [
+           -20,
+           -20
+          ],
+          [
+           -20,
+           20
+          ],
+          [
+           20,
+           -20
+          ],
+          [
+           20,
+           20
+          ]
+         ]
+        }
+       }
+      ],
+      "not": "A132 instance'lari ile ayni eksen/agiz. Bosluk: D1 silindiri agizdan t1, D2 silindiri t1..t. A132 eklentisi (kartus govdesi) bu bosluga 0.1 radyal bosluklu oturur -> A130 ve A132 scriptleri AYNI TURDA guncellenmeli (aksi halde A130xA132 GOMULME)."
+     },
+     "kanallar": {
+      "ciz": true,
+      "liste": [
+       {
+        "ad": "PK_Y_x60",
+        "net": "PK",
+        "p0": [
+         60,
+         -50,
+         0
+        ],
+        "p1": [
+         60,
+         50,
+         0
+        ],
+        "d": 16
+       },
+       {
+        "ad": "PK_C1_eks",
+        "net": "PK",
+        "p0": [
+         -40,
+         50,
+         0
+        ],
+        "p1": [
+         -40,
+         -2,
+         0
+        ],
+        "d": 16
+       },
+       {
+        "ad": "A_C3_eks",
+        "net": "A",
+        "p0": [
+         -40,
+         -50,
+         0
+        ],
+        "p1": [
+         -40,
+         -26,
+         0
+        ],
+        "d": 16
+       },
+       {
+        "ad": "PK_X_y6",
+        "net": "PK",
+        "p0": [
+         -130,
+         6,
+         0
+        ],
+        "p1": [
+         60,
+         6,
+         0
+        ],
+        "d": 16,
+        "tapa": "G1/2"
+       },
+       {
+        "ad": "G_manometre",
+        "net": "PK",
+        "p0": [
+         0,
+         0,
+         115
+        ],
+        "p1": [
+         0,
+         0,
+         0
+        ],
+        "d": 8
+       },
+       {
+        "ad": "P_stub",
+        "net": "P",
+        "p0": [
+         140.0,
+         -55,
+         35
+        ],
+        "p1": [
+         130,
+         -55,
+         35
+        ],
+        "d": 20
+       },
+       {
+        "ad": "P_egik",
+        "net": "P",
+        "p0": [
+         130,
+         -55,
+         35
+        ],
+        "p1": [
+         56,
+         -70,
+         55
+        ],
+        "d": 20
+       },
+       {
+        "ad": "P_Z",
+        "net": "P",
+        "p0": [
+         56,
+         -70,
+         90
+        ],
+        "p1": [
+         56,
+         -70,
+         0
+        ],
+        "d": 16,
+        "tapa": "G1/2"
+       },
+       {
+        "ad": "A_X",
+        "net": "A",
+        "p0": [
+         140.0,
+         -55,
+         -35
+        ],
+        "p1": [
+         -40,
+         -55,
+         -35
+        ],
+        "d": 22
+       },
+       {
+        "ad": "A_Z",
+        "net": "A",
+        "p0": [
+         -40,
+         -42,
+         -90
+        ],
+        "p1": [
+         -40,
+         -42,
+         0
+        ],
+        "d": 20,
+        "tapa": "G3/4"
+       },
+       {
+        "ad": "B_stub",
+        "net": "B",
+        "p0": [
+         140.0,
+         55,
+         -35
+        ],
+        "p1": [
+         130,
+         55,
+         -35
+        ],
+        "d": 20
+       },
+       {
+        "ad": "B_egik",
+        "net": "B",
+        "p0": [
+         130,
+         55,
+         -35
+        ],
+        "p1": [
+         -40,
+         74,
+         -32
+        ],
+        "d": 20
+       },
+       {
+        "ad": "B_Z",
+        "net": "B",
+        "p0": [
+         -40,
+         74,
+         -90
+        ],
+        "p1": [
+         -40,
+         74,
+         0
+        ],
+        "d": 20,
+        "tapa": "G3/4"
+       },
+       {
+        "ad": "T_X",
+        "net": "T",
+        "p0": [
+         140.0,
+         55,
+         35
+        ],
+        "p1": [
+         -40,
+         55,
+         35
+        ],
+        "d": 22
+       },
+       {
+        "ad": "T_Y",
+        "net": "T",
+        "p0": [
+         -40,
+         100,
+         52
+        ],
+        "p1": [
+         -40,
+         -80,
+         52
+        ],
+        "d": 22,
+        "tapa": "G3/4"
+       },
+       {
+        "ad": "T_Z",
+        "net": "T",
+        "p0": [
+         -40,
+         -80,
+         90
+        ],
+        "p1": [
+         -40,
+         -80,
+         0
+        ],
+        "d": 16,
+        "tapa": "G1/2"
+       },
+       {
+        "ad": "B2_port",
+        "net": "T",
+        "p0": [
+         115,
+         -100,
+         70
+        ],
+        "p1": [
+         115,
+         -70,
+         70
+        ],
+        "d": 16
+       },
+       {
+        "ad": "B2_X",
+        "net": "T",
+        "p0": [
+         130,
+         -88,
+         70
+        ],
+        "p1": [
+         -40,
+         -88,
+         70
+        ],
+        "d": 10,
+        "tapa": "G1/4"
+       },
+       {
+        "ad": "A2_port",
+        "net": "A2",
+        "p0": [
+         115,
+         -100,
+         20
+        ],
+        "p1": [
+         115,
+         -70,
+         20
+        ],
+        "d": 20
+       },
+       {
+        "ad": "A2_egik",
+        "net": "A2",
+        "p0": [
+         115,
+         -100,
+         20
+        ],
+        "p1": [
+         115,
+         86,
+         -76
+        ],
+        "d": 16
+       },
+       {
+        "ad": "A2_X",
+        "net": "A2",
+        "p0": [
+         130,
+         86,
+         -76
+        ],
+        "p1": [
+         60,
+         86,
+         -76
+        ],
+        "d": 16,
+        "tapa": "G1/2"
+       },
+       {
+        "ad": "A2_Z",
+        "net": "A2",
+        "p0": [
+         60,
+         86,
+         -90
+        ],
+        "p1": [
+         60,
+         86,
+         0
+        ],
+        "d": 16,
+        "tapa": "G1/2"
+       },
+       {
+        "ad": "Pi_X",
+        "net": "Pi",
+        "p0": [
+         140.0,
+         0,
+         0
+        ],
+        "p1": [
+         98,
+         0,
+         0
+        ],
+        "d": 6
+       },
+       {
+        "ad": "Pi_Y",
+        "net": "Pi",
+        "p0": [
+         98,
+         100,
+         0
+        ],
+        "p1": [
+         98,
+         -80,
+         0
+        ],
+        "d": 6,
+        "tapa": "G1/8"
+       }
+      ],
+      "egik_delik": "Eksen-disi (egik) delik: p0->p1, L=|p1-p0|; c=g.cyl(d/2,L,'x',center=False); c=g.rot(c,'y',-deg(asin(dz/L))); c=g.rot(c,'z',deg(atan2(dy,dx))); c=g.move(c,*p0). Eksene paralel delikler ayni formulle de kurulabilir.",
+      "not": "Lokal koordinat (blok merkezi). Stub'tan gelen kanallar stub icinde x140'tan baslar (stub kati, ucu tapali temsil korunur). Dogrulama: farkli net arasi et >= 5 mm (d<=8 icin 3), dis yuzeye et >= 5 (tapali/port agizlari haric), her net bagli (OCP, out/olcu_2026-12-15_detay15.txt)."
+     },
+     "islev_eslemesi": {
+      "C4_A132_4": "hiz/basinc: radyal P -> eksenel PK",
+      "C1_A132_1": "Y2: eksenel PK <-> radyal B",
+      "C2_A132_2": "Y3: eksenel PK <-> radyal A2",
+      "C3_A132_3": "RV3: eksenel A -> radyal T",
+      "B2": "B2 -> T dogrudan (Y3 donus kolu temsili)",
+      "manometre": "ust gauge_port -> PK",
+      "Pi": "Pi stub -> Y galerisi x98 (kapak X portlari ve kapak ici pilot kanallari cizilmez)",
+      "not": "Geometrik temsil: 4 x 2-yollu kartusla tam 4/3 kapama + itici devresi kurulamaz; A yolu yalniz RV3 uzerinden T'ye bagli. hidrolik_mantik modeli esas; RISK listesinde."
+     },
+     "tapalar": {
+      "norm": "DIN 908 (silindirik disli, yakali, ic altigen) - yaka havsada gomulu",
+      "model": "DIN 908 tapa modeli: delik yuzeyden L derinlige kadar KESILMEZ (delik p0'i yuzeyden L iceride baslar); yuzeye d=dk+1, 0.6 derin havsa kesilir ve icine d=dk, 0.5 yuksek yaka doldurulur (yaka ustu yuzeyden 0.1 asagida). Yuzeyden tasma yok -> bbox degismez.",
+      "liste": [
+       {
+        "kanal": "PK_X_y6",
+        "yuz": "-X",
+        "konum": [
+         -130,
+         6,
+         0
+        ],
+        "dis": "G1/2",
+        "dk": 26,
+        "k": 5,
+        "L": 14
+       },
+       {
+        "kanal": "P_Z",
+        "yuz": "+Z",
+        "konum": [
+         56,
+         -70,
+         90
+        ],
+        "dis": "G1/2",
+        "dk": 26,
+        "k": 5,
+        "L": 14
+       },
+       {
+        "kanal": "A_Z",
+        "yuz": "-Z",
+        "konum": [
+         -40,
+         -42,
+         -90
+        ],
+        "dis": "G3/4",
+        "dk": 32,
+        "k": 6,
+        "L": 16
+       },
+       {
+        "kanal": "B_Z",
+        "yuz": "-Z",
+        "konum": [
+         -40,
+         74,
+         -90
+        ],
+        "dis": "G3/4",
+        "dk": 32,
+        "k": 6,
+        "L": 16
+       },
+       {
+        "kanal": "T_Y",
+        "yuz": "+Y",
+        "konum": [
+         -40,
+         100,
+         52
+        ],
+        "dis": "G3/4",
+        "dk": 32,
+        "k": 6,
+        "L": 16
+       },
+       {
+        "kanal": "T_Z",
+        "yuz": "+Z",
+        "konum": [
+         -40,
+         -80,
+         90
+        ],
+        "dis": "G1/2",
+        "dk": 26,
+        "k": 5,
+        "L": 14
+       },
+       {
+        "kanal": "B2_X",
+        "yuz": "+X",
+        "konum": [
+         130,
+         -88,
+         70
+        ],
+        "dis": "G1/4",
+        "dk": 18,
+        "k": 4,
+        "L": 12
+       },
+       {
+        "kanal": "A2_X",
+        "yuz": "+X",
+        "konum": [
+         130,
+         86,
+         -76
+        ],
+        "dis": "G1/2",
+        "dk": 26,
+        "k": 5,
+        "L": 14
+       },
+       {
+        "kanal": "A2_Z",
+        "yuz": "-Z",
+        "konum": [
+         60,
+         86,
+         -90
+        ],
+        "dis": "G1/2",
+        "dk": 26,
+        "k": 5,
+        "L": 14
+       },
+       {
+        "kanal": "Pi_Y",
+        "yuz": "+Y",
+        "konum": [
+         98,
+         100,
+         0
+        ],
+        "dis": "G1/8",
+        "dk": 14,
+        "k": 3,
+        "L": 8
+       }
+      ]
+     },
+     "civata_modeli": "Civata modeli (tum parcalar): ISO 4762 = silindir bas dk x k + ic altigen lokma (s, derinlik t; altigen = polyprism(e=s/cos30) veya basitlestirme silindir d=s); ISO 4017/ISO 4032 = altigen (polyprism, kose capi e) ya da temsili silindir d=e; disli kisim yok. Bas oturma yuzeyine 0.1 mm GOMULU (teget yuz yok). Saft yalniz ayni parca icinde ve ayrik parcaya girmeyecek boyda cizilir.",
+     "kaynak_kayit": "docs/olcu_notlari.md 2026-12-15 detay15; hesap out/olcu_2026-12-15_detay15.txt"
     }
    },
    "local_origin": "Blok merkezi. P/T/A/B kisa tapali stub +X (arka) yuzunde (sirasiyla y-55 z35 / y55 z35 / y-55 z-35 / y55 z-35); PT1/manometre portu ust yuzde. Ek portlar dims.ports.ek_portlar: A2/B2 -Y yuzunde flush delik, Pi +X yuz merkezinde d12 stub (x 130..160).",
@@ -4040,6 +5293,64 @@
      "web_y": 120,
      "web_z0": -170.0,
      "web_z1": -110.0
+    },
+    "detay": {
+     "not": "DESIGN ASSUMPTION (2026-12-15, katalog: ikiye bolunmus civatali bilezik; ISO 4762 M12 10.9 + ISO 4032 somun; havsali oturma)",
+     "ayrim": {
+      "duzlem": "z=0 (yatay)",
+      "bosluk": 2.0,
+      "kesim": "her bilezikte box(len, 2*131, 2) z -1..1; web (z<-110) kesilmez",
+      "not": "Ust yarim yalniz civatalar uzerinden baglidir: civata basi/somun oturma yuzeyine 0.1 gomulu, saft d12 bosluktan gecer -> tek kati."
+     },
+     "civatalar": {
+      "norm": "ISO 4762 M12x80 10.9 + ISO 4032 M12",
+      "adet_bilezik_basina": 2,
+      "y": [
+       -116.0,
+       116.0
+      ],
+      "x": "her bilezik ortasi (x_start + len/2)",
+      "delik_d": 13.5,
+      "delik_z": [
+       -30.0,
+       30.0
+      ],
+      "havsa_d": 20.0,
+      "ust_oturma_z": 30.0,
+      "alt_oturma_z": -30.0,
+      "bas": {
+       "dk": 18,
+       "k": 12,
+       "s": 10,
+       "t": 6,
+       "z": [
+        29.9,
+        41.9
+       ]
+      },
+      "somun": {
+       "s": 18,
+       "e": 19.85,
+       "m": 10.8,
+       "z": [
+        -40.7,
+        -29.9
+       ],
+       "model": "temsili silindir d=e"
+      },
+      "saft": {
+       "d": 12.0,
+       "z": [
+        -30.0,
+        30.0
+       ]
+      },
+      "havsa_kesimi": "ust: d20 silindir z 30..135 (y=+-116); alt: d20 z -135..-30 (yalniz bilezik halkasi icinde etkili)"
+     },
+     "hesap": "On germe 0.7*940*84.3 = 55.5 kN/civata; A130+kartus ~100 kg -> surtunme emniyeti >> 10",
+     "bbox_degisimi": "yok (bas y<=125, z<=41.9; halka r130 disina 2.8 mm radyal tasar ama bbox kutusu icinde)",
+     "civata_modeli": "Civata modeli (tum parcalar): ISO 4762 = silindir bas dk x k + ic altigen lokma (s, derinlik t; altigen = polyprism(e=s/cos30) veya basitlestirme silindir d=s); ISO 4017/ISO 4032 = altigen (polyprism, kose capi e) ya da temsili silindir d=e; disli kisim yok. Bas oturma yuzeyine 0.1 mm GOMULU (teget yuz yok). Saft yalniz ayni parca icinde ve ayrik parcaya girmeyecek boyda cizilir.",
+     "kaynak_kayit": "docs/olcu_notlari.md 2026-12-15 detay15; hesap out/olcu_2026-12-15_detay15.txt"
     }
    },
    "local_origin": "A35 ekseni, A35 flans montaj yuzu (x=0), +X arkaya. Bilezik ic cap 204 (A35 govde 200'e 2 mm bosluk, civatali kelepce temsili); dikmeler bilezik altindan blok ustune.",
@@ -4078,6 +5389,104 @@
     "body": {
      "d": 36,
      "len": 45
+    },
+    "detay": {
+     "not": "DESIGN ASSUMPTION (2026-12-15, katalog: ISO 7368 NG16 kartus (D1 32/D2 25) + kompakt kapak 56x56 (ISO 7368 kapak 65 ve 46x46 M8 deseni mevcut 56 flansa sigmaz -> 40x40 4xM6 ISO 4762 10.9; sapma RISK listesinde))",
+     "eklenti": {
+      "not": "Kartus govdesi bosluga (-Y lokal, blok icine) girer; capi A130 boslugundan 0.2 kucuk (0.1 radyal), dip 0.2 kisa: temas yok, teget yok.",
+      "kademeler": [
+       {
+        "d": 31.8,
+        "y": [
+         -43.0,
+         0.0
+        ]
+       },
+       {
+        "d": 24.8,
+        "y": [
+         -55.8,
+         -43.0
+        ]
+       }
+      ],
+      "oring_kanali": {
+       "d_dip": 28.0,
+       "y": [
+        -12.0,
+        -9.0
+       ],
+       "not": "ISO 3601 O-halka kanali (D1 kademesinde), kesim halka d31.8->28.0"
+      }
+     },
+     "civatalar": {
+      "norm": "ISO 4762 M6x30 10.9",
+      "adet": 4,
+      "ofset_xz": [
+       [
+        -20,
+        -20
+       ],
+       [
+        -20,
+        20
+       ],
+       [
+        20,
+        -20
+       ],
+       [
+        20,
+        20
+       ]
+      ],
+      "dk": 10,
+      "k": 6,
+      "s": 5,
+      "t": 3,
+      "bas_y": [
+       15.9,
+       21.9
+      ],
+      "not": "Bas flans ust yuzunde (y16) 0.1 gomulu; saft cizilmez (flans icinde). A130'da karsi M6 dis dibi delikleri (d5x14) var."
+     },
+     "beklenen_bbox": {
+      "A132_1": [
+       2022.0,
+       44.2,
+       -288.0,
+       2078.0,
+       161.0,
+       -232.0
+      ],
+      "A132_2": [
+       2122.0,
+       44.2,
+       -288.0,
+       2178.0,
+       161.0,
+       -232.0
+      ],
+      "A132_3": [
+       2022.0,
+       -161.0,
+       -288.0,
+       2078.0,
+       -44.2,
+       -232.0
+      ],
+      "A132_4": [
+       2122.0,
+       -161.0,
+       -288.0,
+       2178.0,
+       -44.2,
+       -232.0
+      ]
+     },
+     "beklenen_bbox_not": "Script yazilinca instance bbox'lari bu degerlere guncellenecek (simdi BBOX_SAPMA uretmesin diye dims'te).",
+     "civata_modeli": "Civata modeli (tum parcalar): ISO 4762 = silindir bas dk x k + ic altigen lokma (s, derinlik t; altigen = polyprism(e=s/cos30) veya basitlestirme silindir d=s); ISO 4017/ISO 4032 = altigen (polyprism, kose capi e) ya da temsili silindir d=e; disli kisim yok. Bas oturma yuzeyine 0.1 mm GOMULU (teget yuz yok). Saft yalniz ayni parca icinde ve ayrik parcaya girmeyecek boyda cizilir.",
+     "kaynak_kayit": "docs/olcu_notlari.md 2026-12-15 detay15; hesap out/olcu_2026-12-15_detay15.txt"
     }
    },
    "local_origin": "Blok yan yuzu merkezi; govde +Y yonunde (flans y 0..16, govde 16..61).",
@@ -4094,14 +5503,7 @@
       0,
       0
      ],
-     "bbox": [
-      2022.0,
-      100.0,
-      -288.0,
-      2078.0,
-      161.0,
-      -232.0
-     ]
+     "bbox": [2022.0, 44.2, -288.0, 2078.0, 161.0, -232.0]
     },
     {
      "name": "A132_2",
@@ -4115,14 +5517,7 @@
       0,
       0
      ],
-     "bbox": [
-      2122.0,
-      100.0,
-      -288.0,
-      2178.0,
-      161.0,
-      -232.0
-     ]
+     "bbox": [2122.0, 44.2, -288.0, 2178.0, 161.0, -232.0]
     },
     {
      "name": "A132_3",
@@ -4136,14 +5531,7 @@
       0,
       180
      ],
-     "bbox": [
-      2022.0,
-      -161.0,
-      -288.0,
-      2078.0,
-      -100.0,
-      -232.0
-     ]
+     "bbox": [2022.0, -161.0, -288.0, 2078.0, -44.2, -232.0]
     },
     {
      "name": "A132_4",
@@ -4157,14 +5545,7 @@
       0,
       180
      ],
-     "bbox": [
-      2122.0,
-      -161.0,
-      -288.0,
-      2178.0,
-      -100.0,
-      -232.0
-     ]
+     "bbox": [2122.0, -161.0, -288.0, 2178.0, -44.2, -232.0]
     }
    ],
    "note": "A132_1=Y2 (kapama yon), _2=Y3 (itici yon), _3=RV3 (kapama emniyet, varsayim), _4=kapama hiz/basinc kartusu (varsayim). Temsili."
@@ -4181,6 +5562,59 @@
      "size_y": 28,
      "size_z": 24,
      "y_center": 30
+    },
+    "detay": {
+     "not": "DESIGN ASSUMPTION (2026-12-15, katalog: DIN EN 175301-803 Form A (eski DIN 43650 A / ISO 4400) konnektor, M16x1.5 (PG9) kablo rakoru; bobin somunu)",
+     "bobin": {
+      "d": 46.0,
+      "y": [
+       0.0,
+       52.0
+      ],
+      "not": "coil.len 60 = zarf: bobin 52 + somun 8"
+     },
+     "somun": {
+      "tip": "tirtilli bobin somunu (temsili silindir)",
+      "d": 26.0,
+      "y": [
+       52.0,
+       60.0
+      ],
+      "ic_tup": {
+       "d": 14.0,
+       "y": [
+        56.0,
+        60.1
+       ],
+       "not": "armatur tupu ucu; somun icinden 0.1 cikmaz: y 56..59.9 kesim derinligi 0.5 ile iz",
+       "iz_derinlik": 0.5
+      }
+     },
+     "konnektor": {
+      "norm": "DIN EN 175301-803 Form A",
+      "govde": "mevcut connector kutusu 26x28x24 (degismez)",
+      "kontak_araligi": 18.0,
+      "vida": {
+       "tip": "M3 merkez vidasi (yuvasi kesim)",
+       "d": 5.5,
+       "derinlik": 1.0,
+       "not": "kutu ust yuzune 1 mm kesim, merkez"
+      },
+      "kablo_rakoru": {
+       "norm": "M16x1.5 (PG9)",
+       "d": 20.0,
+       "eksen": "y",
+       "y": [
+        43.9,
+        56.0
+       ],
+       "z_merkez": "kutu merkezi (z = coil.d/2 + size_z/2 - 2)",
+       "not": "kutu +Y yuzunden 0.1 gomulu cikar; bbox icinde (y<=60, z kutu icinde)"
+      }
+     },
+     "bbox_degisimi": "yok",
+     "civata_modeli": "Civata modeli (tum parcalar): ISO 4762 = silindir bas dk x k + ic altigen lokma (s, derinlik t; altigen = polyprism(e=s/cos30) veya basitlestirme silindir d=s); ISO 4017/ISO 4032 = altigen (polyprism, kose capi e) ya da temsili silindir d=e; disli kisim yok. Bas oturma yuzeyine 0.1 mm GOMULU (teget yuz yok). Saft yalniz ayni parca icinde ve ayrik parcaya girmeyecek boyda cizilir.",
+     "kaynak_kayit": "docs/olcu_notlari.md 2026-12-15 detay15; hesap out/olcu_2026-12-15_detay15.txt"
     }
    },
    "local_origin": "Kartus govde ucu yuzu merkezi; bobin +Y yonunde, DIN konnektor +Z.",
@@ -4500,6 +5934,276 @@
      "hat": "H24",
      "hiz_m_s": 6.32,
      "not": "TASARIM VARSAYIMI (ikiz_tasarim, 2026-11-20, olcu-mimari): global (1000,-470,-800). Cikinti yok (bbox degismez); H24 flansi (d142, t14, Y -484..-470) tank yuzune A11 -Y duvar gecisi (d150) icinden civatalanir. Tank ici RF1'e (+Y, x-170) ic boru cizilmez. Port z 350 (310..390) yag seviyesi altinda (~%80 = 436)."
+    },
+    "detay": {
+     "not": "DESIGN ASSUMPTION (2026-12-15, katalog: ISO 4017 + ISO 7089 civata/pul, NBR conta 3 mm (ust) / 2 mm (yan) - conta cizilmez; tank sac kapak tipik katalog)",
+     "ust_kapak": {
+      "cizgi": {
+       "not": "kapak siniri izi: 1x1 mm oluk (dikdortgen x+-755, y+-460) ust yuzde",
+       "x": 755.0,
+       "y": 460.0,
+       "genislik": 1.0,
+       "derinlik": 1.0
+      },
+      "civata": {
+       "norm": "ISO 4017 M10x25 8.8 + ISO 7089 10",
+       "adet": 32,
+       "konumlar_xy": [
+        [
+         -745.0,
+         -450.0
+        ],
+        [
+         -596.0,
+         -450.0
+        ],
+        [
+         -447.0,
+         -450.0
+        ],
+        [
+         -298.0,
+         -450.0
+        ],
+        [
+         -149.0,
+         -450.0
+        ],
+        [
+         0.0,
+         -450.0
+        ],
+        [
+         149.0,
+         -450.0
+        ],
+        [
+         298.0,
+         -450.0
+        ],
+        [
+         447.0,
+         -450.0
+        ],
+        [
+         596.0,
+         -450.0
+        ],
+        [
+         745.0,
+         -450.0
+        ],
+        [
+         -745.0,
+         450.0
+        ],
+        [
+         -596.0,
+         450.0
+        ],
+        [
+         -447.0,
+         450.0
+        ],
+        [
+         -298.0,
+         450.0
+        ],
+        [
+         -149.0,
+         450.0
+        ],
+        [
+         0.0,
+         450.0
+        ],
+        [
+         149.0,
+         450.0
+        ],
+        [
+         298.0,
+         450.0
+        ],
+        [
+         447.0,
+         450.0
+        ],
+        [
+         596.0,
+         450.0
+        ],
+        [
+         745.0,
+         450.0
+        ],
+        [
+         -745.0,
+         -300.0
+        ],
+        [
+         -745.0,
+         -150.0
+        ],
+        [
+         -745.0,
+         0.0
+        ],
+        [
+         -745.0,
+         150.0
+        ],
+        [
+         -745.0,
+         300.0
+        ],
+        [
+         745.0,
+         -300.0
+        ],
+        [
+         745.0,
+         -150.0
+        ],
+        [
+         745.0,
+         0.0
+        ],
+        [
+         745.0,
+         150.0
+        ],
+        [
+         745.0,
+         300.0
+        ]
+       ],
+       "d": 10,
+       "s": 16,
+       "e": 17.77,
+       "k": 6.4,
+       "pul": {
+        "d1": 10.5,
+        "d2": 20,
+        "h": 2.0
+       },
+       "pul_z": [
+        544.9,
+        546.9
+       ],
+       "bas_z": [
+        546.9,
+        553.3
+       ]
+      },
+      "conta": {
+       "malzeme": "NBR",
+       "t": 3.0,
+       "ciz": false
+      }
+     },
+     "yan_kapak": {
+      "civata": {
+       "norm": "ISO 4017 M8x20 8.8 + ISO 7089 8",
+       "adet": 16,
+       "konumlar_xz": [
+        [
+         -510.0,
+         180.0
+        ],
+        [
+         -430.0,
+         180.0
+        ],
+        [
+         -345.0,
+         180.0
+        ],
+        [
+         -260.0,
+         180.0
+        ],
+        [
+         -175.0,
+         180.0
+        ],
+        [
+         -70.0,
+         180.0
+        ],
+        [
+         -510.0,
+         440.0
+        ],
+        [
+         -430.0,
+         440.0
+        ],
+        [
+         -345.0,
+         440.0
+        ],
+        [
+         -260.0,
+         440.0
+        ],
+        [
+         -175.0,
+         440.0
+        ],
+        [
+         -70.0,
+         440.0
+        ],
+        [
+         -510.0,
+         266.7
+        ],
+        [
+         -510.0,
+         353.3
+        ],
+        [
+         -70.0,
+         266.7
+        ],
+        [
+         -70.0,
+         353.3
+        ]
+       ],
+       "d": 8,
+       "s": 13,
+       "e": 14.38,
+       "k": 5.3,
+       "pul": {
+        "d1": 8.4,
+        "d2": 16,
+        "h": 1.6
+       },
+       "pul_y": "kapak dis yuzu (side_face_y + thk = 478) -0.1 .. +1.6",
+       "bas_y": "pul ustu .. +5.3",
+       "not": "yon side_face_y isaretinden; dolum agzi (d90) ve donus filtresi kapagi (d140) disinda"
+      },
+      "conta": {
+       "malzeme": "NBR",
+       "t": 2.0,
+       "ciz": false
+      }
+     },
+     "beklenen_bbox": {
+      "A61_1": [
+       605.0,
+       -470.0,
+       -1150.0,
+       2135.0,
+       495.0,
+       -596.7
+      ]
+     },
+     "beklenen_bbox_not": "z max -605 -> -596.7 (ust civata bas+pul 8.3); A11 ust plaka alti Z-570 ile 26.7 mm",
+     "civata_modeli": "Civata modeli (tum parcalar): ISO 4762 = silindir bas dk x k + ic altigen lokma (s, derinlik t; altigen = polyprism(e=s/cos30) veya basitlestirme silindir d=s); ISO 4017/ISO 4032 = altigen (polyprism, kose capi e) ya da temsili silindir d=e; disli kisim yok. Bas oturma yuzeyine 0.1 mm GOMULU (teget yuz yok). Saft yalniz ayni parca icinde ve ayrik parcaya girmeyecek boyda cizilir.",
+     "kaynak_kayit": "docs/olcu_notlari.md 2026-12-15 detay15; hesap out/olcu_2026-12-15_detay15.txt"
     }
    },
    "local_origin": "Center of the bottom face (on floor). Local axes parallel to global; z 0..545. Erisim (+Y) yuzu y=+470.",
@@ -4516,14 +6220,7 @@
       0,
       0
      ],
-     "bbox": [
-      605.0,
-      -470.0,
-      -1150.0,
-      2135.0,
-      495.0,
-      -605.0
-     ]
+     "bbox": [605.0, -470.0, -1150.0, 2135.0, 495.0, -596.7]
     }
    ]
   },
@@ -4747,7 +6444,111 @@
      "thk": 10
     },
     "note": "A123_1 = P1 dusey hat kelepcesi (varsayilan), A123_2 = P2 yatay hat altindan (instance ezmesi). 2026-11-19 rev: ikisi de A62 taban plakasi ustunde (Z=-1120), clamp_z plaka ustunden. 2026-11-20 rev3: A62 ile rijit (rz 90), plaka ustunde X 2960 / 2940, Y 485 / 705. ESKI 2026-11-19 rev2: A62 ile rijit tasindi (rz 180), plaka ustunde X 2725 / 2505, Y +",
-    "varsayim": "ikiz_tasarim varsayimi: lama dikme + yarim kelepce temsili, A62 taban plakasina 2 civata (cizilmez)"
+    "varsayim": "ikiz_tasarim varsayimi: lama dikme + yarim kelepce temsili, A62 taban plakasina 2 civata (cizilmez)",
+    "detay": {
+     "not": "DESIGN ASSUMPTION (2026-12-15, katalog: DIN 3015-2 (agir seri) grup 5 OD48 / DIN 3015-1 (standart seri) grup 3 OD25 kelepce yarimlari (PP) + ISO 4017 civata)",
+     "A123_1": {
+      "norm": "DIN 3015-2 grup 5",
+      "govde": {
+       "x": [
+        -50.0,
+        50.0
+       ],
+       "y": [
+        -32.0,
+        32.0
+       ],
+       "h": 40.0
+      },
+      "ayrim_y": [
+       -0.5,
+       0.5
+      ],
+      "civata": {
+       "norm": "ISO 4017 M10x70",
+       "eksen": "y (lokal)",
+       "x": [
+        -40.0,
+        40.0
+       ],
+       "d": 10,
+       "s": 16,
+       "e": 17.77,
+       "k": 6.4,
+       "bas_y": [
+        31.9,
+        38.3
+       ],
+       "saft_y": [
+        -20.0,
+        32.0
+       ]
+      },
+      "not": "mevcut halka (ring) yerine govde; bore = pipe_od (A122 ile izinli temas); alt yarim dikme ile kaynasik"
+     },
+     "A123_2": {
+      "norm": "DIN 3015-1 grup 3",
+      "govde": {
+       "x": [
+        -29.0,
+        29.0
+       ],
+       "z_rel": [
+        -22.0,
+        22.0
+       ],
+       "y": [
+        -15.0,
+        15.0
+       ]
+      },
+      "ayrim_z_rel": [
+       -0.5,
+       0.5
+      ],
+      "civata": {
+       "norm": "ISO 4017 M6x50",
+       "eksen": "z",
+       "x": [
+        -22.0,
+        22.0
+       ],
+       "d": 6,
+       "s": 10,
+       "e": 11.05,
+       "k": 4.0,
+       "bas_z_rel": [
+        21.9,
+        25.9
+       ],
+       "saft_z_rel": [
+        -15.0,
+        22.0
+       ]
+      }
+     },
+     "secim": "instance 'clamp.axis' z -> A123_1 tipi, y -> A123_2 tipi",
+     "beklenen_bbox": {
+      "A123_1": [
+       2921.7,
+       435.0,
+       -1120.0,
+       3047.0,
+       535.0,
+       -580.0
+      ],
+      "A123_2": [
+       2910.0,
+       676.0,
+       -1120.0,
+       2970.0,
+       734.0,
+       -674.1
+      ]
+     },
+     "civata_modeli": "Civata modeli (tum parcalar): ISO 4762 = silindir bas dk x k + ic altigen lokma (s, derinlik t; altigen = polyprism(e=s/cos30) veya basitlestirme silindir d=s); ISO 4017/ISO 4032 = altigen (polyprism, kose capi e) ya da temsili silindir d=e; disli kisim yok. Bas oturma yuzeyine 0.1 mm GOMULU (teget yuz yok). Saft yalniz ayni parca icinde ve ayrik parcaya girmeyecek boyda cizilir.",
+     "kaynak_kayit": "docs/olcu_notlari.md 2026-12-15 detay15; hesap out/olcu_2026-12-15_detay15.txt"
+    }
    },
    "local_origin": "Oturma yuzu (A62 taban plakasi ustu Z=-1120 ya da zemin), boru ekseninin dusey izdusumu; eksenler instance rot ile (2026-11-19 rev2: rz 180).",
    "instances": [
@@ -4763,14 +6564,7 @@
       0,
       90
      ],
-     "bbox": [
-      2928.0,
-      435.0,
-      -1120.0,
-      3047.0,
-      535.0,
-      -580.0
-     ]
+     "bbox": [2921.7, 435.0, -1120.0, 3047.0, 535.0, -580.0]
     },
     {
      "name": "A123_2",
@@ -4808,14 +6602,7 @@
       ],
       "thk": 10
      },
-     "bbox": [
-      2910.0,
-      680.0,
-      -1120.0,
-      2970.0,
-      730.0,
-      -681.5
-     ]
+     "bbox": [2910.0, 676.0, -1120.0, 2970.0, 734.0, -674.1]
     }
    ]
   },
@@ -5438,7 +7225,94 @@
       "groove_depth": 1.5
      }
     ],
-    "varsayim": "ikiz_tasarim varsayimi: on uc d44 (1.75 in) kamali, 70 mm kampana icine uzanir (kaplin modellenmedi); spline yuzeysel kanal ile basitlestirildi"
+    "varsayim": "ikiz_tasarim varsayimi: on uc d44 (1.75 in) kamali, 70 mm kampana icine uzanir (kaplin modellenmedi); spline yuzeysel kanal ile basitlestirildi",
+    "detay": {
+     "not": "DESIGN ASSUMPTION (2026-12-15, katalog: DIN 5480 W38x2x18 / W30x2x14 kama mili; bombeli disli kaplin (KTR BoWex M tipi mertebesi, poliamid manson); DIN 6885-1 kama)",
+     "splines_din5480": [
+      {
+       "norm": "DIN 5480 W38x2x18",
+       "d": 38,
+       "local_x_range": [
+        170,
+        224
+       ],
+       "teeth": 18,
+       "groove_w": 3.1,
+       "groove_depth": 2.0
+      },
+      {
+       "norm": "DIN 5480 W30x2x14",
+       "d": 30,
+       "local_x_range": [
+        378,
+        412
+       ],
+       "teeth": 14,
+       "groove_w": 3.1,
+       "groove_depth": 2.0
+      }
+     ],
+     "splines_not": "Script dims.splines yerine detay.splines_din5480 kullanir (mevcut splines geriye uyum icin korunur). Oluk = box(len, w, 2*depth) r'de, z adet dondurulur.",
+     "kaplin": {
+      "tip": "bombeli disli kaplin, A101 scripti ICINDE (ayri BOM instance'i yok)",
+      "motor_gobegi": {
+       "bore": 75.4,
+       "od": 110.0,
+       "x": [
+        -79.0,
+        -9.0
+       ],
+       "disli_tac": {
+        "d": 128.0,
+        "ic_d": 75.4,
+        "x": [
+         -39.0,
+         -9.0
+        ]
+       },
+       "not": "motor mili d75'e 0.2 cap bosluk (gercekte H7/k6); A120 ile temas yok"
+      },
+      "pompa_gobegi": {
+       "od": 90.0,
+       "x": [
+        0.0,
+        62.0
+       ],
+       "disli_tac": {
+        "d": 128.0,
+        "x": [
+         0.0,
+         30.0
+        ]
+       },
+       "not": "mil ile kaynasik (fuse)"
+      },
+      "manson": {
+       "od": 165.0,
+       "id": 124.0,
+       "x": [
+        -41.0,
+        32.0
+       ],
+       "not": "id 124 < tac 128: 2 mm radyal ortusme (ayni parca, baglanti)"
+      },
+      "bosluk_gobekler": 9.0,
+      "kaplin_kampana_icinde": true
+     },
+     "oneri": "Ileride ayri parca (A101K) + bom/STEP sayisi 301->302 guncellemesi onerilir; bu turda eklenmedi.",
+     "beklenen_bbox": {
+      "A101_1": [
+       2647.5,
+       221.0,
+       -902.5,
+       2812.5,
+       728.0,
+       -737.5
+      ]
+     },
+     "civata_modeli": "Civata modeli (tum parcalar): ISO 4762 = silindir bas dk x k + ic altigen lokma (s, derinlik t; altigen = polyprism(e=s/cos30) veya basitlestirme silindir d=s); ISO 4017/ISO 4032 = altigen (polyprism, kose capi e) ya da temsili silindir d=e; disli kisim yok. Bas oturma yuzeyine 0.1 mm GOMULU (teget yuz yok). Saft yalniz ayni parca icinde ve ayrik parcaya girmeyecek boyda cizilir.",
+     "kaynak_kayit": "docs/olcu_notlari.md 2026-12-15 detay15; hesap out/olcu_2026-12-15_detay15.txt"
+    }
    },
    "local_origin": "Mil on ucu (motor tarafi) merkezi; eksen +X. Mil ucu pompa montaj yuzunden 70 mm onde (A62 lokal x=220).",
    "instances": [
@@ -5454,14 +7328,7 @@
       0,
       90
      ],
-     "bbox": [
-      2708.0,
-      300.0,
-      -842.0,
-      2752.0,
-      728.0,
-      -798.0
-     ]
+     "bbox": [2647.5, 221.0, -902.5, 2812.5, 728.0, -737.5]
     }
    ]
   },
@@ -13282,7 +15149,41 @@
     "foot_t": 12.0,
     "sleeve_r": 70.0,
     "seat_gap": 0.5,
-    "bottom_local_z": -380.0
+    "bottom_local_z": -380.0,
+    "detay": {
+     "not": "DESIGN ASSUMPTION (2026-12-15, katalog: ISO 4017 M12 8.8 + ISO 7089 pul, taban ankraj (A11 ust plakasina disli))",
+     "ankraj": {
+      "norm": "ISO 4017 M12x30 8.8 + ISO 7089 12",
+      "adet": 2,
+      "x": -454.0,
+      "y": [
+       -52.0,
+       52.0
+      ],
+      "d": 12,
+      "s": 18,
+      "e": 19.85,
+      "k": 7.5,
+      "pul": {
+       "d1": 13,
+       "d2": 24,
+       "h": 2.5
+      },
+      "pul_z_rel_taban_ustu": [
+       -0.1,
+       2.5
+      ],
+      "bas_z_rel_taban_ustu": [
+       2.5,
+       10.0
+      ],
+      "not": "taban ustu = bottom_local_z + foot_t; saft cizilmez (A11'e girer)"
+     },
+     "eyer_dikme": "kaynakli (civata yok)",
+     "bbox_degisimi": "instance bbox yok; z ust +10 taban ustunde (eyer altinda kalir)",
+     "civata_modeli": "Civata modeli (tum parcalar): ISO 4762 = silindir bas dk x k + ic altigen lokma (s, derinlik t; altigen = polyprism(e=s/cos30) veya basitlestirme silindir d=s); ISO 4017/ISO 4032 = altigen (polyprism, kose capi e) ya da temsili silindir d=e; disli kisim yok. Bas oturma yuzeyine 0.1 mm GOMULU (teget yuz yok). Saft yalniz ayni parca icinde ve ayrik parcaya girmeyecek boyda cizilir.",
+     "kaynak_kayit": "docs/olcu_notlari.md 2026-12-15 detay15; hesap out/olcu_2026-12-15_detay15.txt"
+    }
    },
    "local_origin": "Vurus ekseni (y=0, z=z_sel), x global (pos x=0). bottom_local_z TURETILMIS = global.frame_top_z - z_sel (resolve_shot). DESIGN ASSUMPTION (2026-11-21): A51 arka ucuna (x -470) 4 mm onde eyer; dikme A11 ust yuzune (z=-530) dayanir; vidasiz temsili; A142 IN stub'una 5 mm, A144'e 2 mm bosluk.",
    "instances": [
@@ -13395,6 +15296,69 @@
       ],
       "not": "2026-12-15 olcu-mimari, DESIGN ASSUMPTION / ikiz_tasarim: A65 bloku A55 ustune uzadi -> eski L kosu (Z230, A65 -X yuz) kalkti; A55 PA boss (lokal z140) ile A65 alt yuzu (z150) arasi 10 mm ara flans (2 x 5 mm temsili flans + d60.3 kisa gobek, delik 49.1). 578 L/dk 5.09 m/s, dp ~0. Eski pts [(-2330,0,140),(-2330,0,230),(-2090,0,230)], flans t20/t25."
      }
+    },
+    "detay": {
+     "not": "DESIGN ASSUMPTION (2026-12-15, katalog: ozel kare flans 100x90x25 (mevcut) + ISO 4762 M12 10.9; ISO 6162 deseni (Kod 61 3in 106.4x61.9) mevcut flansa sigmaz)",
+     "B": {
+      "civata": {
+       "norm": "ISO 4762 M12x45 10.9",
+       "adet_uc_basina": 4,
+       "ofset_kesit": [
+        [
+         -41.0,
+         -36.0
+        ],
+        [
+         -41.0,
+         36.0
+        ],
+        [
+         41.0,
+         -36.0
+        ],
+        [
+         41.0,
+         36.0
+        ]
+       ],
+       "ofset_not": "flans kesit eksenleri (boy[0] ekseni, boy[1] ekseni) = (y, z); pipe ekseni merkez",
+       "dk": 18,
+       "k": 12,
+       "s": 10,
+       "t": 6,
+       "bas": "flansin boru tarafi yuzunde (dis yuz), 0.1 gomulu, boru yonunde k"
+      },
+      "hesap": "O-halka d~97, 210 bar tepe: 155 kN; M12 10.9 on germe 0.7*940*84.3=55.5 kN x4 = 222 kN (1.43). Bas-boru (od 88.9) arasi 1.1 mm (ayni parca)."
+     },
+     "PA": {
+      "delikler": {
+       "d": 17.5,
+       "ofset_kesit": [
+        [
+         -32.0,
+         -32.0
+        ],
+        [
+         -32.0,
+         32.0
+        ],
+        [
+         32.0,
+         -32.0
+        ],
+        [
+         32.0,
+         32.0
+        ]
+       ],
+       "not": "10 mm ara flans; M16 saplamalar A65 alt yuzune vidali, A55 boss'tan gecer -> cizilmez (A55/A65 ile girisim)"
+      },
+      "hesap": "et: kose delik r45.25 - bore 24.55 - 8.75 = 11.95; kenar 4.25"
+     },
+     "dirsek": "DEGISMEDI (KORNER_K)",
+     "bbox_degisimi": "yok",
+     "civata_modeli": "Civata modeli (tum parcalar): ISO 4762 = silindir bas dk x k + ic altigen lokma (s, derinlik t; altigen = polyprism(e=s/cos30) veya basitlestirme silindir d=s); ISO 4017/ISO 4032 = altigen (polyprism, kose capi e) ya da temsili silindir d=e; disli kisim yok. Bas oturma yuzeyine 0.1 mm GOMULU (teget yuz yok). Saft yalniz ayni parca icinde ve ayrik parcaya girmeyecek boyda cizilir.",
+     "kaynak_kayit": "docs/olcu_notlari.md 2026-12-15 detay15; hesap out/olcu_2026-12-15_detay15.txt"
     }
    },
    "local_origin": "x/y global, z vurus eksenine gore (pos = [0, 0, z_sel]); global.shot_follow ile A54/A55/A65 ile birlikte kayar (goreli hareket yok -> sert boru). Instance anahtari 'hat' (B | PA). DESIGN ASSUMPTION / ikiz_tasarim (2026-11-21, olcu-mimari).",

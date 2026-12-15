@@ -28,4 +28,10 @@ def build(d, G, g):
         else:
             cutter = g.move(g.cyl(e["d"] / 2, e["derinlik"], "z", center=False), x, y, z)
         r = g.cut(r, cutter)
+    sp = d.get("detay", {}).get("sensor_portu")  # ISO 1179-1 G1/4 sensor portu (ust yuz, -Z eksen = yuzden iceri)
+    if sp and sp.get("ciz"):
+        x, y, z = sp["konum_lokal"]
+        sf = sp["spot_face"]
+        r = g.cut(r, g.move(g.cyl(sp["d"] / 2, sp["derinlik"] + 1, "z", center=False), x, y, z - sp["derinlik"]))
+        r = g.cut(r, g.move(g.cyl(sf["d"] / 2, sf["derinlik"] + 1, "z", center=False), x, y, z - sf["derinlik"]))
     return r

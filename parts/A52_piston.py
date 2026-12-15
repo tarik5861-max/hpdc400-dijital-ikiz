@@ -24,4 +24,25 @@ def build(d, G, g):
     ro0 = w["tube_od"] / 2 + 1
     lo = rc - ro0 + 2
     ro = g.move(g.cyl(pr, lo, "y"), w["out_x"], -(ro0 + lo / 2), 0)                  # -Y cikis (halka kanaldan)
-    return g.cut(s, ri, ro)
+    s = g.cut(s, ri, ro)
+    dt = d.get("detay")
+    if not dt:
+        return s
+    # port duz yuzleri (d26, |y|>=r_duz) + G1/4 vida (duz yuzden iceri)
+    pf, pv = dt["port_yuzleri"], dt["port_vida"]
+    ry = pf["r_duz"]
+    ext = rc - ry + 2.0
+    for nm, sg in (("in_x", 1), ("out_x", -1)):
+        px = w[nm]
+        s = g.cut(s, g.move(g.box(pf["d"], ext, pf["d"]), px, sg * (ry + ext / 2), 0))
+        s = g.cut(s, g.move(g.cyl(pv["d"] / 2, pv["derinlik"] + 1, "y", center=False), px, ry - pv["derinlik"] if sg > 0 else -ry - 1, 0))
+    # uc-kol O-halka kanali (ISO 3601): su deligi cidarinda halka kanal, ic boru bozulmaz
+    sz = dt["uc_kol_sizdirmazlik"]
+    sx0, sx1 = sz["x"]
+    s = g.cut(s, g.move(g.tube(sz["kanal_d"] / 2, w["bore_d"] / 2 - 0.5, sx1 - sx0, "x", center=False), sx0, 0, 0))
+    # ayrim izi: kol d50 uzerinde uc arka yuzunde halka kesim
+    ai = dt["ayrim_izi"]
+    ax1 = ai["x"]
+    ax0 = ax1 - ai["genislik"]
+    s = g.cut(s, g.move(g.tube(r["d"] / 2 + 1.0, r["d"] / 2 - ai["derinlik"], ax1 - ax0, "x", center=False), ax0, 0, 0))
+    return s
