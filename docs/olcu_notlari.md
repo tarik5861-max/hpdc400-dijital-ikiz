@@ -209,3 +209,14 @@ Açık kalanlar: A31 ve A35 scriptleri eski dims anahtarlarını okuyor (check.p
 - hidrolik.json `a65_ic_devre_tasarim.yerlesim`: serbest_yuz_mm2 111 700 -> 375 450 (+ zarf_mm, zarf_not, yuz_atamasi); `a54_ic_kanallar.A.yer` A65 lokal x -55..-5 -> 165..215. Valf seçimleri değişmedi.
 - Hız: PB d32 294,8 L/dk 6,11 m/s (faz 3, ~33 ms; d38 olsa 4,33), faz 5 19,2 L/dk 0,40; PA d50 578 L/dk 4,91, ara flanş id49,1 5,09.
 - Boşluklar (BRepExtrema): A65–A13_3 (üst) 10,0; A65–A186 86,4; A55–A57 10; A183_2–A13_3 (üst) 160.
+
+## A65 dönüş kabulü (H20H/H20H2/H20R/H20R2) – 2026-12-15 (olcu-mimari)
+- Kaynak: checks/test_a65_donus_kabul.py; döküm out/olcu_2026-12-15_A65_donus_rota.txt. İKİZ TASARIM VARSAYIMI.
+- Gerekçe: DN51 hortum Rb 450; A65 T/T2 portları (Z40/Z110, -Y yüz) sabitken BRK Z-300'e iki bacaklı L'nin dikey bacağı 340/410 < 450; 3+ bacaklı yolda iç bacak ≥ 900 gerekir -> çözüm yok, braket ucu inmeli.
+- BRK_A65_T (-2060,-660,-300) -> (-2060,-740,-420); neden: H20H Z bacağı 460 ≥ 450; H20R Y kademesi 65 -> 145 ≥ 133,5 (TEE_TA65 köşesi Y-595 sabit).
+- BRK_A65_T2 (-2060,-800,-300) -> (-2060,-880,-420); neden: H20H2 Z bacağı 530; H20R2 Y bacağı 140 ≥ 90,5.
+- TEE_T2R (-2060,-660,-420) -> (-2060,-740,-560); H20R2 [(-2060,-880,-420),(-2060,-880,-560),(-2060,-740,-560)].
+- H20H hortum_uzunluk 1050 -> 1250, H20H2 1270 -> 1460; neden: üst vuruş yolu 1200/1410 + 50 (fazla 50..200 sarkma).
+- A160 H20H2 u_halka (seg0, x, -1, W450) -> kaldırıldı; neden: Rb 450 ile U-halka 6 büküm ihlali üretiyordu. Not: `hat_senkron --u-ara` tekrar U seçebilir -> H20H2 için U aranmamalı.
+- A176 braket: T/T2 plakası Z -328/-316 -> -448/-436 (`plate_z_T` yeni), Y min -870 -> -950, delikler T (-2060,-740), T2 (-2060,-880); P/PL plakası X -2008 -> -2130 (web üstüne); T plakasında H02R d48 için r30 geçiş kesiği (ilk deneme 1,5 cm³ ÇAKIŞMA A160_4×A176_1); bbox y min -870 -> -950.
+- Sonuç: tarama H20H/H20H2 bukum_ihlal 0, eksik 0; check HATA 0 UYARI 0 (301).

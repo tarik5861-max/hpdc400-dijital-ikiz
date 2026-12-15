@@ -18,6 +18,30 @@ def _limit(P):
         if "ejector_box" in P["parts"]["A82"].get("dims", {}) else float(P["global"].get("die_ejection_stroke", 65.0))
 
 
+def _aciklik_mm():
+    """PLC itici izin esigi (mm): params/elektrik.json mantik.ifade_dili.parametreler[P.ITICI_ACIKLIK_MIN_mm]. _limit (65, mekanik strok) ile ayri kavram."""
+    import json
+    with open(os.path.join(ROOT, "params", "elektrik.json"), encoding="utf-8") as f:
+        return float(json.load(f)["mantik"]["ifade_dili"]["parametreler"]["P.ITICI_ACIKLIK_MIN_mm"])
+
+
+def s_of(P, opening):
+    """dx_platen == opening olan mafsal s (bisection; acik_kalip_tarama.s_of ile ayni)."""
+    lo, hi = 0.0, 1.0
+    for _ in range(60):
+        m = (lo + hi) / 2
+        if kinematics.pose(m, P)[1]["dx_platen"] < opening:
+            lo = m
+        else:
+            hi = m
+    return (lo + hi) / 2
+
+
+def tarama_s_degerleri(P):
+    """tara()'nin itici ileri senaryosunu taradigi s kumesi: tam acik (1.0) ve plaka acikligi _aciklik_mm olan s."""
+    return (1.0, s_of(P, _aciklik_mm()))
+
+
 def tara(placed, P, limit=None):
     """-> [(a, b, s, ej, cm3)] izinsiz cakisma listesi."""
     from motion_check import apply
@@ -29,7 +53,7 @@ def tara(placed, P, limit=None):
     mov = {k for k, v in pl.items() if v[0] == "A42"}
     dieset = {k for k, v in pl.items() if v[0] in ("A83", "A84", "A85")}
     res = {}
-    for s in (0.0, 1.0):
+    for s in (0.0,) + tarama_s_degerleri(P):
         tr, _ = kinematics.pose_full(s, P, None)
         for ej in ((0.0,) if s == 0.0 else (0.0, -lim)):   # itici cikarma yalniz kalip ACIKKEN (s=1); kapaliyken pimler sabit yariya girer (fiziksel olmayan senaryo)
             cur = {}
@@ -60,7 +84,8 @@ def main():
     r = tara(placed, P)
     for a, b, s, ej, v in r:
         print(f"  ITICI CAKISMA {a} x {b} s={s} ej={ej} {v:.1f} cm3")
-    print(f"itici_tarama (ej 0 ve -{_limit(P):g}): cakisma cifti {len(r)}")
+    s_list = ", ".join(f"{s:.4f}" for s in tarama_s_degerleri(P))
+    print(f"itici_tarama (ej 0 ve -{_limit(P):g}; ileri senaryo s={s_list}, aciklik {_aciklik_mm():g} mm): cakisma cifti {len(r)}")
     sys.exit(1 if r else 0)
 
 

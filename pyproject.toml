@@ -1,0 +1,13 @@
+[project]
+name = "hpdc400-digital-twin"
+version = "0.1.0"
+description = "HPDC-400 parametrik FreeCAD dijital ikizi kontrol ortamı"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "cadquery",
+  "fluids",
+  "numpy",
+]
+
+[tool.uv]
+package = false

@@ -23,3 +23,4 @@ Beyin fırtınasında çıkan, henüz kademeye girmemiş fikirler. Tek satır: t
 - 2026-11-23 — SolidWorks için parça/alt montaj bazlı STEP AP214 dışa aktarım makrosu ve açılış doğrulama testi — K1/K0
 - 2026-11-25: Hızlı vuruş geri dönüşü için A65'te rejeneratif kol→kapak devresi yeniden değerlendirilsin mi (A65 blok zarfı genişlerken); KURAL_HIDR_* kuralları (kapama vanası/emniyet/deşarj/ölçüm) — K3
 - 2026-12-15 — A54.A oval kesim derinliğini params'a ayrı alan olarak eklemek (script şu an en derin porttan alıyor); PB d38 seçeneği (4,33 m/s) — K1
+- 2026-12-15 — CAD dağıtım hattı: Python+JSON (tek kaynak, kalır) → FreeCAD FCStd master → STEP; dosyalar HPDC_M4_MASTER.FCStd + COMPLETE/FRAME/INJECTION/CLAMPING/HYDRAULIC/ELECTRICAL.STEP (alt grup eşlemesi bom.json'dan) — K1/K0; 2026-11-23 STEP AP214 kararı ve docs/superpowers/plans/2026-11-23-hpdc400-solidworks-step.md ile birleşir

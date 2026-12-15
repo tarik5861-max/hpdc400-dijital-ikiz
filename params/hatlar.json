@@ -1466,8 +1466,8 @@
     "port": "BRK_A65_T",
     "nokta": [
      -2060,
-     -660,
-     -300
+     -740,
+     -420
     ]
    },
    "bagli_id": [
@@ -1491,7 +1491,7 @@
     "kaynak": "shot_positions_z"
    },
    "yay_payi_mm": 200,
-   "hortum_uzunluk_mm": 1050,
+   "hortum_uzunluk_mm": 1250,
    "yay_payi_not": "VARSAYIM: hortum_uzunluk = tarama max ortogonal yol + 50 mm (gercek bukumlu yol daha kisa); fazla boy U-halka (hat_senkron --u-ara) veya sarkma",
    "guzergah": {
     "baslangic": [
@@ -1502,14 +1502,14 @@
     "ara_noktalar": [
      [
       -2060,
-      -660,
+      -740,
       40
      ]
     ],
     "bitis": [
      -2060,
-     -660,
-     -300
+     -740,
+     -420
     ],
     "dik": true,
     "not_": "global koordinat, referans poz; tum bacaklar eksene paralel"
@@ -1521,14 +1521,13 @@
    "debi_kaynak": "T hat debileri: A65 hizli vurus kol tarafi 1626 L/dk (hizli_vurus_sonuc A54 3 m/s), A130 dönüş 280, A59 DV1 deşarj 290 L/dk VARSAYIM",
    "kontrol": {
     "parca_cakisma": [],
-    "bukum_uyari": [
-     "bacak2=340<450"
-    ],
+    "bukum_uyari": [],
     "hareket_tarama": "motion_check (mafsal s 0..1, kalip yuk. 200..750, vurus alt/orta/ust) hortum carpismasi 0; hortum_pose eksik_mm 0"
    },
    "not": "2026-11-20 KARAR: 2 x DN51 paralel (H20H + H20H2), her biri 812.9 L/dk = 6.69 m/s (onceden tek hortum 13.4 m/s); RISK kapandi (tek-hat), kalan: DN51 hiz 6.7 > 6 m/s sadece 60 ms hizli vurus",
    "dp_not": "fluids (Darcy, HLP46 870 kg/m3 32 cSt VARSAYIM): hortum boyu 2339->1050 mm, duz hat farki -0.505 bar",
-   "rev": "2026-11-20 rota (hidrolik-muhendisi): yalniz hortum boyu kisaltildi (guzergah ayni)"
+   "rev": "2026-11-20 rota (hidrolik-muhendisi): yalniz hortum boyu kisaltildi (guzergah ayni)",
+   "rev_2026_12_15b": "2026-12-15 olcu-mimari (A65 donus kabul): BRK_A65_T/T2 Z-300->-420, Y -660->-740 / -800->-880; hortum Rb450 icin Z bacagi >=450, H20R Y bacagi 65->145 (>=133.5); L 1050->1250 (ust vurus yol 1200 + 50)"
   },
   {
    "id": "H20H2",
@@ -1548,8 +1547,8 @@
     "port": "BRK_A65_T2",
     "nokta": [
      -2060,
-     -800,
-     -300
+     -880,
+     -420
     ]
    },
    "bagli_id": [
@@ -1573,7 +1572,7 @@
     "kaynak": "shot_positions_z"
    },
    "yay_payi_mm": 200,
-   "hortum_uzunluk_mm": 1270,
+   "hortum_uzunluk_mm": 1460,
    "yay_payi_not": "VARSAYIM: hortum_uzunluk = tarama max ortogonal yol + 50 mm (gercek bukumlu yol daha kisa); fazla boy U-halka (hat_senkron --u-ara) veya sarkma",
    "guzergah": {
     "baslangic": [
@@ -1584,14 +1583,14 @@
     "ara_noktalar": [
      [
       -2060,
-      -800,
+      -880,
       110
      ]
     ],
     "bitis": [
      -2060,
-     -800,
-     -300
+     -880,
+     -420
     ],
     "dik": true,
     "not_": "global koordinat, referans poz; tum bacaklar eksene paralel"
@@ -1608,7 +1607,8 @@
    "not": "2026-11-20 KARAR (hidrolik-muhendisi, ikiz tasarim varsayimi): A65 T2 tapasi kalkti, 2 x DN51 paralel; her hortum 812.9 L/dk = 6.69 m/s (tek hortumda 13.4); hiz sadece 60 ms hizli vurusta",
    "dp_not": "fluids (Darcy, HLP46 870 kg/m3 32 cSt VARSAYIM): hortum boyu 2339->1050 mm, duz hat farki -0.505 bar",
    "rev": "2026-11-20 yeni hat",
-   "rev_2026_12_15": "olcu-mimari: A65 T2 port z 270 -> 260 lokal (blok ustu 300) -> uc Z120 -> 110; hortum boyu 1270 sabit (+10 mm sarkma)"
+   "rev_2026_12_15": "olcu-mimari: A65 T2 port z 270 -> 260 lokal (blok ustu 300) -> uc Z120 -> 110; hortum boyu 1270 sabit (+10 mm sarkma)",
+   "rev_2026_12_15b": "2026-12-15 olcu-mimari (A65 donus kabul): BRK_A65_T/T2 Z-300->-420, Y -660->-740 / -800->-880; hortum Rb450 icin Z bacagi >=450, H20R Y bacagi 65->145 (>=133.5); L 1270->1460 (ust vurus yol 1410 + 50); U-halka yok (Rb450 ile U sigmaz, fazla boy sarkma)"
   },
   {
    "id": "H20R",
@@ -1619,8 +1619,8 @@
     "port": "BRK_A65_T",
     "nokta": [
      -2060,
-     -660,
-     -300
+     -740,
+     -420
     ]
    },
    "hedef": {
@@ -1642,13 +1642,13 @@
    "guzergah": {
     "baslangic": [
      -2060,
-     -660,
-     -300
+     -740,
+     -420
     ],
     "ara_noktalar": [
      [
       -2060,
-      -660,
+      -740,
       -800
      ],
      [
@@ -1672,10 +1672,9 @@
    "debi_kaynak": "T hat debileri: A65 hizli vurus kol tarafi 1626 L/dk (hizli_vurus_sonuc A54 3 m/s), A130 dönüş 280, A59 DV1 deşarj 290 L/dk VARSAYIM",
    "kontrol": {
     "parca_cakisma": [],
-    "bukum_uyari": [
-     "bacak2=65 kisa"
-    ]
-   }
+    "bukum_uyari": []
+   },
+   "rev_2026_12_15b": "2026-12-15 olcu-mimari (A65 donus kabul): BRK_A65_T/T2 Z-300->-420, Y -660->-740 / -800->-880; hortum Rb450 icin Z bacagi >=450, H20R Y bacagi 65->145 (>=133.5)"
   },
   {
    "id": "H20R2",
@@ -1686,8 +1685,8 @@
     "port": "BRK_A65_T2",
     "nokta": [
      -2060,
-     -800,
-     -300
+     -880,
+     -420
     ]
    },
    "hedef": {
@@ -1695,8 +1694,8 @@
     "port": "TEE_T2R",
     "nokta": [
      -2060,
-     -660,
-     -420
+     -740,
+     -560
     ]
    },
    "tip": "sert_boru",
@@ -1708,20 +1707,20 @@
    "guzergah": {
     "baslangic": [
      -2060,
-     -800,
-     -300
+     -880,
+     -420
     ],
     "ara_noktalar": [
      [
       -2060,
-      -800,
-      -420
+      -880,
+      -560
      ]
     ],
     "bitis": [
      -2060,
-     -660,
-     -420
+     -740,
+     -560
     ],
     "dik": true,
     "not_": "global koordinat, referans poz; tum bacaklar eksene paralel"
@@ -1736,7 +1735,8 @@
     "bukum_uyari": []
    },
    "bagli_id": [],
-   "not": "60.3x3.6: 89 mm flans A72 panosuna (X -2000) 11 mm giriyordu; kisa kol (260 mm), 812.9 L/dk 6.1 m/s yalniz 60 ms"
+   "not": "60.3x3.6: 89 mm flans A72 panosuna (X -2000) 11 mm giriyordu; kisa kol (260 mm), 812.9 L/dk 6.1 m/s yalniz 60 ms",
+   "rev_2026_12_15b": "2026-12-15 olcu-mimari (A65 donus kabul): BRK_A65_T/T2 Z-300->-420, Y -660->-740 / -800->-880; hortum Rb450 icin Z bacagi >=450, H20R Y bacagi 65->145 (>=133.5); TEE_T2R (-2060,-660,-420)->(-2060,-740,-560)"
   },
   {
    "id": "H22",
@@ -4304,8 +4304,8 @@
    "id": "BRK_A65_T",
    "nokta": [
     -2060,
-    -660,
-    -300
+    -740,
+    -420
    ],
    "not_": "sabit braket, ayni konsol"
   },
@@ -4340,8 +4340,8 @@
    "id": "BRK_A65_T2",
    "nokta": [
     -2060,
-    -800,
-    -300
+    -880,
+    -420
    ],
    "not_": "sabit braket T2 deligi (2. DN51 donus hortumu, 2026-11-20 karar: ikiz tasarim varsayimi)"
   },
@@ -4349,8 +4349,8 @@
    "id": "TEE_T2R",
    "nokta": [
     -2060,
-    -660,
-    -420
+    -740,
+    -560
    ],
    "not_": "H20R2 -> H20R dikey kosusuna T-tee (2. donus kolu birlesimi)"
   }

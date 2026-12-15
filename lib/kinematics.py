@@ -140,8 +140,16 @@ def die_height_angles(delta, P):
     return {"nut_deg": nut, "central_deg": central, "pinion_deg": pinion, "motor_rev": motor_rev}
 
 
-def pose_full(s, P, die_height=None):
-    """Mafsal konumu s + kalıp yüksekliği -> {instance: (R, t)}.
+# Enjeksiyon pistonu (A52) ve piston+kol grubu (A186): plunger_px kadar +X'te birlikte gider
+# (params A186 notu: "hareket: A52 ile ayni +X px"). global.shot_follow listesi bunu DEGIL, vurus Z konumunu izler;
+# bu yuzden hareket grubu burada sabit. px=0 -> A52.dims.local_origin "retracted"; 0..A52.dims.stroke.
+PLUNGER_GROUP = ("A52", "A186")
+
+
+def pose_full(s, P, die_height=None, plunger_px=0.0):
+    """Mafsal konumu s + kalıp yüksekliği (+ plunger ilerlemesi) -> {instance: (R, t)}.
+    plunger_px (mm, 0..A52.dims.stroke): PLUNGER_GROUP instance'larina +X ötelemesi; 0.0 iken çıktı eskisiyle aynı
+    (bu parçalar DIE_HEIGHT_GROUP_FIXED olduğu için çıktıda yer almaz).
     Kalıp yüksekliği değişince arka plaka ve ona bağlı her şey (mafsal, hareketli plaka, tahrik) +X'te delta kadar kayar;
     somunlar ve dişliler kendi eksenlerinde döner. Kolonlar, sabit plaka, şase, enjeksiyon sabit."""
     G = P["global"]
@@ -152,6 +160,10 @@ def pose_full(s, P, die_height=None):
     shift = (I3, (delta, 0.0, 0.0))
     out = {}
     for pid, part in P["parts"].items():
+        if pid in PLUNGER_GROUP and plunger_px:
+            for inst in part["instances"]:
+                out[inst["name"]] = (I3, (plunger_px, 0.0, 0.0))
+            continue
         if pid in DIE_HEIGHT_GROUP_FIXED:
             continue
         for inst in part["instances"]:
