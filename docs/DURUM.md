@@ -21,7 +21,7 @@ _Son güncelleme: 2026-12-15 (öğleden sonra). Her `/kapanis`'te baştan yazıl
 - Maça P (H38): 140 bar basınç düşürücüsüz = KARAR ÖNERİSİ, onaysız; H38 son bacak 25 mm.
 - A65 diğer varsayımlar: kartuş yüz ataması, kapak konumları, PB boss h20 (≤10 kuralına istisna), O-halkalı doğrudan temas, 10 mm ara flans, Y1.10 harici NG16; A54.A oval kesim derinliği params'ta yok.
 - `s_of` iki kopya (checks/acik_kalip_tarama.py ve checks/itici_tarama.py) → ortak yere taşınabilir.
-- Saha teyidi (sonra): faz-geçiş konumları, enkoder gecikmesi, ST2, maça hızı, yağlama çıkışı↔pim, M1 katalog, DI5.30/31, A127/KA9, KT1, TC1, DB68.A09, S424/U16, kartuş dP-Q eğrileri, RF1 dP.
+- SAHA KONTROLÜ YOK (KARARLAR 2026-12-15): aşağıdakiler dijitalde hesap/katalog/mühendislik varsayımıyla kapatılır, DESIGN ASSUMPTION olarak işaretlenir: faz-geçiş konumları, enkoder gecikmesi, ST2, maça hızı, yağlama çıkışı↔pim, M1 katalog, DI5.30/31, A127/KA9, KT1, TC1, DB68.A09, S424/U16, kartuş dP-Q eğrileri, RF1 dP.
 - 26 parçada ad/işlev "(varsayım)": A14 A42 A57 A59 A63 A64 A66 A92 A96 A97 A122 A123 A127 A128 A142..A145 A161 A164 A165 A170 A171 A175..A177.
 - CAD dağıtımı: Python+JSON → FCStd master → grup STEP'leri (fikirler 2026-12-15) + STEP otomatik kabul kontrolü şartı (KARARLAR 2026-12-15). SolidWorks STEP planı (docs/superpowers/plans/2026-11-23-...) henüz commit edilmedi.
 - Commit edilmemiş yerel dosyalar: `.claude/skills/`, `docs/A65_DONUS_KARAR_RAPORU.md`, `docs/superpowers/plans/2026-11-23-hpdc400-solidworks-step.md`, `docs/superpowers/specs/` (kullanıcıya soruldu). Eski `pre-pull-local-work` stash'i duruyor.
