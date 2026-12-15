@@ -30,5 +30,6 @@ _Son güncelleme: 2026-12-15 (öğleden sonra). Her `/kapanis`'te baştan yazıl
 
 ## Sıradaki adım
 - Yeni sohbet, tek iş: CAD dağıtım hattı (FCStd master + 6 grup STEP) ve `checks/step_kabul.py` (sayı, konum, ad, geometri, round-trip).
+- Sonra: temsili 15 parçanın detaylandırılması (katalog + DESIGN ASSUMPTION; parca-cizer, ölçü gerekirse olcu-mimari): A65 ve A130 iç kanallar, A132/A133 kartuş+bobin, A131 kelepçe, A52 soğutma yolu, A101 spline+kaplin, A61 flanş cıvataları, A63 cıvata/gerdirme, A64/A183 boru+flanş, A123/A182 kelepçe/cıvata, A143 dozaj hattı, A67 verici.
 - Sonra: ELEKTRIK_TALEBI (elektrik-mantik), H20H/H20H2 dp yeniden hesabı + kalan hat ihlalleri, zaman aşımı alarmı kararı, Kademe 7.
 - Alt plan A (tonaj → ölçülendirme motoru) en sonda.
