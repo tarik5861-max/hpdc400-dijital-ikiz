@@ -22,3 +22,4 @@ Beyin fırtınasında çıkan, henüz kademeye girmemiş fikirler. Tek satır: t
 - 2026-11-22: Plunger geri açık kalıpta / itici 300 mm açıklıkta geometrik doğrulama (cevrim.py s=0/s=1 kuralıyla çelişki); maça limit sensörü kanalı eklenmesi.
 - 2026-11-23 — SolidWorks için parça/alt montaj bazlı STEP AP214 dışa aktarım makrosu ve açılış doğrulama testi — K1/K0
 - 2026-11-25: Hızlı vuruş geri dönüşü için A65'te rejeneratif kol→kapak devresi yeniden değerlendirilsin mi (A65 blok zarfı genişlerken); KURAL_HIDR_* kuralları (kapama vanası/emniyet/deşarj/ölçüm) — K3
+- 2026-12-15 — A54.A oval kesim derinliğini params'a ayrı alan olarak eklemek (script şu an en derin porttan alıyor); PB d38 seçeneği (4,33 m/s) — K1
