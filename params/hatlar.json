@@ -415,7 +415,7 @@
     "nokta": [
      -1990,
      -150,
-     125
+     110
     ]
    },
    "bagli_id": [
@@ -451,13 +451,13 @@
      [
       -1990,
       -540,
-      125
+      110
      ]
     ],
     "bitis": [
      -1990,
      -150,
-     125
+     110
     ],
     "dik": true,
     "not_": "global koordinat, referans poz; tum bacaklar eksene paralel"
@@ -470,7 +470,8 @@
    "kontrol": {
     "parca_cakisma": [],
     "bukum_uyari": []
-   }
+   },
+   "rev_2026_12_15": "olcu-mimari: A65 P port z 275 -> 260 lokal (blok ustu 300) -> uc Z125 -> 110; hortum boyu 1675 sabit (+15 mm sarkma)"
   },
   {
    "id": "H03",
@@ -1539,7 +1540,7 @@
     "nokta": [
      -2060,
      -150,
-     120
+     110
     ]
    },
    "hedef": {
@@ -1578,13 +1579,13 @@
     "baslangic": [
      -2060,
      -150,
-     120
+     110
     ],
     "ara_noktalar": [
      [
       -2060,
       -800,
-      120
+      110
      ]
     ],
     "bitis": [
@@ -1606,7 +1607,8 @@
    },
    "not": "2026-11-20 KARAR (hidrolik-muhendisi, ikiz tasarim varsayimi): A65 T2 tapasi kalkti, 2 x DN51 paralel; her hortum 812.9 L/dk = 6.69 m/s (tek hortumda 13.4); hiz sadece 60 ms hizli vurusta",
    "dp_not": "fluids (Darcy, HLP46 870 kg/m3 32 cSt VARSAYIM): hortum boyu 2339->1050 mm, duz hat farki -0.505 bar",
-   "rev": "2026-11-20 yeni hat"
+   "rev": "2026-11-20 yeni hat",
+   "rev_2026_12_15": "olcu-mimari: A65 T2 port z 270 -> 260 lokal (blok ustu 300) -> uc Z120 -> 110; hortum boyu 1270 sabit (+10 mm sarkma)"
   },
   {
    "id": "H20R",
@@ -4465,15 +4467,29 @@
    "hareket": "yok (A54/A55/A65 birlikte kayar)"
   },
   "H61": {
-   "ad": "A55 PA (carpan tahrik) -> A65 PA (sert)",
+   "ad": "A55 PA (carpan tahrik) -> A65 PA alt yuz (10 mm ara flans)",
    "parca": "A183_2",
    "dis_cap_mm": 60.3,
    "ic_cap_mm": 49.1,
    "debi_lpm": 578,
    "basinc_bar": 140,
    "hiz_m_s": 5.09,
-   "L_mm": 330,
-   "hareket": "yok"
+   "L_mm": 10,
+   "hareket": "yok",
+   "dp_bar": 0.0,
+   "not": "2026-12-15 olcu-mimari, ikiz_tasarim: A65 bloku A55 ustune uzadi; eski L~330 kosu (A65 -X yuz) kalkti. A55 PA (-2330,0,-10) -> A65 alt yuz (-2330,0,0) @alt."
+  },
+  "H62": {
+   "ad": "A55 PB (halka) -> A65 alt yuz PB (dogrudan, hat yok) -> Y1.10",
+   "parca": "yok (A55 PB boss h20 yuzu A65 alt yuzune O-halkali)",
+   "port_d_mm": 32,
+   "debi_lpm": 294.8,
+   "debi_faz5_lpm": 19.2,
+   "basinc_bar": 140,
+   "hiz_m_s": 6.11,
+   "L_mm": 0,
+   "hareket": "yok (A54/A55/A65 birlikte kayar)",
+   "not": "2026-12-15 olcu-mimari, ikiz_tasarim (OLCU_TALEBI-2): global (-2160,0,0) @alt; faz 3 halka -> T (294.8 L/dk, ~33 ms), faz 5 P -> PB."
   }
  }
 }

@@ -187,3 +187,25 @@ Açık kalanlar: A31 ve A35 scriptleri eski dims anahtarlarını okuyor (check.p
 - Boşluklar (BRepExtrema, alt/üst): A183_1–H11H (A160_14) ferrul 10,6, –A52 kaplin 10,8, –A13_3 (üst) 21,5, –A145 22,2, –A67_1 22,8, –H02H 35,1, –A67_2 38,8, –A13_2 42,8. A183_2–A13_3 (üst) 35, –A54 36,4, –A64 64. İlk deneme y-95: H11H 6,1 -> y-90'a alındı (min 10 hedefi).
 - Doğrulama (geçici kopyada A183 scripti + bom + kinematics ile): check HATA 0 (296 instance), --vurus-tarama 3×0, motion_check --kalip-yuksekligi 0, --vurus-tarama 0.
 - Uyarı: ön kafa sabit, arka kafa kayar (ısıl genleşme 30 K'de 0,24 mm) -> A65 ucunda O-halkalı flanş payı; A65 bloğu B ve PA dahili kanal/valf tanımı hidrolik-muhendisi'nde.
+
+## A65 blok zarfı + A55 PB portu (OLCU_TALEBI-1/2 kapanışı) – 2026-12-15 (olcu-mimari)
+- Kaynak: hidrolik.json `a65_ic_devre_tasarim` (11 kartuş, gerekli kapak yüzü 149 110 mm², önerilen ~570×300×180), KARARLAR 2026-11-25. Hepsi İKİZ TASARIM VARSAYIMI; hesap meta.notes (2026-12-15).
+- A65 `dims.block.len_x` 160 -> 600; neden: kartuş kapak alanı. Yalnız -X'e uzar (+X yüz X-1930 sabit -> B/A183_1 başı aynı); blok -X yüzü X-2530 = A55 arka ucu, A55 üstüne 10 mm.
+- A65 `dims.block.z_range` [150,310] -> [150,300]; neden: A13_3 üst kolon d120 alt yüzü Z310, vuruş 'ust' (z_sel 0) eski blok üstü 310 = TEĞET (0 mm, önceden de vardı); şimdi 10 mm. Önerilen 180 yükseklik 30 mm çakışırdı -> RED.
+- Yükseklik telafisi: 3 × NG50 (Y1.3, Y1.4, Y1.5) YATAY yan yüzlerden (+Y S424 altında, +X A54.A arayüzü üstü, -Y T portları yanında); diğer 7 kartuş üstten (en derin NG32 85+20 = 105, alt kanal 45 ≥ 40). Konumlar `A65.dims.kartus_yerlesimi` (yeni) ve hidrolik.json `yerlesim.yuz_atamasi`. Üst yüz gereken 72 670 ≤ serbest 158 800 mm².
+- A65 `instances[0].pos` [-2010,0,-150] -> [-2230,0,-150]; bbox [-2090,-150,0,-1930,350,160] -> [-2530,-150,0,-1930,350,150]; neden: yeni zarf.
+- A65 `servo_valve.z_center` 230 -> 225; neden: blok üstü 300 (flanş 155..295).
+- A65 -Y portları (lokal x +220, merkez kaydı): P (20,-150,275) -> (240,-150,260); T (-50,-150,190) -> (170,-150,190); T2 (-50,-150,270) -> (170,-150,260); Pi (65,-150,210) -> (285,-150,210). Global: T (-2060,-150,40) ve Pi (-1945,-150,60) aynı; P (-1990,-150,125) -> (-1990,-150,110), T2 (-2060,-150,120) -> (-2060,-150,110); neden: blok üstü 300 (P ligament 24, T2 üst 14,5 / T arası 18,5).
+- A65 B (+X) (80,-90,254) -> (300,-90,245); global (-1930,-90,95) @alt; neden: blok üstü 300 (flanş z 200..290).
+- A65 PA: -X yüz (-80,0,230) -> alt yüz `liste_z` (-100,0,150) = global (-2330,0,0) @alt; neden: blok A55 üstünü kapladı, eski A183_2 L koşusu yer bulamaz; PA doğrudan A55 PA boss'unun üstünde.
+- A65 `ports.liste_z` (yeni): PA d50, PB d32 (70,0,150) = global (-2160,0,0), A54.A oval 50×90 (190,0,150) (global X-2065..-2015, değişmedi). A65 scripti alt yüz kesmez -> PARCA_TALEBI.
+- A55 `dims.ports` + PB (yeni): +Z, x -80, c 0, boss d60 h20, port d32 derinlik 50; neden: OLCU_TALEBI-2 halka portu (295 L/dk, 6,1 m/s). Boss üstü r150 = A65 alt yüzü (doğrudan O-halkalı temas, hat yok) -> Y1.10 (A65 +Y yüzü, harici NG16). Piston ön yüzü dinlenmede x < -110 VARSAYIM.
+- A55 `instances[0].bbox[5]` -10 -> 0; neden: PB boss h20 (≤10 kuralına istisna).
+- A183 PA (A183_2) pts [(-2330,0,140),(-2330,0,230),(-2090,0,230)] -> [(-2330,0,140),(-2330,0,150)], flanş t20/t25 -> t5/t5 (10 mm ara flanş 90×90); bbox [-2375,-45,-10,-2090,45,125] -> [-2375,-45,-10,-2285,45,0]; neden: A55 PA boss – A65 alt yüz aralığı 10 mm.
+- A183 B (A183_1) pts son iki nokta z 254 -> 245; bbox[5] 149 -> 140; neden: A65 B portu (dik bacak 153 ≥ 2×76).
+- A64 `main_run.block_top_rel` 310 -> 300; bbox[2] 160 -> 150; neden: A65 üstü.
+- A67_1 `z_off` 310 -> 300; bbox z 160..220 -> 150..210; neden: A65 üstünde.
+- hatlar.json: H02H ucu Z125 -> 110, H20H2 ucu Z120 -> 110 (hortum boyları sabit, +15/+10 mm sarkma); `hatlar_a183` H61 L 330 -> 10 (ara flanş), H62 (yeni) A55 PB -> A65 alt yüz doğrudan; tools/hat_senkron.py ile A160 güncellendi (yalnız H02H, H20H2).
+- hidrolik.json `a65_ic_devre_tasarim.yerlesim`: serbest_yuz_mm2 111 700 -> 375 450 (+ zarf_mm, zarf_not, yuz_atamasi); `a54_ic_kanallar.A.yer` A65 lokal x -55..-5 -> 165..215. Valf seçimleri değişmedi.
+- Hız: PB d32 294,8 L/dk 6,11 m/s (faz 3, ~33 ms; d38 olsa 4,33), faz 5 19,2 L/dk 0,40; PA d50 578 L/dk 4,91, ara flanş id49,1 5,09.
+- Boşluklar (BRepExtrema): A65–A13_3 (üst) 10,0; A65–A186 86,4; A55–A57 10; A183_2–A13_3 (üst) 160.

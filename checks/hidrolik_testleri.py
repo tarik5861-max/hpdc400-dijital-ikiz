@@ -29,7 +29,7 @@ def test_desarj_guvenligi():
     print("Deşarj eğrisi (Zaman, Basınç bar):", egri)
     son_basinc = egri[-1][1]
     assert son_basinc < 5.0, f"Akümülatör deşarjı yetersiz! Son basınç: {son_basinc} bar"
-    print("✓ Akümülatör deşarj testi BAŞARILI.")
+    print("[OK] Akümülatör deşarj testi BAŞARILI.")
 
 def test_enjeksiyon_fazlari():
     print("Test 2: Enjeksiyon fazları hidrolik akış, valf (Y1, Y2, Y3, DV1, A55) ve çarpan kontrolü...")
@@ -46,7 +46,7 @@ def test_enjeksiyon_fazlari():
             assert bilgi["acc_son_basinc_bar"] >= 126.0, bilgi   # p2_min = 0.9*140
         if faz == 3:
             assert abs(bilgi["basinç_bar"] - BEKLENEN_FAZ3_BAR) < 0.01, bilgi
-    print("✓ Enjeksiyon faz ve valf haritalama testleri BAŞARILI.")
+    print("[OK] Enjeksiyon faz ve valf haritalama testleri BAŞARILI.")
 
 def test_pompa_guc():
     print("Test 3: P1+P2 debi ve M1 (A120 55 kW) guc kontrolu...")
@@ -58,7 +58,7 @@ def test_pompa_guc():
     assert g["toplam_hidrolik_kW"] <= g["motor_kW"]
     assert abs(g["toplam_mil_kW"] - 57.21) < 0.05      # 140*1480*(136+16.4)/(600000*0.92)
     assert g["durum"] == "SINIRDA", g["durum"]          # %104: tam yukte motor sinirda
-    print("✓ Pompa guc testi BAŞARILI (SINIRDA).")
+    print("[OK] Pompa guc testi BAŞARILI (SINIRDA).")
 
 def test_akumulator_ters_hesap():
     print("Test 4: ACC1 (A56 x4) ters hesap - hedef 3.0 m/s, gaz yasasi n=1.4...")
@@ -89,7 +89,7 @@ def test_akumulator_ters_hesap():
     assert s["faz3_icinde_biter"] and abs(s["t_sarj_s"] - dV / (191.22 / 60.0)) < 0.01
     assert s["tepe_durum"] == "SINIRDA", s                # sarj aninda P1+P2 ~%102
     assert s["rms_durum"] == "OK", s
-    print("✓ ACC1 ters hesap testi BAŞARILI (4 tup yeterli, min 2).")
+    print("[OK] ACC1 ters hesap testi BAŞARILI (4 tup yeterli, min 2).")
 
 def test_a65_ic_devre():
     print("Test 5: A54 ic kanallar + A65 ic valfler (Y1.1..Y1.11) faz debileri, hiz, dP...")
@@ -121,10 +121,13 @@ def test_a65_ic_devre():
     assert "Y1.4" not in f3 and "Y1.7" not in f3 and "Y1.3" not in f3, f3
     assert set(ag.a65_valf_durumu(0)) == set(), ag.a65_valf_durumu(0)                      # bostada hepsi kapali
     assert {"Y1.6", "Y1.7"} <= set(ag.a65_valf_durumu(5))
-    # yerlesim: 160x300x160 blok kartuslara yetmez -> OLCU_TALEBI (bilerek YETERSIZ beklenir)
-    assert r["a65_yerlesim"]["durum"] == "YETERSIZ", r["a65_yerlesim"]
-    print("  ", {i: x["dp_max_bar"] for i, x in v.items()}, b["kisma_payi_bar"], r["a65_yerlesim"]["onerilen_asgari_zarf_mm"])
-    print("✓ A65 ic devre testi BAŞARILI (yerlesim YETERSIZ -> OLCU_TALEBI).")
+    # yerlesim: 2026-12-15 blok 600x300x150; 3 x NG50 (Y1.3/Y1.4/Y1.5) yan yuzden yatay -> OK beklenir
+    y = r["a65_yerlesim"]
+    assert y["durum"] == "OK", y
+    assert y["blok_mm"] == [600.0, 300.0, 150.0], y["blok_mm"]
+    assert {y["yuz_kontrolu"][i]["yuz"] for i in ("Y1.3", "Y1.4", "Y1.5")} == {"yan_+Y", "yan_+X", "yan_-Y"}, y["yuz_kontrolu"]
+    print("  ", {i: x["dp_max_bar"] for i, x in v.items()}, b["kisma_payi_bar"], y["blok_mm"])
+    print("[OK] A65 ic devre testi BAŞARILI (yerlesim OK: 600x300x150, NG50 yan yuz).")
 
 if __name__ == "__main__":
     test_desarj_guvenligi()

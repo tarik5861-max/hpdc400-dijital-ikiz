@@ -19,4 +19,13 @@ def build(d, G, g):
         x, y, z = e["konum_lokal"]
         sg = 1 if e["yuz"] == "+X" else -1
         r = g.cut(r, g.move(g.cyl(e["d"] / 2, e["derinlik"], "x"), sg * (hx - e["derinlik"] / 2), y, z))
+    lz = d["ports"].get("liste_z", [])  # -Z (alt) yuz: z_range[0]'dan yukari kesim
+    dz = max([e["derinlik"] for e in lz if "derinlik" in e] or [0])  # oval arayuzun kendi derinligi yok -> en derin port
+    for e in lz:
+        x, y, z = e["konum_lokal"]
+        if e["tip"] == "oval_arayuz":
+            cutter = g.move(g.box(e["b_x"], e["l_y"], e.get("derinlik", dz)), x, y, z + e.get("derinlik", dz) / 2)
+        else:
+            cutter = g.move(g.cyl(e["d"] / 2, e["derinlik"], "z", center=False), x, y, z)
+        r = g.cut(r, cutter)
     return r

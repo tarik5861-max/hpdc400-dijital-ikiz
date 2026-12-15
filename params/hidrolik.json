@@ -408,8 +408,8 @@
      "A55"
     ],
     "portlar": {
-     "PA": "ust d50 -> A183_2 (H61 60,3x5,6) -> A65 -X PA",
-     "PB": "YOK (OLCU_TALEBI: halka portu, Y1.10)",
+     "PA": "ust d50 -> A183_2 (H61 60,3x5,6) -> A65 alt yuz PA (2026-12-15)",
+     "PB": "alt yuz d32 halka portu -> A65 alt yuz PB, O-halkali dogrudan temas, hat yok (2026-12-15; Y1.10)",
      "DR": "+Y d16 kacak yag"
     },
     "varsayim": "ikiz_tasarim varsayimi; plunger dinlenmede A54 arka kafa dis yuzunde (VARSAYIM)"
@@ -811,7 +811,7 @@
     ],
     "basinc_sinifi_bar": 210,
     "A65_icinde": false,
-    "not": "faz 3: halka -> T (havalandirma); faz 5: P -> PB, A55 geri. OLCU_TALEBI: A55 PB portu yok",
+    "not": "faz 3: halka -> T (havalandirma); faz 5: P -> PB, A55 geri. 2026-12-15: A55 PB d32 alt yuz portu eklendi; A65 ALT yuzunde PB d32, A55'e O-halkali dogrudan temas (hat yok); OLCU_TALEBI kapandi",
     "bagli_id": [
      "A55",
      "A65"
@@ -839,7 +839,7 @@
    "A_dugum": "Y1.1/Y1.2/Y1.3 cikisi -> Y1.4 girisi (A65 ic)",
    "A54.A": "Y1.4 cikisi -> A65 alt yuz -> A54 arka kafa kanali; Y1.7, Y1.11, A67_1 (PENJ_G) bu dugumde",
    "B": "A65 +X B d76 (A183_1/H60) <- A54 on kafa +X B; Y1.5 (cikis), Y1.6 (giris)",
-   "PA": "A65 -X PA d50 (A183_2/H61) -> A55 PA; Y1.8 (giris), Y1.9 (bosaltma)",
+   "PA": "A65 alt yuz PA d50 (A183_2/H61) -> A55 PA; Y1.8 (giris), Y1.9 (bosaltma). PB d32 de A65 alt yuzunde, A55 PB'ye O-halkali dogrudan (hat yok); Y1.10",
    "T": "A65 -Y T + T2 2 x d51 (H20H + H20H2) <- Y1.5, Y1.7, Y1.9, Y1.10, Y1.11",
    "Pi": "A65 -Y Pi d10 (H11H, P2 pilot) -> lojik elemanlarin NG6 pilotlari ve mekik agi"
   },
@@ -850,7 +850,7 @@
      "b": 50,
      "l": 90
     },
-    "yer": "A54 arka kafa (lokal x -805..-755, y -45..45) ust yuzden (z 150) dikey arka kafa merkez deligine d140 (r 70); A65 lokal x -55..-5 alt yuz arayuzu, O-halka",
+    "yer": "A54 arka kafa (lokal x -805..-755, y -45..45) ust yuzden (z 150) dikey arka kafa merkez deligine d140 (r 70); A65 lokal x 165..215 alt yuz arayuzu (2026-12-15 zarf; global X-2065..-2015 degismedi), O-halka",
     "K_toplam": 2.5,
     "varsayim": "VARSAYIM: oval 50x90 (kafa kalinligi 80, 15 mm et); A55 plunger dinlenmede A54 arka kafa dis yuzunde (x -820), arka kafa deligi kapak odasinin parcasi; cizilmez"
    },
@@ -888,12 +888,47 @@
    "not": "VARSAYIM: rakor/dirsek/tee toplam K; RF1 filtre haric"
   },
   "yerlesim": {
-   "serbest_yuz_mm2": 111700,
-   "serbest_not": "VARSAYIM el hesabi: ust 48000-A64 flansi 19600-A67_1 1600=26800; +Y 25600-servo 19600=6000; -Y P/T/T2/Pi dolu=0; +X 48000-B 9000=39000; -X 48000-PA 8100=39900; alt A54 arayuzu=0",
+   "serbest_yuz_mm2": 375450,
+   "serbest_not": "2026-12-15 olcu-mimari, ikiz_tasarim: blok 600x300x150 (params A65; eski 160x300x160 -> 111700). El hesabi: ust 180000-A64 19600-A67_1 1600=158800; +Y 90000-servo 19600=70400; -Y 90000-P/T/T2/Pi bolgesi 165x150=24750 -> 65250; +X 45000-B 9000=36000; -X 45000 (PA alt yuze tasindi); alt A54.A+PA+PB arayuzu=0. Toplam 375450.",
    "paketleme": 1.3,
    "taban_et_mm": 20,
    "alt_kanal_katmani_mm": 40,
-   "ust_yuz_dolu_mm2": 21200
+   "ust_yuz_dolu_mm2": 21200,
+   "zarf_mm": [
+    600,
+    300,
+    150
+   ],
+   "zarf_not": "Onerilen ~570x300x180 yerine 600x300x150: yukseklik A13_3 ust kolonu (d120, alt yuz Z310) ile vurus 'ust' konumunda 10 mm'ye sinirli (eski 160 teget idi). onerilen_asgari_zarf z (182) tum kartuslari dikey varsayar; 3 x NG50 yatay oldugundan ust yuz icin gereken z = NG32 85+20+40 = 145 <= 150.",
+   "yuz_atamasi": {
+    "ust_+Z": [
+     "Y1.1",
+     "Y1.2",
+     "Y1.6",
+     "Y1.7",
+     "Y1.8",
+     "Y1.9",
+     "Y1.11"
+    ],
+    "ust_gerekli_mm2": 72670,
+    "ust_serbest_mm2": 158800,
+    "+Y": [
+     "Y1.3 (NG50 yatay, kapak = S424 flansi)",
+     "Y1.10 (NG16 harici, A65_icinde false)"
+    ],
+    "+X": [
+     "Y1.4 (NG50 yatay, A54.A arayuzu ustu)"
+    ],
+    "-Y": [
+     "Y1.5 (NG50 yatay, T/T2 yaninda)"
+    ],
+    "alt_-Z": [
+     "A54.A oval arayuz",
+     "PA d50 (A183_2 ara flans)",
+     "PB d32 (A55 PB dogrudan)"
+    ],
+    "konumlar": "params.json A65.dims.kartus_yerlesimi (lokal); VARSAYIM, hidrolik-muhendisi ic kanal guzergahinda revize edebilir"
+   }
   }
  },
  "a65_ic_devre_sonuc": {
@@ -1165,25 +1200,98 @@
   },
   "a65_yerlesim": {
    "blok_mm": [
-    160.0,
+    600.0,
     300.0,
-    160.0
+    150.0
    ],
    "kapak_alani_top_mm2": 114700.0,
    "gerekli_yuz_mm2": 149110.0,
-   "serbest_yuz_mm2": 111700.0,
+   "serbest_yuz_mm2": 375450.0,
    "en_derin_bosluk_mm": 122.0,
    "sigan_eksenler": [
     "x",
     "y",
     "z"
    ],
-   "durum": "YETERSIZ",
+   "yuz_kontrolu": {
+    "Y1.8": {
+     "yuz": "ust_+Z",
+     "NG": 32,
+     "gerekli_mm": 145.0,
+     "blok_mm": 150.0,
+     "durum": "OK"
+    },
+    "Y1.9": {
+     "yuz": "ust_+Z",
+     "NG": 32,
+     "gerekli_mm": 145.0,
+     "blok_mm": 150.0,
+     "durum": "OK"
+    },
+    "Y1.11": {
+     "yuz": "ust_+Z",
+     "NG": 16,
+     "gerekli_mm": 116.0,
+     "blok_mm": 150.0,
+     "durum": "OK"
+    },
+    "Y1.1": {
+     "yuz": "ust_+Z",
+     "NG": 25,
+     "gerekli_mm": 132.0,
+     "blok_mm": 150.0,
+     "durum": "OK"
+    },
+    "Y1.2": {
+     "yuz": "ust_+Z",
+     "NG": 25,
+     "gerekli_mm": 132.0,
+     "blok_mm": 150.0,
+     "durum": "OK"
+    },
+    "Y1.6": {
+     "yuz": "ust_+Z",
+     "NG": 25,
+     "gerekli_mm": 132.0,
+     "blok_mm": 150.0,
+     "durum": "OK"
+    },
+    "Y1.7": {
+     "yuz": "ust_+Z",
+     "NG": 32,
+     "gerekli_mm": 145.0,
+     "blok_mm": 150.0,
+     "durum": "OK"
+    },
+    "Y1.3": {
+     "yuz": "yan_+Y",
+     "NG": 50,
+     "gerekli_mm": 142.0,
+     "blok_mm": 300.0,
+     "durum": "OK"
+    },
+    "Y1.5": {
+     "yuz": "yan_-Y",
+     "NG": 50,
+     "gerekli_mm": 142.0,
+     "blok_mm": 300.0,
+     "durum": "OK"
+    },
+    "Y1.4": {
+     "yuz": "yan_+X",
+     "NG": 50,
+     "gerekli_mm": 142.0,
+     "blok_mm": 600.0,
+     "durum": "OK"
+    }
+   },
+   "durum": "OK",
    "onerilen_asgari_zarf_mm": [
     570.0,
     300.0,
     180.0
-   ]
+   ],
+   "zarf_not": "onerilen_asgari_zarf tum kartuslar dikey varsayimi (referans); gercek zarf blok_mm, 3 x NG50 yan yuzden yatay (yuz_kontrolu); 2026-12-15 olcu-mimari zarf 600x300x150 (A13_3 ust kolonu z siniri), NG50 yan yuz yerlesimiyle cozuldu"
   },
   "hesap": "lib/hidrolik_ag_modeli.py a65_ic_devre_hesabi() (turetilmis; elle degistirme, yeniden hesapla)",
   "tarih": "2026-11-25"

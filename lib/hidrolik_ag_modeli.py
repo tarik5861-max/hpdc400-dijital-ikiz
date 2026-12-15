@@ -420,6 +420,29 @@ def a65_ic_devre_hesabi(hidrolik=None, params=None, hatlar=None, vurus=None):
     sigan_eksen = [ad for ad, L in (("x", bx), ("y", by), ("z", bz)) if derin_max + float(tas["yerlesim"]["taban_et_mm"]) <= L]
     serbest = float(tas["yerlesim"]["serbest_yuz_mm2"])
     yer_durum = "OK" if (kapak_top * float(tas["yerlesim"]["paketleme"]) <= serbest and len(sigan_eksen) >= 2) else "YETERSIZ"
+    # yüz bazlı kontrol (params A65.dims.kartus_yerlesimi): her kartuş kendi yüzünün normalinde
+    # derinlik + taban eti blok içine sığmalı (üst yüzde + alt kanal katmanı); kapak karesi yüz sınırında kalmalı
+    ky = parts["A65"]["dims"].get("kartus_yerlesimi", {})
+    zl, zh = float(blk["z_range"][0]), float(blk["z_range"][1])
+    sinir = {"x": (-bx / 2, bx / 2), "y": (-by / 2, by / 2), "z": (zl, zh)}
+    yuz_eksen = {"ust_+Z": "z", "yan_+Y": "y", "yan_-Y": "y", "yan_+X": "x", "yan_-X": "x"}
+    tas_v = {v["id"]: v for v in tas["valfler"]}
+    taban = float(tas["yerlesim"]["taban_et_mm"]); kanal = float(tas["yerlesim"]["alt_kanal_katmani_mm"])
+    yuz_kontrol = {}
+    for yuz, eks in yuz_eksen.items():
+        for vid, poz in (ky.get(yuz) or {}).items():
+            if not isinstance(poz, list) or vid not in tas_v or not tas_v[vid].get("A65_icinde", True):
+                continue
+            ng = tas["ng_tablosu"][str(tas_v[vid]["NG"])]
+            L = {"x": bx, "y": by, "z": bz}[eks]
+            gerek = float(ng["derinlik_mm"]) + taban + (kanal if eks == "z" else 0.0)
+            yari = float(ng["kapak_mm"]) / 2
+            kapak_ok = all(sinir[a][0] <= c - yari and c + yari <= sinir[a][1]
+                           for a, c in zip("xyz", poz) if a != eks)
+            yuz_kontrol[vid] = {"yuz": yuz, "NG": tas_v[vid]["NG"], "gerekli_mm": gerek, "blok_mm": L,
+                                "durum": "OK" if (gerek <= L and kapak_ok) else "YETERSIZ"}
+    if any(x["durum"] != "OK" for x in yuz_kontrol.values()):
+        yer_durum = "YETERSIZ"
     # önerilen asgari zarf: tüm kartuşlar üst yüzden dikey (z), y genişliği korunur
     z_min = derin_max + float(tas["yerlesim"]["taban_et_mm"]) + float(tas["yerlesim"]["alt_kanal_katmani_mm"])
     x_min = (kapak_top * float(tas["yerlesim"]["paketleme"]) + float(tas["yerlesim"]["ust_yuz_dolu_mm2"])) / by
@@ -447,7 +470,10 @@ def a65_ic_devre_hesabi(hidrolik=None, params=None, hatlar=None, vurus=None):
         "a65_yerlesim": {"blok_mm": [bx, by, bz], "kapak_alani_top_mm2": round(kapak_top, 0),
                          "gerekli_yuz_mm2": round(kapak_top * float(tas["yerlesim"]["paketleme"]), 0),
                          "serbest_yuz_mm2": serbest, "en_derin_bosluk_mm": derin_max, "sigan_eksenler": sigan_eksen,
-                         "durum": yer_durum, "onerilen_asgari_zarf_mm": [round(x_min, -1), by, round(z_min, -1)]},
+                         "yuz_kontrolu": yuz_kontrol, "durum": yer_durum,
+                         "onerilen_asgari_zarf_mm": [round(x_min, -1), by, round(z_min, -1)],
+                         "zarf_not": "onerilen_asgari_zarf tum kartuslar dikey varsayimi (referans); gercek zarf blok_mm, "
+                                     "3 x NG50 yan yuzden yatay (yuz_kontrolu)"},
     }
 
 
