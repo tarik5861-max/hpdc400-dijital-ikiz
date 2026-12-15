@@ -1,0 +1,82 @@
+A65 ic kanallari (OLCU_TALEBI-3) - olcu-mimari (Opus) 2026-12-15
+DURUM: ESKALASYON. Orkestrator karari A'+C, bu sabitlerle geometrik olarak UYGULANAMIYOR. params.json DEGISMEDI.
+Etiket: DESIGN ASSUMPTION (katalog/hesap; saha verisi yok).
+
+Olcum (OCP BRepExtrema, betik: scratchpad olc.py; A65 lokal koordinat, mm)
+  Sabit portlar arasi mevcut et:  B portu (+X, d76 der.40) <-> P portu 4.0 ; B portu <-> Pi 4.43  (kural >=5, B icin 10) -> MEVCUT IHLAL
+                                  T <-> T2 19.0 ; P <-> T2 28.5 ; B <-> T 66.9 ; B <-> T2 64.5
+  Hortum uclari -Y yuzde (y -180..-150 dilimi, lokal x): H20H/H20H2 131.5..208.5 (d77) ; H02H 213.6..266.4 ; H11H 273.5..296.5
+  +X yuz: B flansi y -140..-40 (z 200..290), Y1.4 kapagi y -15..125 (z 155..295) -> serbest bant y -40..-15 = 25 mm
+
+Engel 1 - Y1.5 (NG50, eksenel=B, radyal=T) icin uygun yuz yok
+  a) -Y yuz: Y1.5 tabani y-28'de bloga (+y) bakar. B portu (y-90) tabana ancak y -28..-1 araliginda bir x-kanaliyla
+     ulasir; bu kanalin agzi +X yuzde 25 mm'lik banda (G2 tapa ~66 mm) sigmaz, -X yuzden acilirsa ACC'yi (x~0) keser.
+     Ayrica ACC Y1.3 eksenel saplamasi (x0, r32.5) yaninda Y1.5 D1 (r45) icin x5 >= 32.5+6+45 = 83.5 gerekir;
+     H20H ucu x 131.5'ten basladigi icin kapak (140) x5 <= 131.5-5-70 = 56.5 olmali. 83.5 > 56.5 -> cakisma.
+     B/T yer degistirse de (B radyal) taban neti T ayni tuzakta kalir.
+  b) -X yuz (taban +x'e bakar, B duz kanal): Y1.3 (x0, +Y yuzden y28'e) + ACC (y28'den -Y yuze) blogu x~0'da
+     tamamen boler. B ve T-ana (d48/d50) ikisi de bu duvari gecmek zorunda. 150 mm yukseklikte ayni noktada:
+     5+50+5+65+10+48+5 = 188 > 150. Ayri y'lerde gecis yalniz ACC girisi yuksek (z~245), B ve T alcak (z~179)
+     ve B'ye iki ek tapali dusey jog ile, tum etler sinirda (5/10 mm) mumkun gorunuyor -> dogrulanmadi.
+  c) +Y dogu (x>=140, S424 flansi x<=70): Y1.5 D1 x<=185, Y1.4 D2 x>=178 ve AD bandiyla cakisir. +X yuz dolu.
+Engel 2 - AD (Y1.3 radyal -> Y1.4 eksenel, d65)
+  Y1.4 eksenel saplamasi y55 ekseninde (r32.5 -> y 22.5..87.5). Y1.3 D1 penceresi y 56..130, D2 conta bandi y 28..56.
+  Duz y55 kanali Y1.3 D2 conta bandini keser (B-A baypas). Saplama x40'ta durdurulursa D1'e yalniz ~5 mm serit
+  (~1300 mm2 < 3318 mm2). Ikinci d65 delik gerekir: agzi -X yuzde kor flans (ya da 2x d45 dusey, ust yuz tapali).
+Engel 3 - ACC bati girisi x <= -45
+  Y1.3 saplamasina (x0) x-yonlu d65 kol gerekir; agzi tapalanamaz (d>=60). Yalniz paralel ortusme mumkun:
+  giris d75 (A64 ic cap 80), saplama d65, x_e = -45 -> ortusme 37.5+32.5-45 = 25 >= d/3 = 21.7 (sinirda, cozulebilir).
+  x_e = -45'te A64 boru+flansi (x -90..0 + flans) -Y yuzdeki Y1.5 kapagiyla da cakisir (Engel 1a).
+
+Karar gerektiren secenekler (orkestrator / hidrolik-muhendisi)
+  S1. Y1.5 -X yuze, ACC girisi x~0 ve yuksek z (~245), B ve T-ana alt katmandan (z~179) gecis, AD icin -X kor flans
+      -> -X yuz Y1.5 kapagi + kor flansla dolar; NG32'ler +Y bati (x -300..-70, 2 adet) + 1 adet kalir. Cok tapali, etler sinirda.
+  S2. Y1.5 A65 disina (B/T arasinda ayri NG50 blok) -> donus hortum agi degisir (test_a65_donus_kabul etkilenir).
+  S3. T/T2 portlarini ve H20H/H20H2 uclarini doguya (x>=230) kaydirmak + B portunu y~-20'ye almak (A183_1 degisir).
+  S4. Y1.3/S424'u x0'dan bati ucuna (x~-200) tasimak: ACC duvari bati seride kalir; Y1.5 +Y ortaya gelir; AD yeniden.
+  Oneri: S4 veya S3 ile yeni yerlesim turu (hidrolik-muhendisi + olcu-mimari, A65 dogrulayici ile).
+Ayrica: B portu derinligi 40 -> 20 ve Pi derinligi 30 -> 20 yapilmazsa mevcut 4.0/4.43 mm etler kurali bozar
+(dis arayuz degismez; ic duzeltme, hangi secenekte olursa olsun gerekli).
+
+==== TUR 2 (S4 karari sonrasi) - YENIDEN ESKALASYON. params.json DEGISMEDI ====
+Yeni temel bulgu - AA (2909 L/dk, d65 esdegeri 3318 mm2) Y1.4 -> A ovali:
+  A54 arka kafa X -2080..-2000 -> oval lokal x 165..215 kaydirilamaz (kafa 80 mm, 15 mm et; hidrolik.json a54_ic_kanallar).
+  Y1.4 +X yuzde (eksen x, 122 derin): D1 penceresi x 206..280, D2 conta bandi x 178..206 (y 21..89, z 191..259).
+  Oval ile D1 ortusmesi yalniz x 206..215 (9 mm); aradaki her dusey/yatay AA kanali D2 bandini keser veya
+  agzi +X yuzde (Y1.4 kapagi + B flansi) kalir. Mevcut oval cebi (40 derin) D1'e ~360 mm2 serit acar.
+  -> AA ancak Y1.4 +Y yuzde x~185'te, eksenel = AA (taban saplamasi y28 -> -20, oval cebi z205'e) olursa saglanir
+     (acilim 50x65 ~ 3250 mm2). Bu Y1.4 eksenel/radyal rol degisimi = HIDROLIK karar (B->A yonlu cek, A pilotlu).
+Y1.5 (B + T-ana) bu durumda yer bulamiyor (T/T2 hortumlari params/hatlar.json -> olcu-mimari yetkisi disi):
+  -Y yuz: taban (y-28, +y) netinin cikis x-kanali y~-4'te: dogu AA blogu (x152..218, y>=-28), bati ACC/Y1.3 ile kesisir.
+  +X yuz: B portu da +X'te; B ile D1 bolgesi arasi y-kolu gerekir, agzi -Y'de H02H (x213..266), +Y'de Y1.4 kapagi.
+  -X yuz: ACC duvari (x_3>=-139.5) Y1.5'i bati tarafta birakir; B (y-80, z258 ACC alcak girisin ustunden) gecer,
+          T-ana icin ikinci gecis/tapa agzi yok (-X'te Y1.5 kapagi, +X'te B flansi/P portu z244..276 kesisimi).
+  +Y yuz: Y1.3 - Y1.4 arasi AD koridoru (y 60..126) ile kesisir.
+Calisan tek kavram (dogrulanmadi): K = Y1.3 +Y x-135, ACC -Y x-135 alcak (z187.5) + Y1.3 saplamasi mercek ortusmesi;
+  Y1.4 +Y x185 rol degisimli (AA eksenel); AD y93 tek d65, +X yuzde kor flans; Y1.5 -X yuz y-80 (B eksenel, B duz
+  kanal B portundan y-80 z258); T ve T2 portlari -Y yuzde x~-255'e (Y1.5 D1 bolgesine dogrudan) -> H20H/H20H2
+  uclari ~420 mm batiya (hatlar.json + A176 braket + test_a65_donus) ; Y1.7/9/10/11 T kollari ACC ustunden d<=35.
+
+==== TUR 3 (K onayi sonrasi) - YENIDEN ESKALASYON. params.json / hatlar.json DEGISMEDI ====
+K'nin buyuk netleri kuruluyor (dogrulama oncesi el hesabi):
+  ACC: -Y giris d65 z187.5 (y-150..22) + Y1.3 saplamasi d65 z225 (y-45..28), ortusme 67 >= 63 mm.
+  AA : Y1.4 +Y x190 eksenel saplama d65 (y28..-45) + oval cebi x165..215 y-45..20 z<=210 (~3250 mm2);
+       oval arayuz derinligi 40 -> 33 (Y1.4 D2 bandina et 8).
+  AD : y93 z225 d65, +X agizli kor flans 110x110, 4xM16 desen 80x80 (civata-AD et ~16).
+  B  : B portu (der. 20) -> y-80 z259 d48 -> Y1.5 tabani (-X, y-80, z230) + d50 taban saplamasi 15 mm.
+  T  : T/T2 x-250 portlari (der. 40) dogrudan Y1.5 D1 bolgesine kesisir (~1900 mm2; der. 50 ile ~3000 mm2).
+Engel A - PA ile ACC: alt PA portu (-100,0) d50 z150..190, K'daki ACC girisini (x-135, x -167.5..-102.5,
+  z155..220, y-150..22) keser. Kosul: x_3 <= -162.5 (Y1.5 tabanina carpar) veya x_3 >= -37.5 -> Y1.3 x~-20..-30.
+Engel B - ACC duvari T'yi AA/P/PB'den ayiriyor (asil engel):
+  ACC girisi + Y1.3 boslugu x_3'te -Y yuzden +Y yuze tam duvar. Bati: T/T2, Y1.5. Dogu: AA (Y1.4/oval x152..218),
+  P (240), PB (70), Pi (285), B portu. Duvari gecebilen tek kanal B (agzi B portu). Ikinci bir gecis icin
+  serbest pencere: y -145..-109, z 226..295 (ACC alcak girisinin ustu, B kanalinin guneyi) - d<=35 tek hat;
+  agzi -X'te Y1.5 kapagi (y-150..-10, z160..300), +X'te B flansi (y-140..-40) / P port deligi (z244..276).
+  NG50 altindaki 30 mm katmandan (z~166) gecis en fazla d16 (G1/2 tapa), T kollari icin yetersiz (>=d35/d22).
+  Sonuc: Y1.7 (AA->T), Y1.11 (AA->T), Y1.10 (PB/P -> T) baglanamiyor.
+Engel C - kucuk kartuslar icin yuz yok: dogu tarafta yalniz -Y yuz x(x_3+65)..208 (alcak z) ve +X bandi y-35..33
+  (68 mm, yalniz NG16) kaliyor; ust kuzey serit AD koridoru (z<=257.5), ust guney serit B kanali (z>=235) ile kapali.
+  Dogu tarafa gereken: Y1.1, Y1.2, Y1.6 (3xNG25), Y1.7 (NG32), Y1.11 (NG16), Y1.10 + T3 portu -> sigmaz.
+Oneriler: (1) Y1.1/Y1.2/Y1.6/Y1.10 (P beslemeli, <=191 L/dk) ayri yardimci blokta; +X AD kor flansi yerine AD
+  portu, Y1.6 icin B'den kucuk port, T3 (DN25) ayri donus hortumu; A65'te kalan Y1.7/Y1.8/Y1.9/Y1.11.
+  (2) Blok zarfi buyutme (x -X'e uzama A14 onunde 120 mm sinirli) veya iki katli blok - onceki kararlarla celisir.

@@ -1,0 +1,80 @@
+== 1) NET / SEGMENT DEBI + CAP ==
+VARSAYIM izin hizlari m/s: {'G': 15.0, 'S_P': 6.0, 'S_T': 4.0, 'S_P_kisa': 8.0, 'S_T_kisa': 6.0, 'X': 6.0, 'Y': 2.0}
+ACC   A64 -> ayrim (Y1.3+Y1.8 ortak govde)       Q= 2718.2 L/dk f2 60 ms           v<=15.0 d_min= 62.0 -> d63 (v=14.53) | 2x paralel d45 | 3x paralel d38
+ACC   ayrim -> Y1.3 eksenel                      Q= 2718.2 L/dk f2 60 ms           v<=15.0 d_min= 62.0 -> d63 (v=14.53) | 2x paralel d45 | 3x paralel d38
+ACC   ayrim -> Y1.8 eksenel                      Q=  578.0 L/dk f3 ~33 ms          v<=15.0 d_min= 28.6 -> d30 (v=13.63) | 2x paralel d22 | 3x paralel d18
+AD    Y1.3 radyal (D1) -> Y1.4 eksenel           Q= 2909.4 L/dk f2 60 ms           v<=15.0 d_min= 64.2 -> d65 (v=14.61) | 2x paralel d48 | 3x paralel d38
+AD    Y1.1 radyal -> AD                          Q=  191.2 L/dk f1 ~0,8 s          v<= 6.0 d_min= 26.0 -> d28 (v= 5.18) | kisa kanal kabul (8.0 m/s) d25
+AD    Y1.2 radyal -> AD                          Q=  191.2 L/dk f2 60 ms (P1)      v<= 6.0 d_min= 26.0 -> d28 (v= 5.18) | kisa kanal kabul (8.0 m/s) d25
+AA    Y1.4 radyal (D1) -> alt oval A             Q= 2909.4 L/dk f2 60 ms           v<=15.0 d_min= 64.2 -> d65 (v=14.61) | 2x paralel d48 | 3x paralel d38
+AA    AA -> Y1.7 eksenel                         Q=  325.9 L/dk f5 1,42 s          v<= 4.0 d_min= 41.6 -> d42 (v= 3.92) | kisa kanal kabul (6.0 m/s) d35
+AA    AA -> Y1.11 eksenel (emniyet)              Q=  283.2 L/dk ariza (f3 A55 kapak debisi) v<=15.0 d_min= 20.0 -> d22 (v=12.42)
+AA    AA -> A67_1 PENJ_G (sensor)                Q=0 -> d6 (G1/4 ISO 1179-1 port, min d4; dinamik tepki)
+B     +X B port -> Y1.5 eksenel                  Q= 1625.8 L/dk f2 60 ms           v<=15.0 d_min= 48.0 -> d48 (v=14.97) | 2x paralel d35 | 3x paralel d28
+B     B -> Y1.6 radyal                           Q=  191.2 L/dk f5 1,42 s          v<= 6.0 d_min= 26.0 -> d28 (v= 5.18) | kisa kanal kabul (8.0 m/s) d25
+PA    alt PA -> Y1.8 radyal                      Q=  578.0 L/dk f3 ~33 ms          v<=15.0 d_min= 28.6 -> d30 (v=13.63) | 2x paralel d22 | 3x paralel d18
+PA    PA -> Y1.9 eksenel                         Q=  261.6 L/dk f4 100 ms          v<=15.0 d_min= 19.2 -> d20 (v=13.88)
+PB    alt PB -> Y1.10 A                          Q=  294.8 L/dk f3 ~33 ms          v<=15.0 d_min= 20.4 -> d22 (v=12.93)
+P     P port -> Y1.1/Y1.2/Y1.6 govde             Q=  191.2 L/dk f1/f2/f5 surekli   v<= 6.0 d_min= 26.0 -> d28 (v= 5.18) | kisa kanal kabul (8.0 m/s) d25
+P     P -> Y1.10 P                               Q=   19.2 L/dk f5                 v<= 6.0 d_min=  8.2 -> d10 (v= 4.07) | kisa kanal kabul (8.0 m/s) d8
+T     Y1.5 radyal -> T+T2 (toplam)               Q= 1625.8 L/dk f2 60 ms           v<=15.0 d_min= 48.0 -> d48 (v=14.97) | 2x paralel d35 | 3x paralel d28
+T     Y1.7 radyal -> T                           Q=  325.9 L/dk f5 1,42 s          v<= 4.0 d_min= 41.6 -> d42 (v= 3.92) | kisa kanal kabul (6.0 m/s) d35
+T     Y1.9 radyal -> T                           Q=  261.6 L/dk f4 100 ms          v<=15.0 d_min= 19.2 -> d20 (v=13.88)
+T     Y1.10 T -> T                               Q=  294.8 L/dk f3 ~33 ms          v<=15.0 d_min= 20.4 -> d22 (v=12.93)
+T     Y1.11 -> T                                 Q=  283.2 L/dk ariza              v<=15.0 d_min= 20.0 -> d22 (v=12.42)
+Pi/X  Pi -> NG6 pilotlar (surekli)               Q=    6.0 L/dk surekli            v<= 6.0 d_min=  4.6 -> d5 (v= 5.09)
+Pi/X  Pi -> NG6 pilotlar (acilma gecici)         Q=   60.0 L/dk <=50 ms            v<=15.0 d_min=  9.2 -> d10 (v=12.73)
+Y     pilot drenaj -> tank (surekli)             Q=    6.0 L/dk surekli            v<= 2.0 d_min=  8.0 -> d8 (v= 1.99)
+Y     pilot drenaj (gecici)                      Q=   60.0 L/dk <=50 ms            v<= 6.0 d_min= 14.6 -> d16 (v= 4.97)
+
+== 2) SECENEK dP (temsili guzergah; uzunluk/kose olcu-mimari kesinlestirir) ==
+Secenek A: ACC_Y13 2.60 bar @13.7 m/s, AD 2.10 bar @14.6 m/s, AA 1.59 bar @14.6 m/s, B 2.53 bar @13.8 m/s, T 1.88 bar @13.8 m/s, ACC_Y18 2.31 bar @12.0 m/s, PA_Y18 1.13 bar @12.0 m/s, PB 3.14 bar @12.2 m/s, P 0.62 bar @5.1 m/s
+   faz2 A yolu ek dP 6.29 bar; B+T ek dP 4.41 bar -> p_B 3.74 -> 8.15 bar; kisma payi 107.1 -> 98.2 bar (ivme rampa 12.38) ; faz3 kapak dP -10.3 bar (285,71 -> 275.4)
+Secenek B: ACC_Y13 2.60 bar @13.7 m/s, AD 2.10 bar @14.6 m/s, AA 1.79 bar @14.6 m/s, B 2.53 bar @13.8 m/s, T 1.88 bar @13.8 m/s, ACC_Y18 4.98 bar @13.6 m/s, PA_Y18 2.03 bar @12.0 m/s, PB 2.61 bar @10.0 m/s, P 1.20 bar @6.5 m/s
+   faz2 A yolu ek dP 6.49 bar; B+T ek dP 4.41 bar -> p_B 3.74 -> 8.15 bar; kisma payi 107.1 -> 98.0 bar (ivme rampa 12.38) ; faz3 kapak dP -17.0 bar (285,71 -> 268.7)
+Secenek C: ACC_Y13 2.60 bar @13.7 m/s, AD 2.10 bar @14.6 m/s, AA 1.59 bar @14.6 m/s, B 2.53 bar @13.8 m/s, T 1.88 bar @13.8 m/s, ACC_Y18 2.31 bar @12.0 m/s, PA_Y18 1.13 bar @12.0 m/s, PB 2.33 bar @12.9 m/s, P 0.68 bar @6.5 m/s
+   faz2 A yolu ek dP 6.29 bar; B+T ek dP 4.41 bar -> p_B 3.74 -> 8.15 bar; kisma payi 107.1 -> 98.2 bar (ivme rampa 12.38) ; faz3 kapak dP -9.5 bar (285,71 -> 276.3)
+
+Secenek C dis hatlar:
+  Pi dis boru 10x1,5 (ic 7) 1,0 m surekli  Q=   6.0 v= 2.60 dP= 0.59 bar
+  Pi dis boru ic 7 gecici                  Q=  60.0 v=25.98 dP=27.62 bar
+  Pi dis boru 12x1,5 (ic 9) gecici         Q=  60.0 v=15.72 dP= 9.03 bar
+  Y dis boru 16x2 (ic 12) gecici           Q=  60.0 v= 8.84 dP= 3.17 bar
+  P bati ikinci port hortum ic 25,4 1,5 m  Q= 191.2 v= 6.29 dP= 1.06 bar
+  sensor kanal L=30 mm ceyrek dalga f=10833 Hz (c 1300.0 m/s VARSAYIM)
+  sensor kanal L=150 mm ceyrek dalga f=2167 Hz (c 1300.0 m/s VARSAYIM)
+  sensor kanal L=500 mm ceyrek dalga f=650 Hz (c 1300.0 m/s VARSAYIM)
+
+== 3) A64 INIS SECENEKLERI (lib/hidrolik_ag_modeli.hat_kaybi_A64, params yalniz bellekte) ==
+mevcut (y -130, x_end 980): 1.18 bar sabit, 12.43 bar ivme, v 9.01
+(a) y -45 (x190)                              x_end_local 980: sabit 1.18 bar, ivme 12.25 bar
+ust pencere y -110, x lokal -60               x_end_local 730: sabit 1.15 bar, ivme 11.08 bar
+-Y yan giris y -215, x lokal -120 (+1 dirsek) x_end_local 670: sabit 1.15 bar, ivme 10.99 bar + ek dirsek 0.10 bar
+A13_3 ust kolon r60 (y 0, X -2650..-220): A64 dikey dusus |y| >= 110 (5 mm) / 115 (10 mm); blok ici d65 kanal |y| <= 112.5; OD76 son parca ile |y| >= 108
+(a) y -45: boru y -90..0 -> kolon (|y|<=60) ile KESISIR (tum vurus konumlarinda; dikey dusus z 1250 -> blok ustu)
+
+== 4) ET KALINLIGI (Lame ince-halka, konservatif; sigma_izin VARSAYIM) ==
+sigma_izin 150 MPa (150: C45E+N/S355J2 0->p nabiz, emniyet ~2 ; 100: GJS/belirsiz yuzey)
+   ACC/P/AD/PA/Pi 170 bar, d65 kanal          t_min   3.9 mm ; 5 mm'de sigma    120 MPa
+   ACC/AD 170 bar, NG50 D1 bosluk R45         t_min   5.4 mm ; 5 mm'de sigma    162 MPa
+   B 210 bar, d50                             t_min   3.8 mm ; 5 mm'de sigma    116 MPa
+   PB 210 bar, d25                            t_min   1.9 mm ; 5 mm'de sigma     65 MPa
+   AA 315 bar, d65                            t_min   7.7 mm ; 5 mm'de sigma    222 MPa
+   AA 315 bar, Y1.4 D1 R45                    t_min  10.7 mm ; 5 mm'de sigma    300 MPa
+   AA 315 bar, Y1.7/Y1.11 d32                 t_min   3.8 mm ; 5 mm'de sigma    119 MPa
+   B ariza 487 bar (Y1.5 kapali f3), d50      t_min  10.0 mm ; 5 mm'de sigma    270 MPa
+   PB ariza 275 bar (Y1.10 kapali f3), d25    t_min   2.5 mm ; 5 mm'de sigma     85 MPa
+sigma_izin 100 MPa (150: C45E+N/S355J2 0->p nabiz, emniyet ~2 ; 100: GJS/belirsiz yuzey)
+   ACC/P/AD/PA/Pi 170 bar, d65 kanal          t_min   6.1 mm ; 5 mm'de sigma    120 MPa
+   ACC/AD 170 bar, NG50 D1 bosluk R45         t_min   8.4 mm ; 5 mm'de sigma    162 MPa
+   B 210 bar, d50                             t_min   5.9 mm ; 5 mm'de sigma    116 MPa
+   PB 210 bar, d25                            t_min   3.0 mm ; 5 mm'de sigma     65 MPa
+   AA 315 bar, d65                            t_min  12.5 mm ; 5 mm'de sigma    222 MPa
+   AA 315 bar, Y1.4 D1 R45                    t_min  17.3 mm ; 5 mm'de sigma    300 MPa
+   AA 315 bar, Y1.7/Y1.11 d32                 t_min   6.2 mm ; 5 mm'de sigma    119 MPa
+   B ariza 487 bar (Y1.5 kapali f3), d50      t_min  17.6 mm ; 5 mm'de sigma    270 MPa
+   PB ariza 275 bar (Y1.10 kapali f3), d25    t_min   4.1 mm ; 5 mm'de sigma     85 MPa
+ariza basinclari: B = 285,71/0.5867 = 487 bar (f3, Y1.5 kapanirsa, metal direnci yok); PB = 140*A55_buyuk/A55_halka = 275 bar (Y1.10 f3'te T'ye acmazsa, kapak 0)
+sandvic oluk ayirma kuvveti AD olugu 110x150 +10 conta payi     376 kN -> M16 10.9 (on gerilme ~100 kN, kullanilabilir ~60 kN) 7 adet
+sandvic oluk ayirma kuvveti P olugu 30x450                      400 kN -> M16 10.9 (on gerilme ~100 kN, kullanilabilir ~60 kN) 7 adet
+sandvic oluk ayirma kuvveti PB/T oluk 30x300                    336 kN -> M16 10.9 (on gerilme ~100 kN, kullanilabilir ~60 kN) 6 adet

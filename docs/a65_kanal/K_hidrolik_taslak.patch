@@ -1,0 +1,484 @@
+diff --git a/checks/hidrolik_testleri.py b/checks/hidrolik_testleri.py
+index 8c22716..acdbe98 100644
+--- a/checks/hidrolik_testleri.py
++++ b/checks/hidrolik_testleri.py
+@@ -6,6 +6,7 @@ import os
+ 
+ # Ensure project root is in sys.path
+ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
++KOK_T = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+ 
+ import math
+ from lib.hidrolik_ag_modeli import HidrolikAgModeli, pompa_guc_kontrolu, hizli_vurus_hesabi, a65_ic_devre_hesabi
+@@ -126,6 +127,18 @@ def test_a65_ic_devre():
+     assert y["durum"] == "OK", y
+     assert y["blok_mm"] == [600.0, 300.0, 150.0], y["blok_mm"]
+     assert {y["yuz_kontrolu"][i]["yuz"] for i in ("Y1.3", "Y1.4", "Y1.5")} == {"yan_+Y", "yan_+X", "yan_-Y"}, y["yuz_kontrolu"]
++    # 2026-12-15 K: A65 ic kanal butcesi faz 2'ye dahil; Y1.4 B->A 1:2 + mekik (KURAL_HIDR_HAPSOLMA)
++    assert b["dp_A65_ic_A_bar"] > 0 and b["dp_A65_ic_BT_bar"] > 0, b
++    assert all(s["durum"] == "OK" for s in r["a65_ic_kanallar"]), r["a65_ic_kanallar"]
++    import copy, json as _json
++    sys.path.insert(0, os.path.join(KOK_T, "checks"))
++    from kurallar import kural_hidrolik
++    hid = _json.load(open(os.path.join(KOK_T, "params", "hidrolik.json"), encoding="utf-8"))
++    assert not [e for e in kural_hidrolik(hid) if e["type"] == "KURAL_HIDR_HAPSOLMA"]
++    bozuk = copy.deepcopy(hid)
++    y14 = next(x for x in bozuk["a65_ic_devre_tasarim"]["valfler"] if x["id"] == "Y1.4")
++    y14["kapak"] = y14["pilot_X"] = "S116"
++    assert [e for e in kural_hidrolik(bozuk) if e["type"] == "KURAL_HIDR_HAPSOLMA" and e["part"] == "Y1.4"]
+     print("  ", {i: x["dp_max_bar"] for i, x in v.items()}, b["kisma_payi_bar"], y["blok_mm"])
+     print("[OK] A65 ic devre testi BAŞARILI (yerlesim OK: 600x300x150, NG50 yan yuz).")
+ 
+diff --git a/checks/kurallar.py b/checks/kurallar.py
+index b7672d4..e82ce80 100644
+--- a/checks/kurallar.py
++++ b/checks/kurallar.py
+@@ -300,4 +300,12 @@ def kural_hidrolik(hid=None, bom=None):
+         for yid in ("Y1.4", "Y1.11"):
+             if yid not in ic:
+                 err("KURAL_HIDR_HAPSOLMA", yid, "ic valf tanimi yok (A yolu kilidi / emniyet)")
++        # 2026-12-15 K: Y1.4 B->A (eksenel AA) ise X mekikle max(AA, S116) beslenmeli ve alan orani 1:2 olmali;
++        # mekiksiz X=S116 (~140 bar) faz 3'te elemani acar, hapsolmus AA ACC'ye bosalir
++        y14 = next((v for v in a65.get("valfler", []) if v.get("id") == "Y1.4"), None)
++        if y14 and str(y14.get("akis_yonu", "")).upper() == "B->A":
++            if "mekik" not in (str(y14.get("kapak", "")) + " " + str(y14.get("pilot_X", ""))).lower():
++                err("KURAL_HIDR_HAPSOLMA", "Y1.4", "B->A: X mekik max(AA, S116) sarti yok")
++            if str(y14.get("alan_orani", "")) != "1:2":
++                err("KURAL_HIDR_HAPSOLMA", "Y1.4", "B->A: alan orani 1:2 degil")
+     return E
+diff --git a/lib/hidrolik_ag_modeli.py b/lib/hidrolik_ag_modeli.py
+index 04b24d4..15396fb 100644
+--- a/lib/hidrolik_ag_modeli.py
++++ b/lib/hidrolik_ag_modeli.py
+@@ -134,11 +134,20 @@ def hat_kaybi_A64(Q_acc_lpm, prm, tas):
+     et = float(hat["boru_et_mm"])                # params A64 capları DIS cap; hidrolik IC cap = dis - 2*et
+     d = dict(d, riser_d=d["riser_d"] - 2 * et, header_d=d["header_d"] - 2 * et, main_d=d["main_d"] - 2 * et)
+     ys = sorted(float(y) for y in d["risers_y"])
+-    y_main = float(d["main_run"]["y"])
++    # 2026-12-15 K kavrami: hidrolik.json hizli_vurus_tasarim.hat.a64_geometri varsa ana hat geometrisi oradan
++    # (ACC -Y yan giris, ana hatta 3. dirsek + yatay saplama); olcu-mimari params A64'u kesinlestirince esitlenir.
++    mr = dict(d["main_run"])
++    gk = hat.get("a64_geometri") or {}
++    for a, b in (("x_end_local", "x_end_local"), ("y", "y"), ("inis_z_rel", "block_top_rel")):
++        if a in gk:
++            mr[b] = gk[a]
++    n_dirsek = int(gk.get("n_dirsek_ana", 2))
++    L_saplama = float(gk.get("yan_saplama_mm", 0.0)) / 1000.0
++    y_main = float(mr["y"])
+     L_riser = (float(d["z_header"]) - float(d["z_riser_start"])) / 1000.0
+-    z_son = float(prm["global"]["shot_offset_z"]) + float(d["main_run"]["block_top_rel"])
++    z_son = float(prm["global"]["shot_offset_z"]) + float(mr["block_top_rel"])
+     L_dikey = (float(d["z_header"]) - z_son) / 1000.0
+-    L_yatay = float(d["main_run"]["x_end_local"]) / 1000.0
++    L_yatay = float(mr["x_end_local"]) / 1000.0 + L_saplama
+     y_en, y_ic = ys[-1], ys[-2]
+     L_h1 = abs(y_en - y_ic) / 1000.0           # yalnız uç tüp debisi (Q/4)
+     L_h2 = abs(y_ic - y_main) / 1000.0         # iki tüp debisi (Q/2)
+@@ -154,8 +163,8 @@ def hat_kaybi_A64(Q_acc_lpm, prm, tas):
+     parcalar.append(("toplayici Q/2 + T", d["header_d"], L_h2, v, dp))
+     dp, v, Re, f = _boru_dp_bar(Q_acc_lpm, d["main_d"], L_yatay + L_dikey, rho, nu, ru, hat["K_cikis"])
+     Kd = _dirsek_K(d["main_d"], hat["bend_rc_D"], Re)
+-    dp += 2.0 * Kd * rho * v ** 2 / 2.0 / 1e5
+-    parcalar.append(("ana hat + 2 dirsek + cikis", d["main_d"], L_yatay + L_dikey, v, dp))
++    dp += n_dirsek * Kd * rho * v ** 2 / 2.0 / 1e5
++    parcalar.append((f"ana hat + {n_dirsek} dirsek + cikis", d["main_d"], L_yatay + L_dikey, v, dp))
+     toplam = sum(x[4] for x in parcalar)
+     # ivmelenme (yağ sütunu ataleti): dp = rho * sum(L/A) * dQ/dt, rampa süresinde 0 -> Q
+     dQdt = Q_acc_lpm / 60000.0 / (hat["ivme_rampa_ms"] / 1000.0)
+@@ -168,7 +177,10 @@ def hat_kaybi_A64(Q_acc_lpm, prm, tas):
+     return {"parcalar": [{"ad": a, "D_mm": D, "L_m": round(L, 3), "v_m_s": round(v, 2), "dp_bar": round(p, 2)}
+                          for a, D, L, v, p in parcalar],
+             "dp_sabit_bar": round(toplam, 2), "dp_ivme_bar": round(dp_ivme, 2),
+-            "ana_hat_hiz_m_s": round(parcalar[-1][3], 2)}
++            "ana_hat_hiz_m_s": round(parcalar[-1][3], 2),
++            "geometri": {"x_end_local": mr["x_end_local"], "y": y_main, "inis_z_rel": mr["block_top_rel"],
++                         "n_dirsek_ana": n_dirsek, "yan_saplama_mm": round(L_saplama * 1000.0, 1),
++                         "kaynak": "hidrolik.json hat.a64_geometri" if gk else "params A64 main_run"}}
+ 
+ 
+ def hizli_vurus_hesabi(hidrolik=None, params=None, elektrik=None):
+@@ -367,8 +379,9 @@ def a65_ic_devre_hesabi(hidrolik=None, params=None, hatlar=None, vurus=None):
+         ng = str(v["NG"])
+         ngt = tas["ng_tablosu"][ng]
+         dmax = {}
++        kat = float(v.get("dp_carpani", 1.0))       # B->A akisli lojik eleman (Y1.4, 2026-12-15 K) katalog dP farki
+         for faz, Q in debi.get(v["id"], {}).items():
+-            dmax[faz] = {"Q_lpm": round(Q, 1), "dp_bar": round(orifis_dp_bar(Q, float(ngt["oturma_d_mm"]), Cd, rho), 2),
++            dmax[faz] = {"Q_lpm": round(Q, 1), "dp_bar": round(kat * orifis_dp_bar(Q, float(ngt["oturma_d_mm"]), Cd, rho), 2),
+                          "v_oturma_m_s": round(kesit_hiz_m_s(Q, _daire_mm2(float(ngt["oturma_d_mm"]))), 2)}
+         dpmax = max([x["dp_bar"] for x in dmax.values()], default=0.0)
+         valfler[v["id"]] = {"NG": v["NG"], "acik_fazlar": v["acik_fazlar"], "fazlar": dmax, "dp_max_bar": dpmax,
+@@ -396,17 +409,37 @@ def a65_ic_devre_hesabi(hidrolik=None, params=None, hatlar=None, vurus=None):
+         pts = [h["guzergah"]["baslangic"]] + h["guzergah"]["ara_noktalar"] + [h["guzergah"]["bitis"]]
+         return sum(sum(abs(a - b) for a, b in zip(p, q)) for p, q in zip(pts, pts[1:])) / 1000.0
+     Kh = float(tas["t_hat"]["K_hortum_rakor"])
+-    dpH = max(_boru_dp_bar(QB2 / 2.0, hl[i].get("hortum", {}).get("ic_cap_mm", hl[i].get("ic_cap_mm")), _L(hl[i]),
+-                           rho, nu, ru, Kh)[0] for i in ("H20H", "H20H2"))
++    dp_hat = {i: _boru_dp_bar(QB2 / 2.0, hl[i].get("hortum", {}).get("ic_cap_mm", hl[i].get("ic_cap_mm")), _L(hl[i]),
++                              rho, nu, ru, Kh)[0] for i in ("H20H", "H20H2")}
++    dpH = max(dp_hat.values())
+     dpR = _boru_dp_bar(QB2, hl["H20R"]["ic_cap_mm"], _L(hl["H20R"]), rho, nu, ru, float(tas["t_hat"]["K_H20R"]))[0]
++    dp_hat["H20R"] = dpR
++    if "H20R2" in hl:
++        dp_hat["H20R2"] = _boru_dp_bar(QB2 / 2.0, hl["H20R2"]["ic_cap_mm"], _L(hl["H20R2"]), rho, nu, ru, Kh)[0]
+     H60 = hatlar["hatlar_a183"]["H60"]
+     dp60 = _boru_dp_bar(QB2, H60["ic_cap_mm"], H60["L_mm"] / 1000.0, rho, nu, ru, float(tas["t_hat"]["K_H60"]))[0]
+-    pB = kan["B"]["dp_bar"] + dp60 + valfler["Y1.5"]["fazlar"][2]["dp_bar"] + dpH + dpR
++    # A65 ic kanallari (2026-12-15 K kavrami): fluids Darcy + bend_miter(90, Rennels) + K_ek; yol A -> kapak, B -> karsi basinc
++    from fluids.fittings import bend_miter
++    from fluids.core import Reynolds as _Re
++    Qmap = {"Q_S424": Q_S424, "Q_A_faz2": Q_A_faz2_valf, "Q_B2": QB2, "Q_B2_yari": QB2 / 2.0}
++    ic = {"A": 0.0, "B": 0.0}
++    ic_seg = []
++    for sg in (tas.get("ic_kanallar") or {}).get("segmentler", []):
++        Qs = Qmap[sg["debi"]]; ds = float(sg["d_mm"])
++        dps, vs, Res, fs = _boru_dp_bar(Qs, ds, float(sg["L_mm"]) / 1000.0, rho, nu, ru, float(sg.get("K_ek", 0.0)))
++        if sg.get("kose"):
++            Kk = bend_miter(90, Di=ds / 1000.0, Re=_Re(V=vs, D=ds / 1000.0, nu=nu * 1e-6), roughness=ru / 1000.0)
++            dps += int(sg["kose"]) * Kk * rho * vs ** 2 / 2.0 / 1e5
++        ic[sg["yol"]] += dps
++        ic_seg.append({"ad": sg["ad"], "yol": sg["yol"], "Q_lpm": round(Qs, 1), "d_mm": ds, "v_m_s": round(vs, 2),
++                       "dp_bar": round(dps, 2),
++                       "durum": "OK" if vs <= float(tas["kanal_hiz_sinir_m_s"]) else "HIZ_YUKSEK"})
++    pB = kan["B"]["dp_bar"] + dp60 + valfler["Y1.5"]["fazlar"][2]["dp_bar"] + dpH + dpR + ic["B"]
+     # faz 2 basınç bütçesi (vuruş sonu, kararlı akış; ivme rampası ayrı)
+     hat = f2["hat_A64"]
+     p_acc2 = vurus["akumulator"]["p2_gercek_bar"]
+     dpA = (hat["dp_sabit_bar"] + valfler["Y1.3"]["fazlar"][2]["dp_bar"] + valfler["Y1.4"]["fazlar"][2]["dp_bar"]
+-           + kan["A"]["dp_bar"])
++           + kan["A"]["dp_bar"] + ic["A"])
+     p_kap = p_acc2 - dpA
+     p_net = p_kap - pB * oran_ba              # kapak eşdeğeri net (piston + metal direnci + sürtünme için)
+     F_net = p_net * 1e5 * A_cap / 1e6 / 1000.0
+@@ -451,6 +484,8 @@ def a65_ic_devre_hesabi(hidrolik=None, params=None, hatlar=None, vurus=None):
+         "alanlar_mm2": {"A54_kapak": round(A_cap, 0), "A54_halka": round(A_ann, 0), "halka_kapak_oran": round(oran_ba, 4),
+                         "A55_buyuk": round(A55_buyuk, 0), "A55_kucuk": round(A55_kucuk, 0), "A55_halka": round(A55_halka, 0)},
+         "a54_ic_kanallar": kan,
++        "a65_ic_kanallar": ic_seg,
++        "dp_hat_bar": {k: round(x, 3) for k, x in dp_hat.items()},
+         "valfler": valfler,
+         "faz3": {"v_A55_m_s": round(v55, 3), "Q_PA_lpm": Q_PA, "Q_A55_halka_lpm": round(Q_halka55, 1),
+                  "Q_B_lpm": round(Q_B3, 1), "p_kapak_bar": dp3,
+@@ -461,7 +496,8 @@ def a65_ic_devre_hesabi(hidrolik=None, params=None, hatlar=None, vurus=None):
+                  "Q_B_giris_lpm": Qp1, "Q_A_cikis_lpm": round(Q_A5, 1), "F_geri_kN": round(p1 * 1e5 * A_ann / 1e6 / 1000.0, 1)},
+         "faz2_butce": {"p_acc_son_bar": p_acc2, "dp_A_yolu_bar": round(dpA, 2), "p_kapak_bar": round(p_kap, 1),
+                        "Q_B_lpm": round(QB2, 1), "dp_B_kanal_H60_bar": round(kan["B"]["dp_bar"] + dp60, 2),
+-                       "dp_T_hortum_bar": round(dpH, 2), "dp_H20R_bar": round(dpR, 2), "p_B_bar": round(pB, 2),
++                       "dp_T_hortum_bar": round(dpH, 2), "dp_H20R_bar": round(dpR, 2),
++                       "dp_A65_ic_A_bar": round(ic["A"], 2), "dp_A65_ic_BT_bar": round(ic["B"], 2), "p_B_bar": round(pB, 2),
+                        "p_net_kapak_esd_bar": round(p_net, 1), "F_net_kN": round(F_net, 1),
+                        "p_metal_esd_bar": round(p_metal_esd, 1), "kisma_payi_bar": round(pay, 1),
+                        "dp_ivme_rampa_bar": hat["dp_ivme_bar"],
+diff --git a/params/hidrolik.json b/params/hidrolik.json
+index e892826..2f63597 100644
+--- a/params/hidrolik.json
++++ b/params/hidrolik.json
+@@ -479,7 +479,16 @@
+    "K_giris": 0.5,
+    "K_cikis": 1.0,
+    "puruzluluk_mm": 0.015,
+-   "ivme_rampa_ms": 15.0
++   "ivme_rampa_ms": 15.0,
++   "a64_geometri": {
++    "x_end_local": 655.0,
++    "y": -215.0,
++    "inis_z_rel": 187.5,
++    "n_dirsek_ana": 3,
++    "yan_saplama_mm": 65.0,
++    "kaynak": "2026-12-15 K kavrami (orkestrator onayi): ACC A65 -Y yuzden yan giris (lokal x-135, z187,5); A64 inis y-215 blok disinda, son bacakta +1 dirsek (0,5r kurali; mevcut dirseklere dokunulmaz), 65 mm yatay saplama. DESIGN ASSUMPTION.",
++    "senkron": "olcu-mimari params A64 main_run degerlerini kesinlestirince bu blok o degerlerle esitlenir veya kaldirilir (lib hat_kaybi_A64 bu blogu params'a tercih eder)."
++   }
+   },
+   "cevrim_suresi_s": 60.0,
+   "cevrim_not": "400 t tipik 45-90 s; motor RMS yuk tahmini icin"
+@@ -535,36 +544,44 @@
+     "parcalar": [
+      {
+       "ad": "riser Q/4",
+-      "D_mm": 40,
++      "D_mm": 40.0,
+       "L_m": 0.13,
+       "v_m_s": 9.01,
+       "dp_bar": 0.33
+      },
+      {
+       "ad": "toplayici Q/4",
+-      "D_mm": 90,
++      "D_mm": 90.0,
+       "L_m": 0.23,
+       "v_m_s": 1.78,
+       "dp_bar": 0.0
+      },
+      {
+       "ad": "toplayici Q/2 + T",
+-      "D_mm": 90,
+-      "L_m": 0.31,
++      "D_mm": 90.0,
++      "L_m": 0.395,
+       "v_m_s": 3.56,
+       "dp_bar": 0.06
+      },
+      {
+-      "ad": "ana hat + 2 dirsek + cikis",
+-      "D_mm": 80,
+-      "L_m": 2.07,
++      "ad": "ana hat + 3 dirsek + cikis",
++      "D_mm": 80.0,
++      "L_m": 1.932,
+       "v_m_s": 9.01,
+-      "dp_bar": 0.79
++      "dp_bar": 0.88
+      }
+     ],
+-    "dp_sabit_bar": 1.18,
+-    "dp_ivme_bar": 12.38,
+-    "ana_hat_hiz_m_s": 9.01
++    "dp_sabit_bar": 1.27,
++    "dp_ivme_bar": 11.83,
++    "ana_hat_hiz_m_s": 9.01,
++    "geometri": {
++     "x_end_local": 655.0,
++     "y": -215.0,
++     "inis_z_rel": 187.5,
++     "n_dirsek_ana": 3,
++     "yan_saplama_mm": 65.0,
++     "kaynak": "hidrolik.json hat.a64_geometri"
++    }
+    },
+    "basinc_dusumu_yuzde": 3.3
+   },
+@@ -594,7 +611,7 @@
+  "a65_ic_devre_tasarim": {
+   "etiket": "ikiz_tasarim varsayimi (tum degerler; saha verisi istenmedi, 2026-11-25 hidrolik-muhendisi)",
+   "hesap": "lib/hidrolik_ag_modeli.py a65_ic_devre_hesabi(); sonuc a65_ic_devre_sonuc (turetilmis)",
+-  "guvenlik": "GUVENLIK ON ADIMI (CLAUDE.md kural 10): LOTO 1-7; S121 (DO7.15) + elle DV1 ac, PT2 < 2 bar 10 s + manometre; S118 (DO7.16) ile PA bosalt, DB68.PCARP < 2 bar; Y1.4 arkasinda HAPSOLMUS kapak basinci (faz 3 sonu 285,7 bar) -> DB68.PENJ_G ve A54 PG_ARKA manometresi < 2 bar dogrula; DB68.PENJ_C (B) < 2 bar; sonra kartus kapagi gevset.",
++  "guvenlik": "GUVENLIK ON ADIMI (CLAUDE.md kural 10): LOTO 1-7; S121 (DO7.15) + elle DV1 ac, PT2 < 2 bar 10 s + manometre; S118 (DO7.16) ile PA bosalt, DB68.PCARP < 2 bar; Y1.4 arkasinda HAPSOLMUS kapak basinci (faz 3 sonu 285,7 bar) -> DB68.PENJ_G ve A54 PG_ARKA manometresi < 2 bar dogrula; DB68.PENJ_C (B) < 2 bar; sonra kartus kapagi gevset. Y1.4 kapak mekik valfi (X <- max(AA, S116)) sokulmeden once PENJ_G < 2 bar; mekiksiz/yanlis kapakla calistirma yasak (AA ACC'ye bosalir).",
+   "fazlar": {
+    "0": "bosta",
+    "1": "yavas (P1)",
+@@ -693,17 +710,28 @@
+    },
+    {
+     "id": "Y1.4",
+-    "ad": "A yolu lojik cek valf + carpan kilidi S116",
+-    "tip": "2/2 lojik kartus, cek fonksiyonlu (A_dugum -> A54 A serbest, ters yon kapali); S116 kontrol odasina P verir",
++    "ad": "A yolu lojik cek valf (B->A, A pilotlu) + carpan kilidi S116",
++    "tip": "2/2 lojik kartus ISO 7368 NG50, alan orani 1:2 (A_B = A_A), hafif yay (acma <= 2 bar); A pilotlu B->A cek: radyal B = AD -> eksenel A = AA serbest, AA -> AD kapali",
+     "NG": 50,
+-    "yol": "A_dugum -> A54.A (alt yuz arayuzu)",
++    "port_rolleri": {
++     "eksenel_A": "AA (A54.A, alt yuz oval cebi)",
++     "radyal_B": "AD (A_dugum)"
++    },
++    "akis_yonu": "B->A",
++    "alan_orani": "1:2",
++    "yay_acma_bar_max": 2.0,
++    "kapak": "mekik valfli ISO 7368 kapak: X <- mekik max(AA, S116 pilotu); X asla yalniz S116'dan beslenmez; ustte NG6 yuzeyi (S116)",
++    "pilot_X": "mekik max(AA, S116)",
++    "dp_carpani": 1.3,
++    "dp_carpani_not": "VARSAYIM: B->A akisinda katalog dP ~%30 yuksek -> faz 2 5,41 -> 7,0 bar; SAHA_DOGRULAMA (katalog B->A dP-Q egrisi)",
++    "yol": "A_dugum (radyal) -> A54.A (eksenel, alt yuz oval cebi)",
+     "bobin": "DO7.10 S116 (enerjili = pozitif kilit)",
+     "acik_fazlar": [
+      1,
+      2
+     ],
+     "basinc_sinifi_bar": 315,
+-    "not": "faz 3: kapak 285,7 bar ACC'ye (135 bar) geri basamaz; DB68.PENJ_G (A67_1) A54 TARAFINDA olcmeli",
++    "not": "2026-12-15 K kavrami (orkestrator onayi): +Y yuz x185, port rolleri degisti (eski: eksenel AD, +X yuz). Faz 3 ters yon: X=AA -> net kapatma (p_AA - p_AD)*A_B = 150 bar*A_A. Mekiksiz X=S116 (140 bar) iken kapatma 2x140=280 < acma 285,7+135=420,7 -> eleman acilir, AA ACC'ye bosalir (KURAL_HIDR_HAPSOLMA). Kilavuz kacagi X(AA)->B(AD) faz 3 ~0,024 L/dk (5 s ~2,6 bar, A55 telafi). Et: AA saplama/oval cebi >= 6 mm (d65 ise 8), D1 (AD) >= 6 mm. DB68.PENJ_G (A67_1) AA tarafinda olcmeli.",
+     "bagli_id": [
+      "A65",
+      "A54"
+@@ -836,8 +864,8 @@
+   "dugumler": {
+    "P": "A65 -Y P d32 (H02H, P1 191,2 L/dk) -> Y1.1, Y1.2, Y1.6, Y1.10",
+    "ACC": "A65 ust yuz A64 ana hat (ic 80) -> Y1.3, Y1.8",
+-   "A_dugum": "Y1.1/Y1.2/Y1.3 cikisi -> Y1.4 girisi (A65 ic)",
+-   "A54.A": "Y1.4 cikisi -> A65 alt yuz -> A54 arka kafa kanali; Y1.7, Y1.11, A67_1 (PENJ_G) bu dugumde",
++   "A_dugum": "Y1.1/Y1.2/Y1.3 cikisi -> Y1.4 RADYAL (D1) girisi (A65 ic; 2026-12-15 K: AD y93 tek d65, +X yuzde kor flans)",
++   "A54.A": "Y1.4 EKSENEL cikisi -> A65 alt yuz oval cebi -> A54 arka kafa kanali; Y1.7, Y1.11, A67_1 (PENJ_G) bu dugumde",
+    "B": "A65 +X B d76 (A183_1/H60) <- A54 on kafa +X B; Y1.5 (cikis), Y1.6 (giris)",
+    "PA": "A65 alt yuz PA d50 (A183_2/H61) -> A55 PA; Y1.8 (giris), Y1.9 (bosaltma). PB d32 de A65 alt yuzunde, A55 PB'ye O-halkali dogrudan (hat yok); Y1.10",
+    "T": "A65 -Y T + T2 2 x d51 (H20H + H20H2) <- Y1.5, Y1.7, Y1.9, Y1.10, Y1.11",
+@@ -929,6 +957,57 @@
+     ],
+     "konumlar": "params.json A65.dims.kartus_yerlesimi (lokal); VARSAYIM, hidrolik-muhendisi ic kanal guzergahinda revize edebilir"
+    }
++  },
++  "ic_kanallar": {
++   "etiket": "2026-12-15 K kavrami (orkestrator onayi), DESIGN ASSUMPTION; temsili uzunluk/kose - olcu-mimari guzergahi kesinlestirince guncellenir",
++   "yontem": "lib a65_ic_devre_hesabi: fluids friction_factor + bend_miter(90, Rennels) + K_ek; yol A -> kapak basinci (dpA), yol B -> B karsi basinci (pB)",
++   "segmentler": [
++    {
++     "ad": "ACC: -Y giris (x-135, z187,5, <= d65) -> Y1.3 eksenel saplama (paralel ortusme >= 63 mm)",
++     "yol": "A",
++     "debi": "Q_S424",
++     "d_mm": 65,
++     "L_mm": 200,
++     "kose": 2,
++     "K_ek": 0.4
++    },
++    {
++     "ad": "AD: Y1.3 radyal -> y93 d65 -> Y1.4 radyal (+X kor flans)",
++     "yol": "A",
++     "debi": "Q_A_faz2",
++     "d_mm": 65,
++     "L_mm": 330,
++     "kose": 2,
++     "K_ek": 0.3
++    },
++    {
++     "ad": "AA: Y1.4 eksenel saplama -> alt oval A cebi",
++     "yol": "A",
++     "debi": "Q_A_faz2",
++     "d_mm": 65,
++     "L_mm": 60,
++     "kose": 1,
++     "K_ek": 0.5
++    },
++    {
++     "ad": "B: +X B port -> duz kanal y-80 z258 -> Y1.5 eksenel (-X yuz)",
++     "yol": "B",
++     "debi": "Q_B2",
++     "d_mm": 50,
++     "L_mm": 440,
++     "kose": 0,
++     "K_ek": 1.0
++    },
++    {
++     "ad": "T: Y1.5 D1 -> T/T2 portlari dogrudan (port basina Q/2)",
++     "yol": "B",
++     "debi": "Q_B2_yari",
++     "d_mm": 51,
++     "L_mm": 25,
++     "kose": 0,
++     "K_ek": 1.0
++    }
++   ]
+   }
+  },
+  "a65_ic_devre_sonuc": {
+@@ -970,6 +1049,59 @@
+     }
+    }
+   },
++  "a65_ic_kanallar": [
++   {
++    "ad": "ACC: -Y giris (x-135, z187,5, <= d65) -> Y1.3 eksenel saplama (paralel ortusme >= 63 mm)",
++    "yol": "A",
++    "Q_lpm": 2718.2,
++    "d_mm": 65.0,
++    "v_m_s": 13.65,
++    "dp_bar": 2.33,
++    "durum": "OK"
++   },
++   {
++    "ad": "AD: Y1.3 radyal -> y93 d65 -> Y1.4 radyal (+X kor flans)",
++    "yol": "A",
++    "Q_lpm": 2909.4,
++    "d_mm": 65.0,
++    "v_m_s": 14.61,
++    "dp_bar": 2.63,
++    "durum": "OK"
++   },
++   {
++    "ad": "AA: Y1.4 eksenel saplama -> alt oval A cebi",
++    "yol": "A",
++    "Q_lpm": 2909.4,
++    "d_mm": 65.0,
++    "v_m_s": 14.61,
++    "dp_bar": 1.6,
++    "durum": "OK"
++   },
++   {
++    "ad": "B: +X B port -> duz kanal y-80 z258 -> Y1.5 eksenel (-X yuz)",
++    "yol": "B",
++    "Q_lpm": 1625.8,
++    "d_mm": 50.0,
++    "v_m_s": 13.8,
++    "dp_bar": 1.02,
++    "durum": "OK"
++   },
++   {
++    "ad": "T: Y1.5 D1 -> T/T2 portlari dogrudan (port basina Q/2)",
++    "yol": "B",
++    "Q_lpm": 812.9,
++    "d_mm": 51.0,
++    "v_m_s": 6.63,
++    "dp_bar": 0.19,
++    "durum": "OK"
++   }
++  ],
++  "dp_hat_bar": {
++   "H20H": 0.439,
++   "H20H2": 0.464,
++   "H20R": 0.454,
++   "H20R2": 0.271
++  },
+   "valfler": {
+    "Y1.1": {
+     "NG": 25,
+@@ -1025,16 +1157,16 @@
+     "fazlar": {
+      "1": {
+       "Q_lpm": 191.2,
+-      "dp_bar": 0.02,
++      "dp_bar": 0.03,
+       "v_oturma_m_s": 1.62
+      },
+      "2": {
+       "Q_lpm": 2909.4,
+-      "dp_bar": 5.41,
++      "dp_bar": 7.04,
+       "v_oturma_m_s": 24.7
+      }
+     },
+-    "dp_max_bar": 5.41,
++    "dp_max_bar": 7.04,
+     "durum": "OK"
+    },
+    "Y1.5": {
+@@ -1183,18 +1315,20 @@
+   },
+   "faz2_butce": {
+    "p_acc_son_bar": 135.3,
+-   "dp_A_yolu_bar": 12.95,
+-   "p_kapak_bar": 122.4,
++   "dp_A_yolu_bar": 21.23,
++   "p_kapak_bar": 114.1,
+    "Q_B_lpm": 1625.8,
+    "dp_B_kanal_H60_bar": 1.16,
+-   "dp_T_hortum_bar": 0.44,
+-   "dp_H20R_bar": 0.46,
+-   "p_B_bar": 3.74,
+-   "p_net_kapak_esd_bar": 120.2,
+-   "F_net_kN": 185.0,
++   "dp_T_hortum_bar": 0.46,
++   "dp_H20R_bar": 0.45,
++   "dp_A65_ic_A_bar": 6.56,
++   "dp_A65_ic_BT_bar": 1.21,
++   "p_B_bar": 4.98,
++   "p_net_kapak_esd_bar": 111.1,
++   "F_net_kN": 171.1,
+    "p_metal_esd_bar": 13.1,
+-   "kisma_payi_bar": 107.1,
+-   "dp_ivme_rampa_bar": 12.38,
++   "kisma_payi_bar": 98.1,
++   "dp_ivme_rampa_bar": 11.83,
+    "durum": "OK",
+    "not": "RF1 donus filtresi dP haric (bypass acma basinci SAHA_DOGRULAMA); kisma payi S424 servo kontrol araligi"
+   },
+@@ -1291,9 +1425,10 @@
+     300.0,
+     180.0
+    ],
+-   "zarf_not": "onerilen_asgari_zarf tum kartuslar dikey varsayimi (referans); gercek zarf blok_mm, 3 x NG50 yan yuzden yatay (yuz_kontrolu); 2026-12-15 olcu-mimari zarf 600x300x150 (A13_3 ust kolonu z siniri), NG50 yan yuz yerlesimiyle cozuldu"
++   "zarf_not": "onerilen_asgari_zarf tum kartuslar dikey varsayimi (referans); gercek zarf blok_mm, 3 x NG50 yan yuzden yatay (yuz_kontrolu)"
+   },
++  "dp_hat_not": "H20R degeri hatlar.json mevcut guzergahindan (L 3585 mm); T/T2 + braketler ~425 mm batiya kayinca (olcu-mimari, 2026-12-15 K) lib otomatik ~0,474 bar verir. hatlar.json dp_bar_tahmin alanlari (H20H 0,44 / H20H2 0,46 / H20R 0,47 / H20R2 0,27) olcu-mimari tarafindan yazilmali (hidrolik-muhendisi hatlar.json'a yazmaz).",
+   "hesap": "lib/hidrolik_ag_modeli.py a65_ic_devre_hesabi() (turetilmis; elle degistirme, yeniden hesapla)",
+-  "tarih": "2026-11-25"
++  "tarih": "2026-12-15 (K kavrami: Y1.4 B->A 1:2, A65 ic kanal butcesi, A64 3 dirsek)"
+  }
+ }
+\ No newline at end of file
