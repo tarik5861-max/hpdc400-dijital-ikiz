@@ -1,36 +1,37 @@
 # Durum — kaldığımız yer
 
-_Son güncelleme: 2026-12-15 (akşam, bulut oturumu). Her `/kapanis`'te baştan yazılır (en fazla ~60 satır)._
+_Son güncelleme: 2026-12-15 (akşam, PC oturumu). Her `/kapanis`'te baştan yazılır (en fazla ~60 satır)._
 
 ## Şu an
-- Model 301 instance, 46 hat (A160). Kontroller YEŞİL (2026-12-15, out/test_kosucu_2026-12-15_cad.txt): check.py HATA 0 / UYARI 0; step_kabul 32 passed; pytest 11 passed (a65_donus, plunger_itici, runtime_contract); hidrolik + ağ testleri OK; elektrik 32 senaryo 0 HATA; motion_check vuruş alt/orta/üst 0/0/0 ve `--kalip-yuksekligi` 0 (out/motion_*_2026-12-15_cad.txt).
-- **CAD dağıtım hattı kuruldu** (commit b871f20, plan docs/superpowers/plans/2026-12-15-cad-dagitim-hatti.md):
-  - Üret: `FreeCADCmd -c "exec(open('tools/cad_export.py').read())"` (~50 s) → `out/cad/` (git dışı): HPDC_M4_MASTER.FCStd (3,3 MB), COMPLETE (15,3 MB), FRAME 7 / CLAMPING 115 / INJECTION 23 / HYDRAULIC 139 / ELECTRICAL 17 instance STEP'leri (AP214), manifest (kaynak sha256: params, bom, parts/*.py, geo.py, assemble.py), export_ozet.txt.
-  - Kabul: `FREECADCMD=<yol> uv run --with pytest pytest -q checks/step_kabul.py` (~90 s): 0 izlenebilirlik, 1 sayı, 2 konum, 3 ad, 4 geometri, 5 STEP→FreeCAD round-trip, 6 master FCStd. FreeCADCmd yoksa test KIRMIZI (skip değil).
-  - Grup eşlemesi `tools/cad_gruplari.py` (bom üst grupları): FRAME A10; CLAMPING A20 A30 A40 A80 A90; INJECTION A50; HYDRAULIC A60; ELECTRICAL A70.
-  - **ELECTRICAL geometrisi az:** 17 instance, büyük kısmı koruma kapısı/panel; hacmin ~%89'u dolu pano kutusu A72. Kablo/kanal/klemens yok; sensör/solenoid/motorlar (A162, A97, A133, A66, A120, A95…) kendi mekanik gruplarında.
-  - Placement = Vector(pos) + Rotation(rz, ry, rx) ⇔ geo.place. FreeCAD arka ucundaki yerel ofset geometriye gömülüyor (yerel bbox 301/301 eşit).
-- Bu oturumda düzeltilen geometri (FreeCAD arka ucunda geçersizdi, OCP/check.py yakalamıyordu): A121/A160/A183 dirsek uzatması 0,5·r (DESIGN ASSUMPTION: dış köşe dolgusuz, hacim −%4…−%10); A126 portu gömüldü. `assemble.py`'ye `HPDC_ASSEMBLE_LIB=1` koruması; `test_runtime_contract` cp1254 decode düzeltildi (Linux'ta kırmızıydı).
-- Ortam: Python `uv run python ...`; pytest `uv run --with pytest pytest -q <dosya>`. Bulutta FreeCAD 1.0 conda-forge ile `/opt/fc/bin/freecadcmd` (geçici; her bulut oturumunda yeniden kurulur). `freecadcmd dosya.py` çıktı vermiyor → `-c "exec(open(...).read())"`. Fable kredisi yok → olcu-mimari Opus ile.
-- Canlı FreeCAD görsel kontrolü (freecad-operator) YAPILMADI: bulut oturumunda hpdc400/freecad MCP yok. PC'de MASTER.FCStd açılıp bakılmalı.
+- Model 301 instance, 46 hat (A160). Kontroller YEŞİL (2026-12-15, out/test_kosucu_2026-12-15_detay15.txt): check.py HATA 0 / UYARI 0; cad_export 301 geçerli şekil, yerel bbox 301/301; step_kabul 32 passed (PC, FreeCAD 1.1.4); pytest 11 passed; hidrolik 5/5 + ağ 4/4 OK; elektrik 32 senaryo 0 HATA; motion_check 8 ve `--kalip-yuksekligi` 0 çarpışma.
+- **Temsili 15 parça detaylandırıldı** (commit 2ac04d8): params `parts.<ID>.dims.detay` (katalog/standart + DESIGN ASSUMPTION; kayıt docs/olcu_notlari.md, hesap out/olcu_2026-12-15_detay15.txt).
+  - A130: 4× ISO 7368 NG16 kartuş boşluğu, 24 iç kanal (net arası et ≥ 5 mm), 10 DIN 908 tapa. A132: blok içi gövde + O-halka kanalı + 4×M6. A133: bobin + somun + DIN EN 175301-803 konnektör.
+  - A131 bölünmüş kelepçe + 2×M12/bilezik; A52 G1/4 portlar + ISO 3601 kanal; A101 DIN 5480 spline (W38×2×18, W30×2×14) + bombeli dişli kaplin (script içinde, ayrı instance yok).
+  - A61 üst kapak 32×M10 + yan kapak 16×M8; A63 kulak + M10; A64 riser alt flanşı ISO 6162-2 Kod 62; A183 flanşlara 4×M12 + PA delikleri.
+  - A123 DIN 3015-2/-1 kelepçe; A182 2×M12 ankraj; A143 dozaj bloğu + 6×1 hat; A67 G1/4 + SW27 + M12 konnektör; A65 yalnız G1/4 sensör portu.
+  - Yeni bbox'lar (A61, A63×2, A67×2, A101, A123×2, A132×4, A143) instance'lara taşındı.
+- **CAD hattı PC'de doğrulandı.** `tools/fc_roundtrip.py` → `useLinkGroup=False` (FreeCAD 1.1 Windows "Access violation" düzeltmesi, 07af468). FreeCADCmd: `C:/Program Files/FreeCAD 1.1/bin/FreeCADCmd.exe`.
+- **Görsel kontrol:** MASTER.FCStd FreeCAD'de grup renkleriyle açıldı (makro `out/cad/HPDC_M4_gorsel.FCMacro`, görüntü `out/cad/goruntu/M4_canli_izometrik_gruplar.jpg`). `saveImage` bu PC'de beyaz görüntü veriyor → ekran görüntüsü canlı pencereden alındı.
+- **Dirsek kararı:** 0,5·r kesik dış köşe KABUL; GEO_TALEBI `geo.sphere` → `geo.torus` (KARARLAR 2026-12-15).
+- Eski 2026-11-23 STEP plan taslağı yeni plana birleştirildi ve silindi (masaüstü kopyası, hareket regresyonu, kullanıcı notu şartları eklendi). A65 dönüş raporu (tarihsel) + SolidWorks tasarım notu commit edildi.
+- Ortam: Python `uv run python ...`; pytest `uv run --with pytest pytest -q <dosya>`. Fable kredisi yok → olcu-mimari Opus ile.
 
 ## Açık noktalar
-- **Kullanıcı PC'si:** `.claude/skills/`, `docs/A65_DONUS_KARAR_RAPORU.md`, `docs/superpowers/specs/` kullanıcı kendi PC'sinde commit edecek. 2026-11-23 SolidWorks STEP plan taslağı yerine 2026-12-15 planı yazıldı (yerel taslakta ek şart varsa plana eklenmeli). Eski `pre-pull-local-work` stash'i duruyor.
-- **Push:** b871f20 ve kapanış commit'i kullanıcı onayı bekliyor.
-- GEO_TALEBI: `geo.sphere` (dirsek köşe dolgusu); check.py FreeCAD arka ucu + BREP yaz-oku geçerliliğini kontrol etmiyor (step_kabul ediyor).
+- **Push:** b871f20…2ac04d8 (bu oturumdaki tüm commit'ler) kullanıcı onayı bekliyor.
+- **MCP'ler açılmıyor (PC):** `hpdc400` ve `freecad` → uv geçici ortamında pywin32 kurulumu "os error 32" (dosya kilidi). FreeCAD MCPBridge token'lı; token kullanılmadı. Çözüm: uv önbelleğini/antivirüs kilidini kontrol etmek ya da kalıcı venv.
+- **`.claude/skills/gs-skills`:** üçüncü taraf depo (kendi .git'i var), commit EDİLMEDİ; kullanıcı kararı bekliyor (.gitignore mu, bırak mı).
+- **OLCU_TALEBI-3 (A65 iç kanalları):** A64 iniş noktası (lokal 190,-130) blok kenarından 25 mm taşıyor ve T2 portu üstünde → ACC kanalı açılamıyor; yatay NG50 boşlukları galeri yeri bırakmıyor; Y1.7 AD yolunu kesiyor; A67_1 B portu üstünde. Öneri: A64 `main_run.y` -130 → ~-45 + Y1.7/PB yerleşimi ya da iki katlı blok — hidrolik-muhendisi + olcu-mimari.
+- A132 NG16 oturmada 280 L/dk'da ~23 m/s; NG25 zarfı değiştirir. A130 4 kartuşla tam 4/3 kapama+itici devresi temsili (A yolu yalnız RV3 üzerinden T'ye).
+- A131 scriptinde havşa uzunluğu 135.0 params'ta sayı alanı değil (SABIT_SAYI).
+- GEO_TALEBI: `geo.torus` (büküm yarıçaplı dirsek); check.py FreeCAD arka ucu + BREP yaz-oku geçerliliğini görmüyor (step_kabul görüyor).
 - **ELEKTRIK_TALEBI:** DO7.02 (S120) PLC ifadesi yok, öneri `S.ENJ_IZIN and S.FAZ2`; DO7.16 (S118) piston geri (DO7.26) süresince açık olmalı; `plunger.geri_mm_s` 400 vs P1 353 mm/s.
-- Adım zaman aşımı alarmı YOK (KAPAMA/ACMA/ITICI_*; karar bekliyor). Maça limit sensörü kanalı yok.
-- Hat ihlalleri: H02H 5 büküm; A41 A portu d16 7,8 m/s; A65 dönüşü DN51 6,7 m/s (60 ms); H08 A31'e 13 mm; H20R2 gusset yok; bükülme H22 8, H03 9, H12 7 dirsek.
-- A65 dönüş DESIGN ASSUMPTION: DN51 Rb 450, braket kotları; hatlar.json `dp_bar_tahmin` H20H/H20H2 için yeniden hesaplanmadı (hidrolik-muhendisi). `hat_senkron --u-ara` H20H2'yi dışarıda tutmalı.
-- Maça P (H38): 140 bar basınç düşürücüsüz = KARAR ÖNERİSİ, onaysız; H38 son bacak 25 mm.
-- A65 diğer varsayımlar: kartuş yüz ataması, kapak konumları, PB boss h20, O-halkalı doğrudan temas, 10 mm ara flans, Y1.10 harici NG16; A54.A oval kesim derinliği params'ta yok.
-- M1 mil gücü 57,2 kW (%104, SINIRDA).
-- `s_of` iki kopya (acik_kalip_tarama.py, itici_tarama.py) → ortak yere.
-- SAHA KONTROLÜ YOK (KARARLAR 2026-12-15): faz-geçiş konumları, enkoder gecikmesi, ST2, maça hızı, yağlama↔pim, M1 katalog, DI5.30/31, A127/KA9, KT1, TC1, DB68.A09, S424/U16, kartuş dP-Q, RF1 dP → hesap/katalog/DESIGN ASSUMPTION.
-- 26 parçada ad/işlev "(varsayım)": A14 A42 A57 A59 A63 A64 A66 A92 A96 A97 A122 A123 A127 A128 A142..A145 A161 A164 A165 A170 A171 A175..A177.
-- Temizlik: `parts/A21_sabit_plaka.py` ~satır 29 sabit sayı; `docs/olcu_notlari.md` eski A14 tablosu; `lib/hidrolik_mantik.py` eski sabitler.
+- Adım zaman aşımı alarmı YOK (karar bekliyor). Maça limit sensörü kanalı yok.
+- Hat ihlalleri: H02H 5 büküm; A41 A portu d16 7,8 m/s; A65 dönüşü DN51 6,7 m/s; H08 A31'e 13 mm; H20R2 gusset yok; bükülme H22 8, H03 9, H12 7 dirsek. H20H/H20H2 `dp_bar_tahmin` yeniden hesaplanmadı.
+- Maça P (H38) 140 bar basınç düşürücüsüz = KARAR ÖNERİSİ. M1 mil gücü 57,2 kW (%104, SINIRDA).
+- `s_of` iki kopya; 26 parçada ad/işlev "(varsayım)"; temizlik: A21 sabit sayı, olcu_notlari eski A14 tablosu, hidrolik_mantik eski sabitler. Eski `pre-pull-local-work` stash'i duruyor.
+- SAHA KONTROLÜ YOK (KARARLAR 2026-12-15): eksikler hesap/katalog/DESIGN ASSUMPTION ile.
 
 ## Sıradaki adım
-- PC'de: `git pull`, yerel 3 dosyayı commit, FreeCAD'de `out/cad/HPDC_M4_MASTER.FCStd` görsel kontrol (freecad-operator), COMPLETE.STEP'i SolidWorks'te aç (ağaç/adlar).
-- Yeni sohbet, tek iş: temsili 15 parçanın detaylandırılması (katalog + DESIGN ASSUMPTION; parca-cizer, ölçü gerekirse olcu-mimari): A65, A130 iç kanallar, A132/A133, A131, A52 soğutma, A101 spline+kaplin, A61 flanş cıvataları, A63, A64/A183, A123/A182, A143, A67. Her turdan sonra step_kabul de koşulur.
-- Sonra: ELEKTRIK_TALEBI, H20H/H20H2 dp + kalan hat ihlalleri, zaman aşımı alarmı kararı, Kademe 7. Alt plan A en sonda.
+- Kullanıcı: push onayı; gs-skills kararı; isterse COMPLETE.STEP'i SolidWorks'te açıp ağaç/ad kontrolü (masaüstü kopyası `HPDC400_SolidWorks.step` plan şartı).
+- Yeni sohbet, tek iş önerisi: OLCU_TALEBI-3 — A65 iç kanalları (A64 iniş noktası + Y1.7/PB yerleşimi; hidrolik-muhendisi + olcu-mimari, sonra parca-cizer).
+- Sonra: ELEKTRIK_TALEBI, H20H/H20H2 dp + kalan hat ihlalleri, `geo.torus`, zaman aşımı alarmı kararı, Kademe 7. Alt plan A en sonda.
