@@ -2,7 +2,7 @@
 
 **Tarih:** 2026-12-15 · **Kademe:** K1/K0 · **Kaynak kararlar:** KARARLAR 2026-11-23 (STEP AP214 montajı, parametrik feature geçmişi beklenmez), 2026-12-15 (STEP otomatik kabul kontrolü olmadan teslim edilmez; saha yok → DESIGN ASSUMPTION), fikirler 2026-12-15 (CAD dağıtım hattı).
 
-> Not: 2026-11-23 tarihli `docs/superpowers/plans/2026-11-23-hpdc400-solidworks-step.md` taslağı yalnız kullanıcının yerel PC'sinde duruyor (commit edilmedi), bulut oturumunda okunamadı. Bu plan onun yerine geçer; yerel taslakta burada olmayan bir şart varsa bu dosyaya eklenmeli.
+> Not: 2026-11-23 tarihli SolidWorks STEP plan taslağı bu planla karşılaştırıldı (2026-12-15, PC) ve silindi; tasarım notu `docs/superpowers/specs/2026-11-23-hpdc400-solidworks-step-design.md`'de durur. Taslaktan yalnız burada olmayan şartlar aşağıya ("2026-11-23 taslağından aktarılan şartlar") eklendi.
 
 ## Hedef
 Tek doğruluk kaynağı `params/params.json` + `params/bom.json` (+ `parts/*.py`) **değişmeden** kalır. Hat bu kaynaktan tek komutla şunları üretir (`out/cad/`, git dışı):
@@ -62,6 +62,11 @@ FreeCADCmd bulunamazsa test **başarısız** olur (skip değil): `FREECADCMD` or
 FreeCADCmd -c "exec(open('tools/cad_export.py').read())"      # veya freecadcmd
 uv run --with pytest pytest -q checks/step_kabul.py
 ```
+
+## 2026-11-23 taslağından aktarılan şartlar
+- **Masaüstü teslim kopyası:** step_kabul YEŞİL olduktan sonra `out/cad/HPDC_M4_COMPLETE.STEP` kullanıcı masaüstüne `C:\Users\pc\Desktop\HPDC400_SolidWorks.step` olarak kopyalanır (repo dışı, git'e girmez). Kabulden geçmemiş STEP kopyalanmaz.
+- **Hareket regresyonu:** export sonrası statik kontrolle birlikte `uv run python checks/motion_check.py 8` ve `uv run python checks/motion_check.py 8 --kalip-yuksekligi` çalışır; ikisi de `CARPISMA cifti: 0` ve çıkış kodu 0 vermeli.
+- **Kullanıcı notu (teslimde söylenir):** STEP içe aktarılmış geometridir; SolidWorks'te yerel `SLDASM` FeatureManager geçmişi ve mate ilişkileri oluşmaz. Kalıcı değişiklik JSON'a yapılır.
 
 ## Uygulama sırasında çıkanlar (2026-12-15)
 - FreeCAD arka ucunda `geo.cyl/box` yerel ofseti `Shape.Placement`'ta tutar; dışa aktarıcı bunu geometriye gömer (`transformShape(m, True)`) ve her instance için yerel bbox = build_part bbox'ı kontrol eder (301/301).
