@@ -17,7 +17,9 @@ if _fcstd:
     _doc = App.openDocument(_fcstd)
 else:
     _doc = App.newDocument("RT")
-    Import.insert(os.environ["HPDC_RT_STEP"], _doc.Name)
+    # useLinkGroup=False: FreeCAD 1.1 (Windows) varsayilan link-grup yolunda FreeCADCmd'de
+    # "Access violation" veriyor; anahtar kelime kullanici tercihlerini (user.cfg) degistirmez.
+    Import.insert(os.environ["HPDC_RT_STEP"], _doc.Name, useLinkGroup=False)
     _doc.recompute()
 
 
