@@ -89,7 +89,7 @@ Her satırın ilk adımı: **GÜVENLİK ÖN ADIMI = LOTO 1–7** (kalıp açık,
 | Pompa kalkmıyor | DI5.12 E-stop (ST1-1…ST4-1) · DO7.31 KA2 izni (DI5.13 seviye, DI5.21 emiş, DI5.11 FR1, Y-Δ hata) · FR1 (33 A) · TC1/FU11/QF11 · 1B12A/1B11A1 · KM1 bobini | A72, A61, A62 |
 | Motor yıldızda kalıyor / geçişte atıyor | DI9.05/06 KM3 yapışık · KT1 · S.YD_HATA · FR1 geçiş darbesi | A62, A72 |
 | Enjeksiyon hareket etmiyor | S.ENJ_IZIN (DI5.08, kapılar, motor, PT2 ≥ 126 bar, S121 isteği, vuruş konumu girilmedi) · DO7.25/DO7.01 S113 → U16 + DB68.A09 · FU12/KA_ES valf beslemesi · basınç var hareket yok → A51/A52 sıkışma · U18 | A54, A56, A51, A52 |
-| İtici çalışmıyor | DO7.13/14 S301/S302 (tek valf iki silindir) · AI10.1 açıklık · DI9.10/11 limit · pompa · tek silindir sıkışık → köprü eğilmesi | A41, A42, A83, A22 |
+| İtici çalışmıyor | DO7.13/14 S301/S302 (tek valf iki silindir) · S.KALIP_ACIKLIK_mm (AI10.1 VR1'den türetilmiş açıklık) · DI9.10/11 limit · pompa · tek silindir sıkışık → köprü eğilmesi | A41, A42, A83, A22 |
 | Kalıp yüksekliği ayarı çalışmıyor | DI4.08 + DI4.14 1B13 + DI9.07/08 jog · DI9.03 QM2 (2,7 A) · DI5.05/06 uç limit (200/750) · S.KY_IZIN · KM4/KM5 · S.KY_SAYAC_HATA: motor dönüyor sayaç yok → A97; sayaç var hareket yok → A94/A93/A91 | A95, A97, A94, A93, A91, A26 |
 | Akümülatör basınç alarmı | DB68.PT2 vs manometre · S121/DV1 kaçırma · S180 (ACV1 adayı) · PT1/U12 pompa · azot ön dolum kaybı (yetkili) · RV2 | A56, A62 |
 | Yağ seviyesi alarmı | DI5.13 (bulanık okunan kanal) · gözle seviye · keçe/hortum kaçağı (vuruş konumu değişiminde hortum payı) · sıcaklık | A61, A35, A41, A54 |
@@ -122,7 +122,7 @@ Kullanıcı bekleyen tüm kararları devretti ("doğru olanı yap"). Aşağıdak
 | FR1 | faz yolunda 45–63 A, ayar 58,6 A (SINIRDA) | M1 etiket akımı; FR1 konumu (şema 9-1) |
 | KT1 / ölü zaman | yıldız 8 s, Y→Δ 50 ms | pompa yüksüz kalkış süresi (akım düşüşü) |
 | Kablo katsayıları | ortam 40 °C (0,87) × gruplama 0,80 → 35 mm² (SINIRDA) | pano içi sıcaklık |
-| Eşikler | PT2 enj. min 126 / yüksek 150 / deşarj tamam < 2 bar 10 s (K-EL-05, **katı lt**); PT1 düşük 112; yağ 55/65 °C; LOTO: AI10.1 > 20 mm, PT1 < 2, PCARP < 2 bar | işletme basınçları, PT2 sıfır kayması < 0,5 bar |
+| Eşikler | PT2 enj. min 126 / yüksek 150 / deşarj tamam < 2 bar 10 s (K-EL-05, **katı lt**); PT1 düşük 112; yağ 55/65 °C; LOTO: S.KALIP_ACIKLIK_mm (AI10.1'den türetilmiş) > 20 mm, PT1 < 2, PCARP < 2 bar | işletme basınçları, PT2 sıfır kayması < 0,5 bar |
 | K-EL-06d FKAP eşiği | S.KILITLI_KUVVET_ALTINDA = DI5.08 ∧ (sensör yok ∨ FKAP > 50 kN); P.KAPAMA_KUVVET_SENSORU_VAR = 0 | DI5.08 mafsal kilidini mi kalıp temasını mı gösteriyor; sensör varsa sıfır kayması ≤ %1 FS |
 | Çevrim süreleri | FAZ1 800 / FAZ2 60 / FAZ3 3000 ms; piston geri 2500 ms; mafsal yağlama 5000 ms her 10 çevrimde; itici açıklık min 300 mm; S118 1500 ms | gerçek çevrim kaydı |
 
@@ -194,3 +194,9 @@ VERI_BEKLIYOR: DI5.30/DI5.31 bayt.bit eslemesi (HW Config), A127 kontak sayisi/K
 - Sonuclar: KAPAMA'da DI5.08/DO7.05 arizasi ve ACMA'da DO7.04 arizasi, ITICI_ILERI'de DI9.11 arizasi ALARMSIZ takilir (adim zaman asimi alarmi yok = bosluk). FAZ1/FAZ2/piston geri arizalari alarmla durur. DI9.11 sikismis-1 ve DI9.10 kablo kopuk MACA_GIR'de AL_MACA_ZAMAN_ASIMI verir (alarm maca'yi gosterir, kok neden itici LS: yanlis yonlendirme).
 - Kapi (HW.ON_KAPI_L2) ve maca (limit sensoru kanali yok) arizalari kapsam disi.
 
+## VR1 (AI10.1) cetvel ve kalıp açıklığı türetmesi (2026-12-16)
+- VR1 = manyetostriktif profil cetvel (A187, +Y yan duvar iç yüzü, A23'e bağlı; mıknatıs A31 +Y kanadı). Ölçtüğü ÇAPRAZ KAFA yoludur: 0 (kilitli) .. 237,978 mm (tam açık); kalıp açıklığı DEĞİL. Ölçü boyu 300 mm, kurs 238 mm (kalan 62 mm yedek).
+- Sinyal: 4-20 mA, mm = (mA-4)/16*300 (DESIGN ASSUMPTION; BTL7 sınıfı, 0-10 V olabilir, saha doğrulaması). A22/A35 bağı çıkarıldı (sensör değiller); bagli_id = A187, A31, A23.
+- PLC türetilmiş sinyal: `S.KALIP_ACIKLIK_mm = f(AI10.1)`; f = lib/kinematics.pose (dx_crosshead -> dx_platen) 200 aralıklı tablo, doğrusal aralama, uçlar kırpılır (lib/elektrik_mantik.py kalip_aciklik_mm). Örnek: 0->0, 48,6->4,5, 92,1->~27,9, 146,0->~109,8, 192,9->~240,9, 238,0->420. Tüm koşullar (ACMA bitişi, itici izni, S.KALIP_ACIK, LOTO A2/A3, teşhis) S.KALIP_ACIKLIK_mm kullanır; P.ITICI_ACIKLIK_MIN_mm=300 ve esikler.AI10_1_kalip_acik_min_mm=20 KALIP AÇIKLIĞI mm'dir (çapraz kafa karşılığı: 20 mm açıklık = 82,3 mm, 300 mm açıklık = 209,4 mm; tablodan hesaplanır, sabit tutulmaz). Eşik adı geriye uyum için korundu.
+- Kalıp yüksekliği (200..750) eşlemeyi DEĞİŞTİRMEZ: mafsal geometrisi aynı, arka plaka kayınca hareketli plaka ve çapraz kafa aynı delta kadar kayar; her iki yol ve açıklık göreli.
+- KapaliDongu simülasyonu artık açıklığı s*420 değil kinematikten alır; AI10.1 = çapraz kafa mm'ye çevrilir.

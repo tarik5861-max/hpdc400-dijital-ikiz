@@ -2412,20 +2412,27 @@
    "kanal": 1,
    "klemens": "AI1+",
    "tag": "VR1",
-   "aciklama": "kalip acma/kapama pozisyon cetveli",
+   "aciklama": "capraz kafa yolu cetveli (manyetostriktif VR1): 0 = kilitli/kalip kapali .. 238 mm = tam acik; kalip acikligi DEGIL, PLC S.KALIP_ACIKLIK_mm turetir",
    "durum": "aktif",
    "bagli_id": [
-    "A22",
-    "A35"
+    "A187",
+    "A31",
+    "A23"
    ],
    "hidrolik": null,
    "koken": "dcc630_sablon",
-   "guven": "yuksek",
+   "guven": "orta",
    "olcek": {
     "birim": "mm",
     "min": 0,
-    "max": 420.0,
-    "kaynak": "params.global.opening_stroke"
+    "max": 237.978,
+    "kaynak": "params.global.toggle.crosshead_travel",
+    "olcu_boyu_mm": 300,
+    "sinyal": "4-20 mA (DESIGN ASSUMPTION: BTL7 sinifi analog cikis; 0-10 V da olabilir, saha dogrulamasi)",
+    "ham_mm": "mm = (mA - 4) / 16 * 300 (cetvel 0..300 mm olcu boyu); kurs 0..238 mm = 4..16,7 mA, kalan 62 mm yedek/tasma payi",
+    "turetilmis": "S.KALIP_ACIKLIK_mm = f(AI10.1): tablo lib/kinematics.pose dx_platen(dx_crosshead); 0 -> 0, 237,978 -> 420 mm",
+    "kalip_yuksekligi": "die_height 200..750 degisince esleme DEGISMEZ (mafsal geometrisi ayni, arka plaka kaymasi her ikisini ayni oteler); cetvel A23 ile kayar, A31 ile bagil okur",
+    "not": "A22/A35 bagi cikarildi: cetvel A23 yan duvarinda, miknatis A31 kanadinda; A22 (hareketli plaka) ve A35 (kapama silindiri) dogrudan sensor degil. Bag dolayli: A31<-A37<-A35."
    }
   },
   {
@@ -4012,7 +4019,7 @@
      ],
      [
       "ge",
-      "AI10.1",
+      "S.KALIP_ACIKLIK_mm",
       "P.ITICI_ACIKLIK_MIN_mm"
      ],
      [
@@ -4298,7 +4305,7 @@
      ],
      [
       "gt",
-      "AI10.1",
+      "S.KALIP_ACIKLIK_mm",
       "AI10_1_kalip_acik_min_mm"
      ],
      [
@@ -4401,7 +4408,7 @@
      ],
      [
       "gt",
-      "AI10.1",
+      "S.KALIP_ACIKLIK_mm",
       "AI10_1_kalip_acik_min_mm"
      ]
     ],
@@ -4995,7 +5002,7 @@
       "and",
       [
        "ge",
-       "AI10.1",
+       "S.KALIP_ACIKLIK_mm",
        "P.ITICI_ACIKLIK_MIN_mm"
       ],
       [
@@ -5189,7 +5196,7 @@
      "plc": "ACMA",
      "cevrim": "13 Kalip acilir",
      "fark": "FARK_ACMA_300",
-     "not": "VARSAYIM: PLC acmayi AI10.1 >= P.ITICI_ACIKLIK_MIN_mm (300) ile durdurur; cevrim s=1 (420 mm)",
+     "not": "VARSAYIM: PLC acmayi S.KALIP_ACIKLIK_mm (AI10.1 cetvelinden turetilmis) >= P.ITICI_ACIKLIK_MIN_mm (300) ile durdurur; cevrim s=1 (420 mm)",
      "geometri": "DOGRULANDI"
     },
     {
@@ -5402,7 +5409,7 @@
    {
     "no": 2,
     "eylem": "Kalibi AC (mafsal kilidini coz): kapali-kilitli mafsalda kolonlarda elastik enerji (4000 kN) depolanir.",
-    "dogrulama": "DI5.08 = 0, AI10.1 > 20 mm, S210A cikisi yok",
+    "dogrulama": "DI5.08 = 0, S.KALIP_ACIKLIK_mm (AI10.1 cetvelinden) > 20 mm, S210A cikisi yok",
     "bagli_id": [
      "A24",
      "A31"

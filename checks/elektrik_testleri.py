@@ -10,7 +10,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "lib"))
-from elektrik_mantik import ElektrikMantik, KapaliDongu, yukle, teshis_kaydi   # noqa
+from elektrik_mantik import ElektrikMantik, KapaliDongu, yukle, teshis_kaydi, kalip_esleme, kalip_aciklik_mm, capraz_kafa_mm, acik_s   # noqa
 
 DT = 10.0
 
@@ -459,7 +459,7 @@ def s9(m):
         adim(m, P["P.FAZ3_SURE_ms"] + 20)
         r.kos(m.prev["S.OTO_ADIM"] == "ACMA" and m.prev["S.FAZ3_BITTI"] == 1, f"tur {tur}: ACMA/FAZ3_BITTI yok")
         r.kos(m.prev["S.OTO_PISTON_GERI"] == 0, f"tur {tur}: piston geri ACMA boyunca acildi (karar: ACMA bitisinden)")
-        m.girdi.update({"DI5.08": 0, "AI10.1": P["P.ITICI_ACIKLIK_MIN_mm"] + 1})
+        m.girdi.update({"DI5.08": 0, "AI10.1": capraz_kafa_mm(P["P.ITICI_ACIKLIK_MIN_mm"] + 1)})
         adim(m, 20)
         r.kos(m.prev["S.OTO_ADIM"] == "ITICI_ILERI" and m.prev["S.OTO_PISTON_GERI"] == 1,
               f"tur {tur}: ACMA bitisinde piston geri baslamadi")
@@ -494,7 +494,7 @@ def s9b(m):
     P = m.P
     m.girdi["DB68.PT2"] = 150
     adim(m, P["P.FAZ1_SURE_ms"] + P["P.FAZ2_SURE_ms"] + P["P.FAZ3_SURE_ms"] + 100)
-    m.girdi.update({"DI5.08": 0, "AI10.1": P["P.ITICI_ACIKLIK_MIN_mm"] + 1})
+    m.girdi.update({"DI5.08": 0, "AI10.1": capraz_kafa_mm(P["P.ITICI_ACIKLIK_MIN_mm"] + 1)})
     adim(m, 20)
     m.girdi["DI9.11"] = 1
     adim(m, 20)
@@ -547,7 +547,7 @@ def s10(m):
 def mut_s9a(cfg):      # piston geri ACMA boyunca
     for a in cfg["mantik"]["siralayici"]["adimlar"]:
         if a["ad"] == "ACMA":
-            a["bitis"] = ["and", ["ge", "AI10.1", "P.ITICI_ACIKLIK_MIN_mm"], ["not", "DI5.08"]]
+            a["bitis"] = ["and", ["ge", "S.KALIP_ACIKLIK_mm", "P.ITICI_ACIKLIK_MIN_mm"], ["not", "DI5.08"]]
     cfg["mantik"]["siralayici"]["piston_geri"]["baslangic"] = "BOSTA"
 
 
@@ -583,7 +583,7 @@ def _maca_hazirla(m, secili=(0, 2), kalip_acik=True):
     m.girdi["P.MAFSAL_YAGLAMA_SURE_ms"] = 0
     for i in secili:
         m.girdi[SEC[i]] = 1
-    m.girdi.update({"DI5.08": 0, "AI10.1": 100 if kalip_acik else 0, "DI9.10": 1, "DI9.11": 0})
+    m.girdi.update({"DI5.08": 0, "AI10.1": capraz_kafa_mm(100) if kalip_acik else 0, "DI9.10": 1, "DI9.11": 0})
 
 
 def s12(m):
@@ -596,7 +596,7 @@ def s12(m):
     adim(m, 100)
     r.kos(m.prev["S.OTO_ADIM"] == "MACA_GIR", "baslatma MACA_GIR'e gecmedi")
     r.kos(m.prev["DO7.17"] == 0 and m.prev["DO7.21"] == 0, "kalip KAPALI iken maca gir cikisi 1")
-    m.girdi["AI10.1"] = 100
+    m.girdi["AI10.1"] = capraz_kafa_mm(100)
     adim(m, 30)
     v = m.prev
     r.kos(v["DO7.17"] == 1 and v["DO7.21"] == 1, "kalip acik: secili maca(lar) (1,3) gir cikisi yok")
@@ -665,7 +665,7 @@ def s14(m):
     r.kos(v["S.OTO_ADIM"] == "BOSTA" and not any(_maca_cikislar(v)), "alarmda BOSTA'ya iptal / cikis 0 olmadi")
     adim(m, 200)
     r.kos(m.prev["S.OTO_ADIM"] == "BOSTA", "alarm silinmeden yeni cevrim basladi")
-    m.girdi["AI10.1"] = 100
+    m.girdi["AI10.1"] = capraz_kafa_mm(100)
     m.girdi["HMI.RESET"] = 1
     adim(m, 20)
     m.girdi["HMI.RESET"] = 0
@@ -809,8 +809,7 @@ def s16(m):
     r.kos(D["ENJ"][1] <= 0.002 and D["ENJ.FAZ1"][1] <= 0.002, "ENJ kalip kilitlenmeden basladi (s>0)")
     r.kos(all(x < 1e-6 for x in D["KAPAMA"][3]), "KAPAMA girisinde maca kavitede degil (ma=0 beklenir)")
     r.kos(all(x > 1 - 1e-6 for x in D["ACMA"][3]), "ACMA girisinde maca cekili degil")
-    r.kos(abs(D["ITICI_ILERI"][1] * k.kurs_mafsal - k.kurs_mafsal * D["ITICI_ILERI"][1]) < 1e-9 and
-          D["ITICI_ILERI"][1] * k.kurs_mafsal >= P["P.ITICI_ACIKLIK_MIN_mm"], "ITICI_ILERI acilik < minimum")
+    r.kos(acik_s(D["ITICI_ILERI"][1]) >= P["P.ITICI_ACIKLIK_MIN_mm"], "ITICI_ILERI acilik < minimum")
     r.kos(D["ITICI_GERI"][2] >= k.kurs_ej - 1, "ITICI_GERI girisinde itici ileri limitte degil")
     r.kos(D["BOSTA"][2] <= 1, "BOSTA'da itici geride degil")
     r.kos(k.px <= P["P.ENC_TOL_mm"], f"cevrim sonunda plunger geride degil (px={k.px:.1f})")
@@ -1027,6 +1026,80 @@ def mut_ariza_beklenen_kayik(cfg):
             x["beklenen"]["faz"] = "ENJ.FAZ2"
 
 
+def mut_s33(cfg):      # ACMA bitisi ham VR1 (capraz kafa mm) ile karisir: 238 < 300 -> hic bitmez
+    for a in cfg["mantik"]["siralayici"]["adimlar"]:
+        if a["ad"] == "ACMA":
+            a["bitis"] = ["and", ["ge", "AI10.1", "P.ITICI_ACIKLIK_MIN_mm"], ["not", "DI5.08"]]
+
+
+def mut_s33b(cfg):     # LOTO/maca esigi ham VR1 ile (20 mm capraz kafa ~ 3 mm aciklik)
+    for e in cfg["mantik"]["plc"]:
+        if e["id"] == "S.KALIP_ACIK":
+            e["ifade"] = yukle()["mantik"]["plc"][[x["id"] for x in yukle()["mantik"]["plc"]].index("S.KALIP_ACIK")]["ifade"]
+            e["ifade"] = _ref_degistir(e["ifade"], "S.KALIP_ACIKLIK_mm", "AI10.1")
+
+
+def _ref_degistir(ex, a, b):
+    if isinstance(ex, list):
+        return [_ref_degistir(x, a, b) for x in ex]
+    return b if ex == a else ex
+
+
+def s33(m):
+    """VR1 (AI10.1 = capraz kafa yolu 0..238) -> S.KALIP_ACIKLIK_mm (0..420) kinematik esleme; esikler dogru yerde."""
+    import json as _j
+    import kinematics
+    r = Sonuc()
+    PJ = _j.load(open(os.path.join(ROOT, "params", "params.json"), encoding="utf-8"))
+    T = PJ["global"]["toggle"]
+    kurs, ac = PJ["global"]["toggle"]["crosshead_travel"], PJ["global"]["opening_stroke"]
+    r.kos(abs(kalip_aciklik_mm(0.0)) < 1e-6, "0 mm capraz kafa -> 0 aciklik degil")
+    r.kos(abs(kalip_aciklik_mm(kurs) - ac) <= 1.0, f"{kurs} mm capraz kafa -> {kalip_aciklik_mm(kurs):.2f} (beklenen {ac}+-1)")
+    r.kos(abs(kalip_aciklik_mm(kurs + 50) - kalip_aciklik_mm(kurs)) < 1e-9, "aralik disi (>kurs) kirpilmadi")
+    # ara noktalar kinematikle uyum (tablodan bagimsiz dogrudan pose)
+    for sv in (0.05, 0.1, 0.25, 0.4, 0.5, 0.6, 0.75, 0.9):
+        info = kinematics.pose(sv, PJ)[1]
+        a = kalip_aciklik_mm(info["dx_crosshead"])
+        r.kos(abs(a - info["dx_platen"]) <= 1.0, f"s={sv}: capraz {info['dx_crosshead']:.1f} -> {a:.1f} (kinematik {info['dx_platen']:.1f})")
+    # tekdüzelik + ters esleme
+    xs, ys = kalip_esleme()
+    r.kos(all(b > a for a, b in zip(xs, xs[1:])) and all(b >= a for a, b in zip(ys, ys[1:])), "esleme tablosu monoton degil")
+    for a in (20.0, 150.0, 300.0, 400.0):
+        r.kos(abs(kalip_aciklik_mm(capraz_kafa_mm(a)) - a) <= 0.5, f"ters esleme tutarsiz: {a}")
+    # kalip yuksekligi bagimsizligi: pose_full tum hareketli grubu ayni delta kadar oteler; platen/capraz yolu degismez
+    for dh in (200.0, 750.0):
+        i1 = kinematics.pose_full(1.0, PJ, die_height=dh)[1]
+        r.kos(abs(i1["dx_platen"] - ac) <= 1.0 and abs(i1["dx_crosshead"] - kurs) <= 0.01,
+              f"die_height {dh}: esleme ucu degisti (platen {i1['dx_platen']:.1f}, capraz {i1['dx_crosshead']:.2f})")
+    # PLC sinyali: AI10.1 -> S.KALIP_ACIKLIK_mm ve esik koşulları
+    def sinyal(cross):
+        m.girdi["AI10.1"] = cross
+        adim(m, 20)
+        return m.prev["S.KALIP_ACIKLIK_mm"]
+    r.kos(abs(sinyal(0.0)) < 1e-6, "AI10.1=0 -> S.KALIP_ACIKLIK_mm != 0")
+    r.kos(abs(sinyal(kurs) - ac) <= 1.0, "AI10.1=238 -> S.KALIP_ACIKLIK_mm != 420")
+    # 20 mm aciklik esigi (LOTO / maca izni): capraz kafa karsiligi hesaplanir, sabit sayi yok
+    esik = m.esik["AI10_1_kalip_acik_min_mm"]
+    c20 = capraz_kafa_mm(esik)
+    m.girdi["DI5.08"] = 0
+    sinyal(c20 - 1.0)
+    r.kos(m.prev["S.KALIP_ACIK"] == 0, f"aciklik < {esik} mm iken S.KALIP_ACIK=1")
+    sinyal(c20 + 1.0)
+    r.kos(m.prev["S.KALIP_ACIK"] == 1, f"aciklik > {esik} mm iken S.KALIP_ACIK=0")
+    r.kos(0.0 < c20 < kurs and abs(kalip_aciklik_mm(c20) - esik) <= 0.5, "20 mm esik karsiligi capraz kafa mm tutarsiz")
+    # 300 mm itici izni: capraz kafa ~ asagida; ham 300 (>238) olamaz
+    c300 = capraz_kafa_mm(m.P["P.ITICI_ACIKLIK_MIN_mm"])
+    r.kos(c300 < kurs, f"300 mm aciklik capraz kafa karsiligi {c300:.1f} >= kurs")
+    r.kos(sinyal(c300 - 1.0) < m.P["P.ITICI_ACIKLIK_MIN_mm"] <= sinyal(c300 + 1.0), "300 mm esik karsiligi yanlis yerde")
+    # tam cevrim (kapali dongu): VR1 capraz kafa mm gelir, ACMA 300 mm aciklikta biter (ham 238 ile 300'e ulasilmazdi)
+    k = _kd(m)
+    sure = k.calistir_cevrim()
+    r.kos(sure is not None and "ITICI_ILERI" in k.gecis, "kapali dongu: VR1 esleme ile ACMA bitmedi / cevrim tamamlanmadi")
+    r.kos(k.gecis_durum.get("ITICI_ILERI") and m.P["P.ITICI_ACIKLIK_MIN_mm"] <= acik_s(k.gecis_durum["ITICI_ILERI"][1]) <= m.P["P.ITICI_ACIKLIK_MIN_mm"] + 15,
+          "ITICI_ILERI girisinde aciklik 300 mm civarinda degil")
+    return r.hata
+
+
 SENARYOLAR = [
     (1, "Start birakilinca motor devam (muhur); stop ve E-stop durdurur", s1, [mut_s1a, mut_s1b]),
     (2, "KM2/KM3 asla birlikte 1 degil; KM3 dususunden >=50 ms sonra KM2", s2, [mut_s2a, mut_s2b]),
@@ -1060,6 +1133,7 @@ SENARYOLAR = [
     (30, "Ariza ENC sabit 600 -> piston geri zaman asimi (guvenlik + LOTO 1..n dolu)", _s_ariza("ARZ10"), []),
     (31, "Ariza DO7.26 valf takili -> AL_PISTON_GERI_ZAMAN_ASIMI (guvenlik + LOTO 1..n dolu)", _s_ariza("ARZ11"), [mut_ariza_zaman_asimi_yok]),
     (32, "Ariza DO7.04 bobin yanik -> ACMA takilir (guvenlik + LOTO 1..n dolu)", _s_ariza("ARZ12"), []),
+    (33, "VR1 (AI10.1 capraz kafa 0..238 mm) -> S.KALIP_ACIKLIK_mm 0..420 kinematik esleme; 20/300 mm esikleri dogru yerde", s33, [mut_s33, mut_s33b]),
 ]
 
 

@@ -38,6 +38,62 @@ def _params_global():
         return {}
 
 
+_ESLEME = None
+
+
+def kalip_esleme(P=None, n=200):
+    """VR1 capraz kafa yolu (mm) -> kalip acikligi (mm) tablosu: lib/kinematics.pose'dan (yeniden yazilmadi).
+    Donus: (cross[], acik[]) artan, n+1 nokta, s=0..1. Kalip yuksekligine bagimli degil (iki yol da ayni mafsal hareketi)."""
+    global _ESLEME
+    if P is None and _ESLEME is not None:
+        return _ESLEME
+    import sys
+    sys.path.insert(0, os.path.join(ROOT, "lib"))
+    import kinematics
+    PP = P if P is not None else _params_tum()
+    xs, ys = [], []
+    for i in range(n + 1):
+        info = kinematics.pose(i / n, PP)[1]
+        xs.append(info["dx_crosshead"])
+        ys.append(info["dx_platen"])
+    if P is None:
+        _ESLEME = (xs, ys)
+    return xs, ys
+
+
+def kalip_aciklik_mm(cross_mm, tablo=None):
+    """AI10.1 (capraz kafa mm) -> kalip acikligi mm; dogrusal aralama, aralik disi kirpilir."""
+    xs, ys = tablo or kalip_esleme()
+    if cross_mm <= xs[0]:
+        return ys[0]
+    if cross_mm >= xs[-1]:
+        return ys[-1]
+    lo, hi = 0, len(xs) - 1
+    while hi - lo > 1:
+        mid = (lo + hi) // 2
+        if xs[mid] <= cross_mm:
+            lo = mid
+        else:
+            hi = mid
+    f = (cross_mm - xs[lo]) / (xs[hi] - xs[lo])
+    return ys[lo] + f * (ys[hi] - ys[lo])
+
+
+def acik_s(s, tablo=None):
+    """Mafsal parametresi s (0..1) -> kalip acikligi mm (kinematik tablo, s'e gore esit aralikli)."""
+    xs, ys = tablo or kalip_esleme()
+    n = len(ys) - 1
+    f = min(max(s, 0.0), 1.0) * n
+    i = min(int(f), n - 1)
+    return ys[i] + (f - i) * (ys[i + 1] - ys[i])
+
+
+def capraz_kafa_mm(acik_mm, tablo=None):
+    """Ters esleme: kalip acikligi mm -> capraz kafa yolu mm (simulasyon sensoru icin)."""
+    xs, ys = tablo or kalip_esleme()
+    return kalip_aciklik_mm(acik_mm, (ys, xs))
+
+
 class ElektrikMantik:
     def __init__(self, cfg=None, gparams=None):
         self.cfg = cfg if cfg is not None else yukle()
@@ -393,6 +449,9 @@ class ElektrikMantik:
         for di, (hw, ters) in self.izleme.items():
             v = int(bool(self.cur[hw]) != ters) if hw in self.cur else int(bool(self._get(hw)) != ters)
             self.cur[di] = self.zorla.get(di, v)
+        # 2b. turetilmis: VR1 (AI10.1, capraz kafa mm) -> kalip acikligi mm (kinematik tablo)
+        self.cur["S.KALIP_ACIKLIK_mm"] = self.zorla.get("S.KALIP_ACIKLIK_mm",
+                                                         kalip_aciklik_mm(float(self._get("AI10.1"))))
         # 3. siralayici
         self._katman = "hw"          # siralayici kosullari: S.*/PLC sinyalleri onceki tarama degeri
         self.cur.update(self._sirala(dt_ms))
@@ -491,9 +550,9 @@ class KapaliDongu:
 
     def _sensor(self):
         h, g = self.h, self.m.girdi
-        mm = self.s * self.kurs_mafsal
-        g["AI10.1"] = mm
-        g["DI5.08"] = int(mm <= h["mafsal"]["kilit_mm"])
+        mm = acik_s(self.s)                          # kalip acikligi (mm, kinematik; s*420 DEGIL)
+        g["AI10.1"] = capraz_kafa_mm(mm)             # VR1 capraz kafa yolunu olcer
+        g["DI5.08"] = int(self.s * self.kurs_mafsal <= h["mafsal"]["kilit_mm"])   # kilit LS: mafsal s tabanli (kilit_mm s-esdegeri; dogrusal degil kinematik DEGIL)
         g["DI9.10"] = int(self.ej <= h["itici"]["limit_mm"])
         g["DI9.11"] = int(self.ej >= self.kurs_ej - h["itici"]["limit_mm"])
         g["DI9.16"] = int(self.px >= self.kurs_pl - h["plunger"]["ls2_mm"])
@@ -568,7 +627,7 @@ class KapaliDongu:
         e = 1e-9
         adim = self._son[0] if self._son else "BOSTA"
         pg = bool(self.m.prev.get("S.OTO_PISTON_GERI", 0))
-        acik_mm = self.s * self.kurs_mafsal
+        acik_mm = acik_s(self.s)
         kalip_hareket = abs(self.s - s0) > e
         if abs(self.px - px0) > e and self.s > e:
             self.fark.add("FARK_SIRA_PISTON_GERI") if pg else self.ihlal.add("IHLAL_PLUNGER_KALIP_ACIK")
