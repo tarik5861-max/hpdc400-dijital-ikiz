@@ -33,6 +33,6 @@ _Son güncelleme: 2026-12-16 (gece, PC oturumu; kullanıcı PC başında değild
 - SAHA KONTROLÜ YOK (KARARLAR 2026-12-15): eksikler hesap/katalog/DESIGN ASSUMPTION ile.
 
 ## Sıradaki adım
-- Kullanıcı: OLCU_TALEBI-3 için yol 1 (yardımcı blok) mu yol 2 (zarf) mu? (`docs/a65_kanal/olcu_turlar_2026-12-15.txt` TUR 3 + `hidrolik_analiz` Ek-2.)
-- Yol 1 seçilirse yeni sohbet: hidrolik-muhendisi (yardımcı blok devresi onayı + K patch'ini güncelleyip uygulamak) → olcu-mimari (A65 + yardımcı blok + A64 + hatlar.json kayması, OCP doğrulayıcı) → parca-cizer → test-kosucu.
+- **KARAR VERİLDİ (2026-12-16): Yol 1, yardımcı blok.** Kullanıcı kararı orkestratöre bıraktı. Gerekçe için KARARLAR.md'ye bakın.
+- Sıradaki iş (yeni sohbet): hidrolik-muhendisi (yardımcı blok devresinin onayı + K patch'inin güncellenip uygulanması) → olcu-mimari (A65 + yardımcı blok + A64 + hatlar.json kayması, OCP doğrulayıcı) → parca-cizer → test-kosucu.
 - Sonra: ELEKTRIK_TALEBI, kalan hat ihlalleri, `geo.torus`, zaman aşımı alarmı kararı, Kademe 7. Alt plan A en sonda.
