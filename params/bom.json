@@ -188,9 +188,10 @@
      "script": "parts/A14_kolon_arka_dikme.py",
      "ad_tr": "Kolon arka dikmesi",
      "ad_en": "Rear tie bar support post",
-     "islev": "Şase arka ucunda kolon/arka plaka tarafını destekleyen kaynaklı dikme. (varsayım)"
+     "islev": "Şase arka ucunda kolon/arka plaka tarafını destekleyen kaynaklı dikme."
     }
-   ]
+   ],
+   "ad_tr": "Şase grubu"
   },
   {
    "id": "A20",
@@ -228,7 +229,7 @@
      "name": "Kolon (tie bar)",
      "qty": 4,
      "script": "parts/A24_kolon.py",
-     "ad_tr": "Kolon (tie bar)",
+     "ad_tr": "Kolon",
      "ad_en": "Tie bar",
      "islev": "Kapama kuvvetini taşıyan, sabit plaka ile arka plakayı bağlayan gerilme çubuğu."
     },
@@ -259,7 +260,8 @@
      "ad_en": "Moving platen tie bar bushing",
      "islev": "Hareketli plakanın kolon üzerinde sürtünmesiz kaymasını sağlayan burç."
     }
-   ]
+   ],
+   "ad_tr": "Kapama ünitesi"
   },
   {
    "id": "A30",
@@ -270,7 +272,7 @@
      "name": "Capraz kafa (crosshead)",
      "qty": 1,
      "script": "parts/A31_capraz_kafa.py",
-     "ad_tr": "Çapraz kafa (crosshead)",
+     "ad_tr": "Çapraz kafa",
      "ad_en": "Crosshead",
      "islev": "Kapama silindirinin hareketini bağlantı kolları üzerinden mafsallara ileten kayar gövde."
     },
@@ -315,7 +317,7 @@
      "name": "Kapama valf blogu (manifold)",
      "qty": 1,
      "script": "parts/A130_kapama_valf_blogu.py",
-     "ad_tr": "Kapama valf bloğu (manifold)",
+     "ad_tr": "Kapama valf bloğu",
      "ad_en": "Clamping valve manifold",
      "islev": "Kapama silindirinin yön ve debi kontrol valflerini taşıyan manifold bloğu."
     },
@@ -371,7 +373,7 @@
      "script": "parts/A187_konum_cetveli.py",
      "ad_tr": "Kalıp açma konum cetveli (VR1)",
      "ad_en": "Clamp position transducer (VR1)",
-     "islev": "Çapraz kafa konumunu temassız ölçüp kalıp açma/kapama konumunu PLC analog girişine (AI10.1) bildiren lineer cetvel; yüzer mıknatısı A31 kanadındadır. (varsayım)"
+     "islev": "Çapraz kafa konumunu temassız ölçüp kalıp açma/kapama konumunu PLC analog girişine (AI10.1) bildiren lineer cetvel; yüzer mıknatısı A31 kanadındadır."
     },
     {
      "id": "A170",
@@ -380,7 +382,7 @@
      "script": "parts/A170_yaglama_pompasi.py",
      "ad_tr": "Mafsal merkezi yağlama pompası",
      "ad_en": "Central lubrication pump (toggle)",
-     "islev": "Mafsal noktalarına periyodik gres/yağ basan merkezi yağlama pompası. (varsayım)"
+     "islev": "Mafsal noktalarına periyodik gres/yağ basan merkezi yağlama pompası."
     },
     {
      "id": "A171",
@@ -389,9 +391,10 @@
      "script": "parts/A171_yaglama_dagitici.py",
      "ad_tr": "Mafsal yağlama dağıtıcı bloğu",
      "ad_en": "Progressive lubrication distributor",
-     "islev": "Yağlama pompası yağını 12 mafsal noktasına paylaştıran progresif dağıtıcı. (varsayım)"
+     "islev": "Yağlama pompası yağını 12 mafsal noktasına paylaştıran progresif dağıtıcı."
     }
-   ]
+   ],
+   "ad_tr": "Mafsal mekanizması (5 noktalı çift mafsal)"
   },
   {
    "id": "A40",
@@ -413,16 +416,16 @@
      "script": "parts/A42_itici_plakasi.py",
      "ad_tr": "İtici plakası",
      "ad_en": "Ejector plate (machine side)",
-     "islev": "İtici silindir kuvvetini kalıp itici plakasına ileten makine tarafı plaka. (varsayım)"
+     "islev": "İtici silindir kuvvetini kalıp itici plakasına ileten makine tarafı plaka."
     },
     {
      "id": "A161",
      "name": "Itici strok sinirlama mansonu (A41 baglanti postu uzerinde, ayarli)",
      "qty": 4,
      "script": "parts/A161_itici_strok_sinirlayici.py",
-     "ad_tr": "İtici strok sınırlama mansonu",
+     "ad_tr": "İtici strok sınırlama manşonu",
      "ad_en": "Ejector stroke limiter sleeve",
-     "islev": "İtici strokunu ayarlı olarak sınırlayan manşon. (varsayım)"
+     "islev": "İtici strokunu ayarlı olarak sınırlayan manşon."
     },
     {
      "id": "A162",
@@ -433,7 +436,8 @@
      "ad_en": "Ejector position sensor",
      "islev": "İtici plakasının ileri/geri konumunu algılayan endüktif sensör."
     }
-   ]
+   ],
+   "ad_tr": "İtici ünitesi"
   },
   {
    "id": "A50",
@@ -444,7 +448,7 @@
      "name": "Dolum burcu (shot sleeve)",
      "qty": 1,
      "script": "parts/A51_dolum_burcu.py",
-     "ad_tr": "Dolum burcu (shot sleeve)",
+     "ad_tr": "Dolum burcu",
      "ad_en": "Shot sleeve / cold chamber",
      "islev": "Dökülen metalin alındığı ve plunger ile kalıba itildiği soğuk kamara."
     },
@@ -471,7 +475,7 @@
      "name": "Carpan (multiplikator)",
      "qty": 1,
      "script": "parts/A55_carpan.py",
-     "ad_tr": "Çarpan (multiplikatör)",
+     "ad_tr": "Basınç çarpanı",
      "ad_en": "Intensifier (multiplier)",
      "islev": "Enjeksiyon sonu metal basıncını yükselten basınç çoğaltıcı."
     },
@@ -491,7 +495,7 @@
      "script": "parts/A57_enj_konsol.py",
      "ad_tr": "Enjeksiyon taşıyıcı konsol",
      "ad_en": "Injection unit carrier / bracket",
-     "islev": "Enjeksiyon ünitesini şaseye oturtup taşıyan konsol. (varsayım)"
+     "islev": "Enjeksiyon ünitesini şaseye oturtup taşıyan konsol."
     },
     {
      "id": "A65",
@@ -507,9 +511,9 @@
      "name": "Enjeksiyon konum sensoru + LS2",
      "qty": 1,
      "script": "parts/A66_enj_konum_sensoru.py",
-     "ad_tr": "Enjeksiyon konum sensörü + LS2",
+     "ad_tr": "Enjeksiyon konum sensörü + LS2 sınır anahtarı",
      "ad_en": "Injection position sensor + limit switch LS2",
-     "islev": "Plunger konumunu/hızını ölçen sensör ve LS2 limit anahtarı. (varsayım)"
+     "islev": "Plunger konumunu/hızını ölçen sensör ve LS2 limit anahtarı."
     },
     {
      "id": "A67",
@@ -534,7 +538,7 @@
      "name": "Dolum agzi hunisi (pour cup)",
      "qty": 1,
      "script": "parts/A141_dolum_agzi_hunisi.py",
-     "ad_tr": "Dolum ağzı hunisi (pour cup)",
+     "ad_tr": "Döküm ağzı hunisi",
      "ad_en": "Pour cup / pouring hole",
      "islev": "Sıvı metalin kamaraya döküldüğü huni."
     },
@@ -543,18 +547,18 @@
      "name": "Kamara sogutma baglanti stub'lari",
      "qty": 1,
      "script": "parts/A142_kamara_sogutma_stub.py",
-     "ad_tr": "Kamara soğutma bağlantı stub'ları",
+     "ad_tr": "Kamara soğutma bağlantı uçları",
      "ad_en": "Chamber cooling connection stubs",
-     "islev": "Dolum burcu soğutma suyu devresi bağlantı uçları. (varsayım)"
+     "islev": "Dolum burcu soğutma suyu devresi bağlantı uçları."
     },
     {
      "id": "A143",
      "name": "Plunger yaglama unitesi",
      "qty": 1,
      "script": "parts/A143_plunger_yaglama.py",
-     "ad_tr": "Plunger yağlama ünitesi",
+     "ad_tr": "Piston ucu yağlama ünitesi",
      "ad_en": "Plunger lubrication unit",
-     "islev": "Plunger ve kamara yüzeyine yağlayıcı uygulayan ünite. (varsayım)"
+     "islev": "Plunger ve kamara yüzeyine yağlayıcı uygulayan ünite."
     },
     {
      "id": "A144",
@@ -563,16 +567,16 @@
      "script": "parts/A144_piston_kolu_koruyucu.py",
      "ad_tr": "Piston kolu koruyucu kapak",
      "ad_en": "Plunger rod guard",
-     "islev": "Hareketli piston kolunu çevreden koruyan kapak. (varsayım)"
+     "islev": "Hareketli piston kolunu çevreden koruyan kapak."
     },
     {
      "id": "A145",
      "name": "A54 on kafa tutucu saplama uclari (4xM24)",
      "qty": 1,
      "script": "parts/A145_enj_silindiri_saplama.py",
-     "ad_tr": "Ön kafa tutucu saplama uçları (A54)",
+     "ad_tr": "Enjeksiyon silindiri ön kafa saplamaları",
      "ad_en": "Cylinder tie rod ends (A54)",
-     "islev": "Enjeksiyon silindiri ön kafasını tutan M24 saplama uçları. (varsayım)"
+     "islev": "Enjeksiyon silindiri ön kafasını tutan M24 saplama uçları."
     },
     {
      "id": "A182",
@@ -581,7 +585,7 @@
      "script": "parts/A182_kamara_arka_destek.py",
      "ad_tr": "Kamara arka desteği",
      "ad_en": "Shot sleeve rear support",
-     "islev": "Soğuk kamaranın arka ucunu şase üst yüzüne dayayan eyer ve dikme. (varsayım)"
+     "islev": "Soğuk kamaranın arka ucunu şase üst yüzüne dayayan eyer ve dikme."
     },
     {
      "id": "A183",
@@ -590,7 +594,7 @@
      "script": "parts/A183_enj_baglanti_borusu.py",
      "ad_tr": "Enjeksiyon bağlantı borusu",
      "ad_en": "Injection unit rigid pipe",
-     "islev": "A54 kol tarafı ve A55 çarpan tahrik portunu A65'e bağlayan sert boru. (varsayım)"
+     "islev": "A54 kol tarafı ve A55 çarpan tahrik portunu A65'e bağlayan sert boru."
     },
     {
      "id": "A186",
@@ -599,9 +603,10 @@
      "script": "parts/A186_enj_piston_kolu.py",
      "ad_tr": "Enjeksiyon piston ve kolu",
      "ad_en": "Injection piston and rod",
-     "islev": "A54 silindirinin hareketli iç grubu; kol ucu A52 bağlantısına değer, A52 ile birlikte ilerler. (varsayım)"
+     "islev": "A54 silindirinin hareketli iç grubu; kol ucu A52 bağlantısına değer, A52 ile birlikte ilerler."
     }
-   ]
+   ],
+   "ad_tr": "Enjeksiyon ünitesi"
   },
   {
    "id": "A60",
@@ -673,7 +678,7 @@
        "name": "45VQ halka (cam ring 297510)",
        "qty": 1,
        "script": "parts/A102_kartus_halka.py",
-       "ad_tr": "45VQ halka (cam ring)",
+       "ad_tr": "45VQ kam halkası",
        "ad_en": "45VQ cam ring",
        "islev": "Kanatların izlediği eliptik/kam yüzeyi oluşturan halka."
       },
@@ -691,7 +696,7 @@
        "name": "45VQ kanat (922701, 10 kanat + 10 insert)",
        "qty": 10,
        "script": "parts/A104_kartus_kanat.py",
-       "ad_tr": "45VQ kanat (vane)",
+       "ad_tr": "45VQ pompa kanadı",
        "ad_en": "45VQ vane",
        "islev": "Halka ile rotor arasında basınç odacıklarını oluşturan kanat."
       },
@@ -700,7 +705,7 @@
        "name": "45VQ flex-side plaka (923954, bronz yuz rotora)",
        "qty": 2,
        "script": "parts/A105_kartus_yan_plaka.py",
-       "ad_tr": "45VQ yan plaka (flex-side)",
+       "ad_tr": "45VQ esnek yan plaka",
        "ad_en": "45VQ side plate (flex-side)",
        "islev": "Rotor yüzünü sızdırmazlayan, yağ giriş/çıkış kanallarını taşıyan plaka."
       },
@@ -727,7 +732,7 @@
        "name": "20VQ halka (cam ring 333624)",
        "qty": 1,
        "script": "parts/A102_kartus_halka.py",
-       "ad_tr": "20VQ halka (cam ring)",
+       "ad_tr": "20VQ kam halkası",
        "ad_en": "20VQ cam ring",
        "islev": "Kanatların izlediği kam yüzeyini oluşturan halka."
       },
@@ -745,7 +750,7 @@
        "name": "20VQ kanat (922741, 10 kanat + 10 insert)",
        "qty": 10,
        "script": "parts/A104_kartus_kanat.py",
-       "ad_tr": "20VQ kanat (vane)",
+       "ad_tr": "20VQ pompa kanadı",
        "ad_en": "20VQ vane",
        "islev": "Halka ile rotor arasında basınç odacıklarını oluşturan kanat."
       },
@@ -754,7 +759,7 @@
        "name": "20VQ flex-side plaka (923955, bronz yuz rotora)",
        "qty": 2,
        "script": "parts/A105_kartus_yan_plaka.py",
-       "ad_tr": "20VQ yan plaka (flex-side)",
+       "ad_tr": "20VQ esnek yan plaka",
        "ad_en": "20VQ side plate (flex-side)",
        "islev": "Rotor yüzünü sızdırmazlayan, yağ kanallarını taşıyan plaka."
       },
@@ -850,9 +855,9 @@
      "qty": 2,
      "script": "parts/A121_boru_hatti.py",
      "note": "A121 ile ayni script, farkli olcu",
-     "ad_tr": "Basınç hattı stub'ı",
+     "ad_tr": "Basınç hattı çıkış borusu",
      "ad_en": "Pressure line stub",
-     "islev": "Pompa P1/P2 çıkışlarından basınç hattına geçiş yapan kısa boru ucu. (varsayım)"
+     "islev": "Pompa P1/P2 çıkışlarından basınç hattına geçiş yapan kısa boru ucu."
     },
     {
      "id": "A123",
@@ -861,7 +866,7 @@
      "script": "parts/A123_boru_tespit.py",
      "ad_tr": "Boru tespit konsolu",
      "ad_en": "Pipe support bracket",
-     "islev": "Boru hatlarını dikme ve kelepce ile sabitleyen konsol. (varsayım)"
+     "islev": "Boru hatlarını dikme ve kelepce ile sabitleyen konsol."
     },
     {
      "id": "A160",
@@ -880,16 +885,16 @@
      "script": "parts/A59_valf_blogu.py",
      "ad_tr": "Akümülatör sepeti + valf bloğu",
      "ad_en": "Accumulator rack + valve block",
-     "islev": "Akümülatörleri taşıyan sepet ve emniyet/boşaltma valf bloğu. (varsayım)"
+     "islev": "Akümülatörleri taşıyan sepet ve emniyet/boşaltma valf bloğu."
     },
     {
      "id": "A63",
      "name": "Akumulator kelepce bantlari",
      "qty": 2,
      "script": "parts/A63_kelepce.py",
-     "ad_tr": "Akümülatör kelepce bantları",
+     "ad_tr": "Akümülatör kelepçe bantları",
      "ad_en": "Accumulator clamp straps",
-     "islev": "Akümülatör tüplerini sepete sabitleyen bantlar. (varsayım)"
+     "islev": "Akümülatör tüplerini sepete sabitleyen bantlar."
     },
     {
      "id": "A64",
@@ -898,7 +903,7 @@
      "script": "parts/A64_toplayici_boru.py",
      "ad_tr": "Akümülatör toplayıcı borusu",
      "ad_en": "Accumulator manifold pipe",
-     "islev": "Akümülatörlerin çıkışlarını ortak hatta toplayan boru. (varsayım)"
+     "islev": "Akümülatörlerin çıkışlarını ortak hatta toplayan boru."
     },
     {
      "id": "A172",
@@ -934,7 +939,7 @@
      "script": "parts/A175_hat_rafi_konsolu.py",
      "ad_tr": "Hat rafı konsolu",
      "ad_en": "Pipe rack bracket",
-     "islev": "Şase yan duvarında P/pilot/T hatlarını katmanlı taşıyan konsol. (varsayım)"
+     "islev": "Şase yan duvarında P/pilot/T hatlarını katmanlı taşıyan konsol."
     },
     {
      "id": "A181",
@@ -943,7 +948,7 @@
      "script": "parts/A181_hat_kelepcesi.py",
      "ad_tr": "Hat kelepçesi",
      "ad_en": "Pipe clamp",
-     "islev": "P/pilot/T hatlarını A175 rafına bağlayan kelepçe. (varsayım)"
+     "islev": "P/pilot/T hatlarını A175 rafına bağlayan kelepçe."
     },
     {
      "id": "A176",
@@ -952,7 +957,7 @@
      "script": "parts/A176_a65_braket.py",
      "ad_tr": "A65 hortum geçiş braketi",
      "ad_en": "A65 hose transition bracket",
-     "islev": "A65 bloğundaki hortumlardan sert boruya geçişi tutan braket. (varsayım)"
+     "islev": "A65 bloğundaki hortumlardan sert boruya geçişi tutan braket."
     },
     {
      "id": "A177",
@@ -961,9 +966,10 @@
      "script": "parts/A177_a130_braket.py",
      "ad_tr": "A130 T hortum braketi",
      "ad_en": "A130 T hose bracket",
-     "islev": "A130 T hortumunu d89 sert boruya bağlayan braket. (varsayım)"
+     "islev": "A130 T hortumunu d89 sert boruya bağlayan braket."
     }
-   ]
+   ],
+   "ad_tr": "Hidrolik ünite"
   },
   {
    "id": "A70",
@@ -1009,7 +1015,7 @@
        "script": "parts/A127_guvenlik_anahtari.py",
        "ad_tr": "Kilitli güvenlik anahtarı",
        "ad_en": "Safety interlock switch",
-       "islev": "Kapı konumunu algılayıp açıkken makine hareketini engelleyen kilitli anahtar. (varsayım)"
+       "islev": "Kapı konumunu algılayıp açıkken makine hareketini engelleyen kilitli anahtar."
       },
       {
        "id": "A128",
@@ -1018,7 +1024,7 @@
        "script": "parts/A128_kol_kenar.py",
        "ad_tr": "Kapı kolu + koruyucu kenar",
        "ad_en": "Gate handle + safety edge",
-       "islev": "Kapıyı elle hareket ettirme kolu ve sıkışma koruyucu kenar. (varsayım)"
+       "islev": "Kapıyı elle hareket ettirme kolu ve sıkışma koruyucu kenar."
       }
      ],
      "ad_tr": "Operatör koruma kapısı",
@@ -1050,7 +1056,7 @@
      "script": "parts/A164_arka_kapi_panel.py",
      "ad_tr": "Arka koruma kapısı paneli",
      "ad_en": "Rear safety gate panel",
-     "islev": "Makine arka tarafını kapatan kayar koruma kapısı paneli. (varsayım)"
+     "islev": "Makine arka tarafını kapatan kayar koruma kapısı paneli."
     },
     {
      "id": "A165",
@@ -1059,7 +1065,7 @@
      "script": "parts/A165_arka_kapi_ray.py",
      "ad_tr": "Arka kapı alt iz + üst ray + dikmeler",
      "ad_en": "Rear gate track, rail and posts",
-     "islev": "Arka koruma kapısını yönlendiren iz, ray ve dikmeler. (varsayım)"
+     "islev": "Arka koruma kapısını yönlendiren iz, ray ve dikmeler."
     },
     {
      "id": "A166",
@@ -1084,11 +1090,12 @@
      "name": "Operator kutusu (HMI + jog/start/stop butonlari + ST4-1) ve zemin sehpasi",
      "qty": 1,
      "script": "parts/A179_operator_kutusu.py",
-     "ad_tr": "Operatör kutusu (HMI) + sehpa",
+     "ad_tr": "Operatör kontrol paneli + sehpa",
      "ad_en": "Operator control box (HMI) + stand",
      "islev": "Operatörün jog/start/stop ve HMI ile makineyi yönettiği kutu ve sehpası."
     }
-   ]
+   ],
+   "ad_tr": "Güvenlik ve elektrik"
   },
   {
    "id": "A80",
@@ -1155,7 +1162,7 @@
      "script": "parts/A184_maca_cekirdegi.py",
      "ad_tr": "Maça çekirdeği",
      "ad_en": "Core slide pin",
-     "islev": "A167 silindirinin kolu ucunda kaviteye giren kayar maça pimi; çekili/ileri konum. (varsayım)"
+     "islev": "A167 silindirinin kolu ucunda kaviteye giren kayar maça pimi; çekili/ileri konum."
     },
     {
      "id": "A168",
@@ -1175,7 +1182,8 @@
      "ad_en": "Core pull NG6 directional valve",
      "islev": "Maça silindirinin yönünü belirleyen 4/3 çift solenoidli valf."
     }
-   ]
+   ],
+   "ad_tr": "Kalıp"
   },
   {
    "id": "A90",
@@ -1197,7 +1205,7 @@
      "script": "parts/A92_yatak_halkasi.py",
      "ad_tr": "Merkez dişli taşıyıcı yatak halkası",
      "ad_en": "Central gear bearing ring",
-     "islev": "Merkez dişliyi arka plaka üzerinde yataklayan halka. (varsayım)"
+     "islev": "Merkez dişliyi arka plaka üzerinde yataklayan halka."
     },
     {
      "id": "A93",
@@ -1233,7 +1241,7 @@
      "script": "parts/A96_braket.py",
      "ad_tr": "Motor-redüktör braketi",
      "ad_en": "Motor-reducer bracket",
-     "islev": "Motor ve redüktörü arka plakaya tespit eden braket. (varsayım)"
+     "islev": "Motor ve redüktörü arka plakaya tespit eden braket."
     },
     {
      "id": "A97",
@@ -1242,9 +1250,10 @@
      "script": "parts/A97_enkoder.py",
      "ad_tr": "Motor enkoderi",
      "ad_en": "Motor encoder",
-     "islev": "Kalıp yüksekliği ayarı için motor dönüşünü sayan enkoder. (varsayım)"
+     "islev": "Kalıp yüksekliği ayarı için motor dönüşünü sayan enkoder."
     }
-   ]
+   ],
+   "ad_tr": "Kalıp yüksekliği ayar tahriki"
   }
  ]
 }

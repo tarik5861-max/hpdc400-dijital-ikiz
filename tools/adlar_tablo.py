@@ -19,7 +19,7 @@ for g in bom["tree"]:
     rows = []
     if "script" in g: walk([g], rows)
     else: walk(g.get("children", []), rows)
-    out += [f"## {g.get('id')} {g.get('name')}", ""] + HDR + rows + [""]
+    out += [f"## {g.get('id')} {g.get('ad_tr') or g.get('name')}", ""] + HDR + rows + [""]
 open(os.path.join(R, "docs/PARCA_ADLARI.md"), "w", encoding="utf-8").write("\n".join(out))
 print(f"{n} düğüm adlı -> docs/PARCA_ADLARI.md")
 for w in warn: print(w)

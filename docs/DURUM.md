@@ -29,7 +29,7 @@ _Son güncelleme: 2026-12-16 (gece, PC oturumu; kullanıcı PC başında değild
 - Adım zaman aşımı alarmı YOK (karar bekliyor). Maça limit sensörü kanalı yok.
 - Hat ihlalleri: H02H 5 büküm; A41 A portu d16 7,8 m/s; A65 dönüşü DN51 6,7 m/s; H08 A31'e 13 mm; H20R2 gusset yok; bükülme H22 8, H03 9, H12 7 dirsek. H20H/H20H2 dp hesaplandı (0,439/0,464 bar, docs/a65_kanal Ek-2) ama hatlar.json'a yazılmadı.
 - Maça P (H38) 140 bar basınç düşürücüsüz = KARAR ÖNERİSİ. M1 mil gücü 57,2 kW (%104, SINIRDA).
-- `s_of` iki kopya; 26 parçada ad/işlev "(varsayım)"; temizlik: A21 sabit sayı, olcu_notlari eski A14 tablosu, hidrolik_mantik eski sabitler. Eski `pre-pull-local-work` stash'i duruyor.
+- `s_of` iki kopya; temizlik: A21 sabit sayı, olcu_notlari eski A14 tablosu, hidrolik_mantik eski sabitler. Eski `pre-pull-local-work` stash'i duruyor.
 - SAHA KONTROLÜ YOK (KARARLAR 2026-12-15): eksikler hesap/katalog/DESIGN ASSUMPTION ile.
 
 ## Sıradaki adım
