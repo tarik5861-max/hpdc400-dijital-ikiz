@@ -43,7 +43,8 @@
    "2026-11-20 port-2 (olcu-mimari): v=Q/(pi d^2/4): A168 A/B d10 11.78 L/dk 2.50 m/s (B 8.09 -> 1.72); P d16 47.1 L/dk (4 maca es zamanli) 3.91; T d20 47.1 2.50; A170 cikis d6 0.15 L/dk 0.09; A172/A173 DN32 d32 191.2 L/dk 3.96 (boru ID38 2.81). A23 12 gomme nipel d12/havsa d16 boy 18; yan yuz nipel araligi 20 -> havsa arasi et 4 mm. Hat ucu - port farki 25 hat ucunun hepsinde 0.0 mm (A168 P/T hatsiz).",
    "2026-11-21 A54 B / A55 PA hatlari (olcu-mimari, ikiz_tasarim): kol tarafi alan pi/4(0.14^2-0.09^2)=0.009032 m2 x 3.0 m/s = 1625.8 L/dk. v=Q/(pi d^2/4): eski B d32 33.7 m/s; 2xDN51 6.68 (>6, red); boru 88.9x5 id78.9 5.54 (secildi), 89x4.5 id80 5.39 (210 bar tepe icin et yetersiz: s_gerek 3.94/0.875=4.51); port d76 5.97. Et DIN 2413 benzeri s=pD/(2*Re/1.5), E355: 140 bar 2.63, 210 bar 3.94 mm (+%12.5 tol 4.51 <= 5.0). dp B (L 1.03 m, 2 SR dirsek, giris/cikis) ~0.6 bar. Carpan: kafa hacmi ~9.7 L (silindir 7.7 + hat 2), K_yag 1.5 GPa, 140->286 bar dV=94 cm3, carpan plunger 6.1 mm, tahrik hacmi x2.041=193 cm3; yukselme 15/20/30 ms -> 771/578/385 L/dk. PA 60.3x5.6 id49.1: 20 ms'de 5.09 m/s (d38 8.5), dp ~0.37 bar; port d50 4.91 m/s. On kafa port ligamenti 22/20 mm, cember 140 bar 24/27 MPa.",
    "2026-12-15 A65 zarf + A55 PB (olcu-mimari, ikiz_tasarim; OLCU_TALEBI-1/2): kartus kapak alani (ISO 7368 kare kenar^2) NG25 3x85^2 + NG32 3x100^2 + NG50 3x140^2 + NG16 65^2 = 114700 mm2 x1.3 = 149110 gerekli. Blok 160x300x160 -> 600x300x150 (yalniz -X, merkez X-2010 -> -2230). Yukseklik 180 RED, 160 -> 150: A13_3 (d120) alt yuz Z = 370-60 = 310 = eski blok ustu @vurus ust (teget 0 mm); yeni ust 300 -> 10 mm; NG50 derinlik 122+20+40 = 182 > 150 -> 3 NG50 yatay yan yuz (+Y Y1.3/S424, +X Y1.4, -Y Y1.5), ust yuz 7 kartus 55900x1.3 = 72670 <= serbest ust 600x300-19600(A64)-1600(A67_1) = 158800; toplam serbest el hesabi 158800+70400(+Y)+65250(-Y)+36000(+X)+45000(-X) = 375450 >= 149110. Ust kartus en derin NG32 85+20 = 105 -> alt kanal 45 >= 40. v=Q/(pi d^2/4): A55 PB d32 faz3 294.8 L/dk 6.11 m/s (d38 4.33; kisa ~33 ms, 10 mm strok / 0.307 m/s), faz5 19.2 L/dk 0.40; PA alt yuz d50 578 L/dk 4.91, A183_2 ara flans id49.1 5.09. T/Pi global ayni; P/T2 z 275/270 -> 260 (H02H/H20H2 uclari Z110), B z 254 -> 245 (A183_1).",
-   "2026-12-15 olcu-mimari detay15 (DESIGN ASSUMPTION, katalog/standart): 15 temsili parcaya dims.detay eklendi (A65 A130 A131 A132 A133 A52 A101 A61 A63 A64 A183 A123 A182 A143 A67). Hesaplar: A101 T_N 354.9 Nm (S1.8 639 Nm), kama basinci motor 54 / pompa 98 MPa; mil uclari arasi 10 mm -> ceneli (ROTEX) degil bombeli disli kaplin; A132 4xM6 10.9 on germe 4x13.2=52.9 kN vs 210 bar x D1 32 = 16.9 kN; A183 B 4xM12 10.9 222 kN vs 155 kN; A130 ic kanal agi OCP ile dogrulandi (farkli net et >= 5 mm, bagli); A65 ic kanal guzergahi OLCU_TALEBI-3 (A64 inis noktasi T2 ustunde, NG50 yatay bosluklar galeriyi kapatiyor). Dokum: out/olcu_2026-12-15_detay15.txt"
+   "2026-12-15 olcu-mimari detay15 (DESIGN ASSUMPTION, katalog/standart): 15 temsili parcaya dims.detay eklendi (A65 A130 A131 A132 A133 A52 A101 A61 A63 A64 A183 A123 A182 A143 A67). Hesaplar: A101 T_N 354.9 Nm (S1.8 639 Nm), kama basinci motor 54 / pompa 98 MPa; mil uclari arasi 10 mm -> ceneli (ROTEX) degil bombeli disli kaplin; A132 4xM6 10.9 on germe 4x13.2=52.9 kN vs 210 bar x D1 32 = 16.9 kN; A183 B 4xM12 10.9 222 kN vs 155 kN; A130 ic kanal agi OCP ile dogrulandi (farkli net et >= 5 mm, bagli); A65 ic kanal guzergahi OLCU_TALEBI-3 (A64 inis noktasi T2 ustunde, NG50 yatay bosluklar galeriyi kapatiyor). Dokum: out/olcu_2026-12-15_detay15.txt",
+   "2026-12-16 A23 yan duvar + A31 kanat/pabuc + VR1 cetveli A187 (olcu-mimari/Opus, DESIGN ASSUMPTION, kullanici karari fotograf): koridor (kinematik, s 0..1 21 adim): kanat X araligi gobekle ayni (+-70) iken A32 zarfi |Z|<=252 (10 mm et), A33/B/E pimleri daha genis; kolonlar |Y| 290..410 Z>=320; A41 s=1'de gobege 13 mm. Hortum kisiti: H06/H07 A41 bacaklari -Y duvar duzlemini Z -50..+48 keser -> duvar Z 70..490, kanat Z 100..199 (tek katli, Z=0 yerine ust bant). Pabuc: kutle 364 kg (A31+kanat+bronz+tasiyici 127, A36x4, D pim, %50 mafsal+pim, %50 A37) W 3568 N, pabuc 1784 N, alt bronz 160x38 -> 0.29 MPa (x2 dinamik 0.59 <= 5), pV 0.21; kizak boyu 237.98+160+2x15 = 428. Duvar t60 (|Y| 427..487; kolona 17, A71/A165'e 13), uzanma 525 (on uc X 1100; A22/A28 s=1 X 1020'ye 80), ust kenar 490 -> 320 egim 20.1 deg, alt Z 70; kok gerilmesi <= 1 MPa. Cetvel: profil 36x28, olcu 300, X 1230..1600 (+kafa 1168..1230, M12 1138..1168), eksen Z 268 Y 399..427; miknatis A31 +Y kanadinda 3 mm hava boslugu. Ayrinti out/olcu_2026-12-16_a23_a31_kanat.txt"
   ],
   "state": "die_closed_at_die_height_400",
   "units": "mm, deg",
@@ -1060,11 +1061,224 @@
        "dis": "M8x1",
        "hat": "H52",
        "pim": "A34_DB"
+      },
+      {
+       "ad": "yag_KZ_sag",
+       "yuz": "+Z",
+       "eksen": "z",
+       "yon": 1,
+       "tip": "gomme_nipel",
+       "konum_lokal": [
+        -30.0,
+        457.0,
+        490
+       ],
+       "d": 6.2,
+       "nipel_od": 12,
+       "boy": 18,
+       "havsa_d": 16,
+       "havsa_derinlik": 18,
+       "dis": "M8x1",
+       "hat": null,
+       "pim": null,
+       "hedef": "yan_duvar kizak yuvasi (+Y)",
+       "not": "yan duvar ust duz bolgesi (x -60..0, Z 490); ic kanal yan_duvar.kizak_yaglama; hat talebi H53"
+      },
+      {
+       "ad": "yag_KZ_sol",
+       "yuz": "+Z",
+       "eksen": "z",
+       "yon": 1,
+       "tip": "gomme_nipel",
+       "konum_lokal": [
+        -30.0,
+        -457.0,
+        490
+       ],
+       "d": 6.2,
+       "nipel_od": 12,
+       "boy": 18,
+       "havsa_d": 16,
+       "havsa_derinlik": 18,
+       "dis": "M8x1",
+       "hat": null,
+       "pim": null,
+       "hedef": "yan_duvar kizak yuvasi (-Y)",
+       "not": "yan duvar ust duz bolgesi (x -60..0, Z 490); ic kanal yan_duvar.kizak_yaglama; hat talebi H54"
       }
      ]
+    },
+    "yan_duvar": {
+     "not": "DESIGN ASSUMPTION (2026-12-16, olcu-mimari/Opus; kullanici karari: gercek makine fotografi): A23 ile TEK PARCA kalin dokum yan duvarlar (+Y ve -Y, Y'ye gore ayna). Duvar arka plaka on yuzunden (lokal x=0) -X'e (mafsal tarafina) uzanir; ust kenar egik kama (arkada yuksek, onde alcak). Duvar profili (lokal XZ poligon) y_ic..y_dis arasinda Y boyunca ekstrude edilir; -Y tarafi Y aynasidir. Duvar yalniz x<=0'da: plaka yan yuzu (x 0..180, |Y|=460) ve uzerindeki yan nipeller (yag_*_yan, x 110..150) ACIK kalir. Duvar dis yuzu plaka yan yuzunden 27 mm disari cikar (|Y| 460 -> 487).",
+     "taraflar_y_isaret": [
+      1,
+      -1
+     ],
+     "y_ic": 427.0,
+     "y_dis": 487.0,
+     "kalinlik": 60.0,
+     "profil_xz_lokal": [
+      [
+       0.0,
+       70.0
+      ],
+      [
+       0.0,
+       490.0
+      ],
+      [
+       -60.0,
+       490.0
+      ],
+      [
+       -525.0,
+       320.0
+      ],
+      [
+       -525.0,
+       70.0
+      ]
+     ],
+     "profil_not": "saat yonu tersi degil, sirayla: arka-alt, arka-ust (plaka ustu 490), ust duz bolge sonu (x -60, nipel yeri), on-ust, on-alt. Ust kenar egimi atan(170/465) = 20.1 deg; uzanma 525 mm (global on uc X = 1625-525 = 1100 @kalip yuk. 400).",
+     "uzanma_x": 525.0,
+     "ust_kenar": {
+      "arka_z": 490.0,
+      "duz_bolge_x_lokal": [
+       -60.0,
+       0.0
+      ],
+      "on_z": 320.0,
+      "egim_deg": 20.08
+     },
+     "alt_kenar_z": 70.0,
+     "alt_kenar_gerekce": "H06 (A130->A41, od40) ve H07 (od32) hortumlarinin A41'e donen yatay bacaklari -Y duvar duzlemini Z -50..+48 bandinda, X 1015..1435 (+delta) araliginda keser; ayrica H06 X kosusu Y -515..-475, Z -260..-220. Duvar alt kenari Z 70 -> hortumlara >= 20 mm. Cerceve (Z -530) / ray (Z -490) / A127 (Z <= -430) ile Z cakismasi yok.",
+     "kenar_pahi": 5,
+     "ic_kose": "duvar ic yuzu (|Y|=427) - plaka on yuzu birlesimi radyussuz (kolon Y 290..410 yuzeyine 17 mm; R>7 kolona 10 mm kurali bozar)",
+     "kizak_rayi": {
+      "not": "duvar ic yuzunde iceri (-|Y|) cikan kalin kizak bossu, duvarla tek parca; kizak yuvasi bunun icine islenir. Kolonlar (Z >= 320) bossun ustunde.",
+      "y_range": [
+       380.0,
+       427.0
+      ],
+      "z_range": [
+       70.0,
+       230.0
+      ],
+      "x_range_lokal": [
+       -450.0,
+       0.0
+      ]
+     },
+     "kizak_yuvasi": {
+      "not": "dikdortgen kanal, on ucu (lokal x -450) ACIK (capraz kafa pabucu montajda onden surulur), arka ucu x -22'de kapali. Alt/ust/arka yuzler islenmis + induksiyon sertlestirilmis (DESIGN ASSUMPTION, >= 45 HRC, Ra 0.8). Pabuc bronzlari (A31) bu yuzlerde kayar: A23 x A31 izinli kayma temasi (alt yuz).",
+      "y_range": [
+       380.0,
+       420.0
+      ],
+      "derinlik_y": 40.0,
+      "z_range": [
+       100.0,
+       200.0
+      ],
+      "yukseklik_z": 100.0,
+      "x_range_lokal": [
+       -450.0,
+       -22.0
+      ],
+      "boy_x": 428.0,
+      "boy_hesap": "kurs 237.978 + pabuc boyu 160 + 2 x pay 15 = 427.98 -> 428",
+      "on_uc": "acik",
+      "pabuc_x_global_s0_s1": [
+       [
+        1190.0,
+        1350.0
+       ],
+       [
+        1428.0,
+        1588.0
+       ]
+      ],
+      "uc_paylari": "s=0 pabuc on ucu 1190 / yuva on ucu 1175 (15); s=1 pabuc arka ucu 1588 / yuva arka ucu 1603 (15); plaka on yuzu 1625"
+     },
+     "kizak_yaglama": {
+      "not": "yan_duvar basina 1 itmeli rakor (desen: yaglama_nipelleri.liste yag_KZ_sag / yag_KZ_sol, duvar ust duz bolgesi Z 490). Ic kanal (d6, CIZILMEZ, delme agizlari tapali): dikey asagi Z 85'e, X boyunca x -236'ya, Y boyunca 400'e, yukari yuva alt yuzune (Z 100). Cikis noktasi pabuc sweep'i icinde (pabuc lokal x -435..-37).",
+      "kanal_guzergahi_lokal_sag": [
+       [
+        -30.0,
+        457.0,
+        472.0
+       ],
+       [
+        -30.0,
+        457.0,
+        85.0
+       ],
+       [
+        -236.0,
+        457.0,
+        85.0
+       ],
+       [
+        -236.0,
+        400.0,
+        85.0
+       ],
+       [
+        -236.0,
+        400.0,
+        100.0
+       ]
+      ],
+      "kanal_d": 6.0,
+      "hat_talebi": "H53 (+Y) / H54 (-Y): A171 progresif dagiticiya 13./14. cikis + PA12 6x1 tup (hidrolik-muhendisi / hatlar.json); o zamana kadar hat=null"
+     },
+     "cetvel_montaji": {
+      "not": "VR1 konum cetveli A187 yalniz +Y duvar ic yuzune (Y=427) baglanir; kizak bossunun ustunde, kolonun (Z>=320) altinda.",
+      "taraf_y_isaret": 1,
+      "parca": "A187",
+      "montaj_yuzu_y": 427.0,
+      "cetvel_eksen_z": 268.0,
+      "civata": "6 x M8x20 DIN 912 8.8 (3 kelepce x 2)",
+      "dis_delikler_lokal": [
+       [
+        -380.0,
+        427.0,
+        245.0
+       ],
+       [
+        -380.0,
+        427.0,
+        291.0
+       ],
+       [
+        -210.0,
+        427.0,
+        245.0
+       ],
+       [
+        -210.0,
+        427.0,
+        291.0
+       ],
+       [
+        -40.0,
+        427.0,
+        245.0
+       ],
+       [
+        -40.0,
+        427.0,
+        291.0
+       ]
+      ],
+      "dis": "M8",
+      "dis_derinlik": 16.0,
+      "dis_eksen": "y (delik +Y'ye, duvarin icine)"
+     },
+     "hesap": "duvar kutlesi ~83 kg/adet + boss 13 kg; kok gerilmesi (pabuc yuku x2, 236 mm kol): dusey 0.5 MPa, yanal (0.3W) 1.0 MPa -> kalinlik dokum/yuva derinligi ile belirlenir (60 mm). Ayrinti: out/olcu_2026-12-16_a23_a31_kanat.txt"
     }
    },
-   "local_origin": "Center of the front (toggle side, -X) face. Plate thickness along +X (body x 0..180); lugs extend to x=-320. Width along Y, height along Z.",
+   "local_origin": "Center of the front (toggle side, -X) face. Plate thickness along +X (body x 0..180); lugs extend to x=-320. Width along Y, height along Z. Yan duvarlar (dims.yan_duvar) lokal x -525..0, |Y| 380..487.",
    "instances": [
     {
      "name": "A23_1",
@@ -1079,11 +1293,11 @@
       0
      ],
      "bbox": [
-      1305.0,
-      -460.0,
+      1100.0,
+      -487.0,
       -490.0,
       1805.0,
-      460.0,
+      487.0,
       490.0
      ]
     }
@@ -1550,9 +1764,203 @@
      "d": 90,
      "note": "piston rod A37 butts here (contact)"
     },
-    "dropped": "integral_link_arms REMOVED (now separate part A36). Old 140x200x540 body REMOVED: outside the hub the crosshead is only the 40 mm tongue. No central bore needed (ejector stops 13 mm short of the hub at full opening)."
+    "dropped": "integral_link_arms REMOVED (now separate part A36). Old 140x200x540 body REMOVED: outside the hub the crosshead is only the 40 mm tongue. No central bore needed (ejector stops 13 mm short of the hub at full opening).",
+    "kanat": {
+     "not": "DESIGN ASSUMPTION (2026-12-16, olcu-mimari/Opus; kullanici karari: gercek makine fotografi): capraz kafa gobeginin +-Y yan yuzlerine (|Y|=100) kaynasik (tek parca) kanatlar; uclarindaki kayar pabuclar A23 yan duvar kizak yuvasinda (A23.dims.yan_duvar.kizak_yuvasi) kayar ve capraz kafa + mafsal grubunun agirligini/yan kuvvetini A23'e aktarir. Hepsi lokal koordinatta [min,max]; -Y tarafi Y aynasi (taraflar_y_isaret). Kanat ust bantta (Z 110..199): alt bant H06/H07 hortum bacaklari yuzunden duvarsiz (A23.yan_duvar.alt_kenar_gerekce). Koridor: kanat X araligi gobekle ayni (+-70) oldugu surece A32 zarfi |Z|<=252 izin verir (10 mm et), kolonlar |Y| 290..410'da Z>=320.",
+     "taraflar_y_isaret": [
+      1,
+      -1
+     ],
+     "kok_blogu": {
+      "x": [
+       -70.0,
+       70.0
+      ],
+      "y": [
+       100.0,
+       125.0
+      ],
+      "z": [
+       60.0,
+       188.0
+      ],
+      "not": "gobek yan yuzune (Z 60..130 ortusme, 70 x 140) kaynasik kok; alt siniri Z 60: s=1de H07 (A41 donus bacagi, Z <= 48, X <= 1451) ile >= 10 mm; Z -130e inen kok H06ya 1 mm kaliyordu (tarama). A32 ic yuzu |Y|=130 (Z ayrik, >= 70 mm)"
+     },
+     "kol": {
+      "x": [
+       -70.0,
+       70.0
+      ],
+      "y": [
+       125.0,
+       370.0
+      ],
+      "z": [
+       110.0,
+       188.0
+      ],
+      "not": "78 mm kalin yatay kol; ucu kizak bossu yuzune (|Y|=380) 10 mm"
+     },
+     "pabuc_govdesi": {
+      "x": [
+       -100.0,
+       60.0
+      ],
+      "y": [
+       370.0,
+       411.0
+      ],
+      "z": [
+       110.0,
+       188.0
+      ],
+      "boy_x": 160.0,
+      "not": "pabuc ekseni lokal x -20 (A23 plaka yuzune s=1'de 37 mm)"
+     },
+     "bronz_plakalar": {
+      "malzeme": "CuSn12-C (G-CuSn12) asinma plakasi, yag cepli; alternatif grafit tapali kendinden yaglamali bronz (DESIGN ASSUMPTION)",
+      "alt": {
+       "x": [
+        -100.0,
+        60.0
+       ],
+       "y": [
+        381.0,
+        419.0
+       ],
+       "z": [
+        100.0,
+        110.0
+       ]
+      },
+      "ust": {
+       "x": [
+        -100.0,
+        60.0
+       ],
+       "y": [
+        381.0,
+        419.0
+       ],
+       "z": [
+        189.0,
+        199.0
+       ]
+      },
+      "yan": {
+       "x": [
+        -100.0,
+        60.0
+       ],
+       "y": [
+        411.0,
+        419.0
+       ],
+       "z": [
+        110.0,
+        188.0
+       ]
+      },
+      "kalinlik_alt_ust": 10.0,
+      "kalinlik_yan": 8.0,
+      "baglanti": "her plaka 4 x M6 DIN 7991 havsa basli, 2 mm gomulu (CIZILMEZ)"
+     },
+     "ayar_simi": {
+      "x": [
+       -100.0,
+       60.0
+      ],
+      "y": [
+       381.0,
+       419.0
+      ],
+      "z": [
+       188.0,
+       189.0
+      ],
+      "nominal": 1.0,
+      "ayar_araligi": [
+       0.5,
+       2.0
+      ],
+      "not": "pabuc govdesi ile ust bronz arasi soyulabilir sim paketi; calisma boslugu ust 0.1..0.3 ayarlanir (modelde nominal 1.0)"
+     },
+     "bosluklar_nominal": {
+      "alt": 0.0,
+      "ust": 1.0,
+      "yan": 1.0,
+      "not": "alt bronz yuva alt yuzune oturur (izinli kayma temasi A23 x A31); ust ve yan 1 mm"
+     },
+     "cetvel_tasiyici": {
+      "not": "VR1 (A187) yuzer miknatisi tasiyici kol, yalniz +Y kanadin parcasi (yeni hareketli parca yok). Miknatis A31 ile birlikte cizilir; A187 profil on yuzune hava boslugu 3 mm (temassiz, fonksiyonel).",
+      "taraf_y_isaret": 1,
+      "dikey_kol": {
+       "x": [
+        -20.0,
+        20.0
+       ],
+       "y": [
+        350.0,
+        365.0
+       ],
+       "z": [
+        188.0,
+        300.0
+       ]
+      },
+      "kopru": {
+       "x": [
+        -20.0,
+        20.0
+       ],
+       "y": [
+        365.0,
+        386.0
+       ],
+       "z": [
+        286.0,
+        300.0
+       ]
+      },
+      "miknatis_tutucu": {
+       "x": [
+        -20.0,
+        20.0
+       ],
+       "y": [
+        376.0,
+        386.0
+       ],
+       "z": [
+        246.0,
+        286.0
+       ]
+      },
+      "miknatis": {
+       "x": [
+        -20.0,
+        20.0
+       ],
+       "y": [
+        386.0,
+        396.0
+       ],
+       "z": [
+        250.0,
+        286.0
+       ],
+       "tip": "yuzer pozisyon miknatisi (Balluff BTL-P-1013-4R / Temposonics U-miknatis sinifi), M4 x 2 vida",
+       "hava_boslugu": 3.0,
+       "katalog_bosluk_araligi": [
+        0.1,
+        4.0
+       ]
+      }
+     },
+     "hesap": "Kutle: A31 govde 65.5 + kanatlar 57.1 + bronz 3.9 + tasiyici 0.9 + A36 x4 21.8 + D pimleri 12.0 = 161.1 kg; mafsal destek payi %50 (A32 146.5 + A33 154.6 + B pim 30 + E pim 40) = 185.5; A37 %50 = 17.1 -> 364 kg, W = 3568 N, pabuc basina 1784 N. Bronz alt 160 x 38 = 6080 mm2 -> 0.29 MPa statik, x2 dinamik 0.59 MPa (<= 5 hedef; 5 MPa icin min boy 19 mm) -> boy kilavuzlama/devrilme icin 160. pV(0.35 m/s) 0.21 MPa m/s. Surtunme (mu 0.12) 0.44 kN << kapama 281 kN. Kol egilme 8.7 MPa."
+    }
    },
-   "local_origin": "Center of hub on machine axis, at the X of the D pins. Local axes parallel to global; hub and tongue x -70..+70.",
+   "local_origin": "Center of hub on machine axis, at the X of the D pins. Local axes parallel to global; hub and tongue x -70..+70. Kanatlar (dims.kanat) lokal x -100..+70, |Y| 100..419, Z 60..199; +Y cetvel tasiyici Z 300'e kadar.",
    "instances": [
     {
      "name": "A31_1",
@@ -1567,12 +1975,12 @@
       0
      ],
      "bbox": [
-      1220.0,
-      -100,
+      1190.0,
+      -419.0,
       -270.0,
       1360.0,
-      100,
-      270.0
+      419.0,
+      300.0
      ]
     }
    ]
@@ -15460,6 +15868,117 @@
     }
    ]
   },
+  "A187": {
+   "name": "Kalip acma konum cetveli VR1 (manyetostriktif profil, olcu boyu 300)",
+   "dims": {
+    "not": "DESIGN ASSUMPTION (2026-12-16, olcu-mimari/Opus; kullanici karari: gercek makine fotografi): katalog tipi temassiz manyetostriktif lineer cetvel, profil gövde (Balluff BTL7-...-P-S32 / MTS Temposonics RP sinifi), analog 0-10 V / 4-20 mA. Olcu: capraz kafa (A31) konumu u = 0..237.978 mm; kalip acikligi u'dan kinematik (lib/kinematics.py) ile turetilir (dogrusal degil). Yuzer miknatis A31.dims.kanat.cetvel_tasiyici.miknatis'tadir (A187 ile cizilmez). Tum olculer lokal: x olcu ekseni (+X), y duvar normali (+y duvara dogru; govde y<=0), z yukari.",
+    "olcu_boyu": 300.0,
+    "olcu_baslangici_x": 0.0,
+    "miknatis_yolu_x": [
+     30.0,
+     268.0
+    ],
+    "miknatis_yolu_not": "s=0 miknatis X 1290 = lokal 30; s=1 1528 = lokal 268; olcu araligi 0..300 icinde 30/32 mm pay",
+    "profil": {
+     "x": [
+      -30.0,
+      340.0
+     ],
+     "y": [
+      -28.0,
+      0.0
+     ],
+     "z": [
+      -18.0,
+      18.0
+     ],
+     "kesit_zy": [
+      36.0,
+      28.0
+     ],
+     "olu_bolge_bas": 30.0,
+     "sonum_bolgesi": 30.0,
+     "uc_kapak": 10.0
+    },
+    "kafa": {
+     "x": [
+      -92.0,
+      -30.0
+     ],
+     "y": [
+      -40.0,
+      0.0
+     ],
+     "z": [
+      -23.0,
+      23.0
+     ],
+     "not": "elektronik kafa"
+    },
+    "konnektor": {
+     "tip": "M12 8-pin eksenel (-X)",
+     "d": 16.0,
+     "x": [
+      -122.0,
+      -92.0
+     ],
+     "eksen_yz": [
+      -20.0,
+      0.0
+     ]
+    },
+    "kelepceler": {
+     "adet": 3,
+     "x_merkez": [
+      -15.0,
+      155.0,
+      325.0
+     ],
+     "genislik_x": 20.0,
+     "y": [
+      -12.0,
+      0.0
+     ],
+     "z_bantlari": [
+      [
+       -28.0,
+       -18.0
+      ],
+      [
+       18.0,
+       28.0
+      ]
+     ],
+     "civata": "M8x20 DIN 912, kelepce basina 2 (z +-23)",
+     "not": "A23.dims.yan_duvar.cetvel_montaji.dis_delikler_lokal ile ayni noktalar"
+    },
+    "kutle_kg": 1.2
+   },
+   "local_origin": "Olcu baslangic noktasi (null point) hizasinda, profilin duvara oturan montaj yuzu (global Y=427) uzerinde, cetvel ekseni Z'sinde. Lokal eksenler global ile paralel; govde lokal y<=0 (duvardan -Y'ye).",
+   "instances": [
+    {
+     "name": "A187_1",
+     "pos": [
+      1260.0,
+      427.0,
+      268.0
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "bbox": [
+      1138.0,
+      387.0,
+      240.0,
+      1600.0,
+      427.0,
+      296.0
+     ]
+    }
+   ]
+  },
   "A184": {
    "name": "Maca cekirdegi (kayar maca pimi, A167 koluna bagli)",
    "dims": {
@@ -16376,6 +16895,14 @@
    [
     "A186",
     "A52"
+   ],
+   [
+    "A23",
+    "A31"
+   ],
+   [
+    "A23",
+    "A187"
    ]
   ],
   "allowed_limits": [

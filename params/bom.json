@@ -36,7 +36,8 @@
     "A161",
     "A162",
     "A170",
-    "A171"
+    "A171",
+    "A187"
    ]
   },
   {
@@ -362,6 +363,15 @@
      "ad_tr": "Kapama silindiri piston kolu",
      "ad_en": "Clamping cylinder piston rod",
      "islev": "Kapama silindirinin kuvvetini çapraz kafaya ileten piston kolu."
+    },
+    {
+     "id": "A187",
+     "name": "Kalip acma konum cetveli VR1 (manyetostriktif profil 300 mm, A23 +Y yan duvar ic yuzu)",
+     "qty": 1,
+     "script": "parts/A187_konum_cetveli.py",
+     "ad_tr": "Kalıp açma konum cetveli (VR1)",
+     "ad_en": "Clamp position transducer (VR1)",
+     "islev": "Çapraz kafa konumunu temassız ölçüp kalıp açma/kapama konumunu PLC analog girişine (AI10.1) bildiren lineer cetvel; yüzer mıknatısı A31 kanadındadır. (varsayım)"
     },
     {
      "id": "A170",
